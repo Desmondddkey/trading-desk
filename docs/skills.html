@@ -8,7 +8,7 @@
   if(v){try{v=JSON.parse(v);}catch(e){}
     if(v==='dark'||v==='light')document.documentElement.setAttribute('data-theme',v);}
 }catch(e){}})();</script>
-<link rel="stylesheet" href="site.css?v=2026-11-29 17:56"><script src="sortable.js?v=2026-11-29 17:56"></script>
+<link rel="stylesheet" href="site.css?v=2026-11-30 18:50"><script src="sortable.js?v=2026-11-30 18:50"></script>
 <style>/* 圖表跟主題（每個頁面自帶，唔靠 site.css 順序） */
 .fig-dark{display:none}
 img.fig-light,img.fig-dark{max-width:100%;height:auto}
@@ -21,7 +21,7 @@ html[data-theme="dark"] .fig-light{display:none}
 /* ★ 自動更新：用返原來網址，頁面發現有新 build 就自己 reload 一次
    唔會迴圈：sessionStorage 記住已 reload 過嘅版本 */
 (function(){
-  var BV="2026-11-29 17:56";
+  var BV="2026-11-30 18:50";
   try{
     if(sessionStorage.getItem('hv')===BV) return;
   }catch(e){}
@@ -42,17 +42,17 @@ html[data-theme="dark"] .fig-light{display:none}
     .catch(function(){});
 })();
 </script>
-<button id="navtoggle" aria-label="選單" aria-expanded="false">☰</button><div id="navoverlay"></div><button id="sbtoggle" title="收合側欄">&lsaquo;</button><aside id="sb"><a class="brand" href="index.html">HI! Desmond<span class="bld">11-29 17:59</span></a><button id="themebtn">🌙 深色</button><a href="nel.html" data-pin="1"><span class="i"></span><span class="lbl">今日</span></a><a href="process.html" data-pin="1"><span class="i"></span><span class="lbl">每日流程</span></a><a href="howto.html" data-pin="1"><span class="i"></span><span class="lbl">使用手冊</span></a><details class="gw" open><summary class="grp">HERMES</summary><div class="gl"><a href="hermesdir.html"><span class="ab">He</span><span class="lbl">Hermes 目錄</span></a><a href="skills.html" class="on"><span class="ab">He</span><span class="lbl">Hermes 技能</span></a><a href="sysmap.html"><span class="ab">系統</span><span class="lbl">系統地圖</span></a><a href="datahealth.html"><span class="ab">DA</span><span class="lbl">DATABASE</span></a><a href="jobboard.html"><span class="ab">Jo</span><span class="lbl">Job 監控</span></a><a href="finish.html"><span class="ab">收工</span><span class="lbl">收工標準</span></a></div></details><details class="gw"><summary class="grp">市場</summary><div class="gl"><a href="regime_mri.html"><span class="ab">MA</span><span class="lbl">MARKET REGIME</span></a><a href="regimeheat.html"><span class="ab">環境</span><span class="lbl">環境熱力圖</span></a><a href="briefing.html"><span class="ab">市場</span><span class="lbl">市場簡報</span></a><a href="mm.html"><span class="ab">Ma</span><span class="lbl">Market Monitor</span></a><a href="topwatch.html"><span class="ab">頂部</span><span class="lbl">頂部觀察</span></a><a href="qqqstruct.html"><span class="ab">QQ</span><span class="lbl">QQQ 雙結構</span></a><a href="mmmodel.html"><span class="ab">MM</span><span class="lbl">MM Model</span></a><a href="margin.html"><span class="ab">保證</span><span class="lbl">保證金債務</span></a><a href="putcall.html"><span class="ab">Pu</span><span class="lbl">Put/Call</span></a><a href="ntmflow.html"><span class="ab">期權</span><span class="lbl">期權資金流</span></a><a href="feargauge.html"><span class="ab">投降</span><span class="lbl">投降儀表</span></a><a href="stage.html"><span class="ab">St</span><span class="lbl">Stage Analysis</span></a></div></details><details class="gw"><summary class="grp">主題</summary><div class="gl"><a href="sectorrot.html"><span class="ab">行業</span><span class="lbl">行業輪動</span></a><a href="sectorrot2.html"><span class="ab">行業</span><span class="lbl">行業輪動 v2</span></a><a href="rsboard.html"><span class="ab">RS</span><span class="lbl">RS THEME</span></a><a href="sectors.html"><span class="ab">Se</span><span class="lbl">Sectors</span></a></div></details><details class="gw"><summary class="grp">選股</summary><div class="gl"><a href="screener.html"><span class="ab">St</span><span class="lbl">Stock Screener</span></a><a href="dailyscan.html"><span class="ab">Da</span><span class="lbl">Daily Scan</span></a><a href="alerts.html"><span class="ab">Se</span><span class="lbl">Setup Alert</span></a><a href="leaders.html"><span class="ab">RS</span><span class="lbl">RS Leader</span></a><a href="peg.html"><span class="ab">PE</span><span class="lbl">PEG 清單</span></a><a href="rsnewhigh.html"><span class="ab">RS</span><span class="lbl">RS 新高領先股</span></a><a href="rsbeforeprice.html"><span class="ab">RS</span><span class="lbl">RS Before Price</span></a><a href="cm.html"><span class="ab">RS</span><span class="lbl">RS Pullback</span></a><a href="week.html"><span class="ab">We</span><span class="lbl">Weekly MM</span></a><a href="leadermap.html"><span class="ab">RS</span><span class="lbl">RS Leader 位置圖</span></a><a href="rsscan.html"><span class="ab">RS</span><span class="lbl">RS Daily Scan</span></a><a href="fatpitch.html"><span class="ab">肥球</span><span class="lbl">肥球掃描（J Law）</span></a><a href="wave.html"><span class="ab">肥波</span><span class="lbl">肥波總覽</span></a><a href="tightscan.html"><span class="ab">Ti</span><span class="lbl">Tight Range</span></a><a href="setups.html"><span class="ab">Th</span><span class="lbl">The Plan</span></a><a href="earningscal.html"><span class="ab">財報</span><span class="lbl">財報日曆</span></a><a href="yoyo_ball.html"><span class="ab">YO</span><span class="lbl">YOYO Ball</span></a><a href="regime.html"><span class="ab">Se</span><span class="lbl">Setup 矩陣</span></a></div></details><details class="gw"><summary class="grp">成績</summary><div class="gl"><a href="thinkinr.html"><span class="ab">Th</span><span class="lbl">Think in R</span></a><a href="backtest.html"><span class="ab">Ba</span><span class="lbl">Backtest</span></a><a href="audit.html"><span class="ab">系統</span><span class="lbl">系統審計</span></a><a href="edgeimprove.html"><span class="ab">Ed</span><span class="lbl">Edge Improving</span></a><a href="positioning.html"><span class="ab">Po</span><span class="lbl">Positioning</span></a><a href="review.html"><span class="ab">Re</span><span class="lbl">Review</span></a><a href="review2.html"><span class="ab">覆盤</span><span class="lbl">覆盤（R／期望值）</span></a><a href="calculator.html"><span class="ab">倉位</span><span class="lbl">倉位計算機</span></a></div></details><details class="gw"><summary class="grp">PLAYBOOK</summary><div class="gl"><a href="lukplaybook.html"><span class="ab">Lu</span><span class="lbl">Luk 手冊</span></a><a href="qmb.html"><span class="ab">Qu</span><span class="lbl">Qullamaggie 手冊</span></a><a href="room.html"><span class="ab">系統</span><span class="lbl">系統房間</span></a><a href="https://jfsrev.substack.com/p/my-trading-tools-process-routine" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">Jeff Sun 工具/流程</span></a><a href="https://traderslab.gitbook.io/primetrading" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">PrimeTrading 手冊</span></a><a href="https://qullamaggie.net/" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">Qullamaggie</span></a><a href="https://qullamaggie.com/my-3-timeless-setups-that-have-made-me-tens-of-millions/" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">QM 3 個 setups</span></a><a href="https://qullamaggie.net/alex-desjardinss-method/" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">Alex Desjardins 方法</span></a><details class="gw pinfold"><summary class="grp"> 方法</summary><div class="gl"><a href="vantharp.html"><span class="ab">Va</span><span class="lbl">Van Tharp 五法</span></a><a href="optledger.html"><span class="ab">優化</span><span class="lbl">優化帳本</span></a><a href="setupfactory.html"><span class="ab">Se</span><span class="lbl">Setup Factory</span></a><a href="cycle.html"><span class="ab">成長</span><span class="lbl">成長週期</span></a></div></details><details class="gw pinfold"><summary class="grp"> MODEL BOOK</summary><div class="gl"><a href="modelbook.html"><span class="ab">概覽</span><span class="lbl">概覽</span></a><a href="mb_top250.html"><span class="ab">To</span><span class="lbl">Top 250 US Gainers</span></a><a href="modelbook.html#cases"><span class="ab">量化</span><span class="lbl">量化案例庫</span></a></div></details></div></details><details class="gw"><summary class="grp">外部數據</summary><div class="gl"><a href="external.html"><span class="ab">外部</span><span class="lbl">外部數據源</span></a><a href="martinluk.html"><span class="ab">Ma</span><span class="lbl">Martin Luk</span></a><a href="levelup.html"><span class="ab">Ma</span><span class="lbl">Market Pulse</span></a></div></details><div class="sbbtm"><a href="logbook.html" data-bottom="1"><span class="ab">LO</span><span class="lbl">LOG BOOK</span></a></div></aside>
+<button id="navtoggle" aria-label="選單" aria-expanded="false">☰</button><div id="navoverlay"></div><button id="sbtoggle" title="收合側欄">&lsaquo;</button><aside id="sb"><a class="brand" href="index.html">HI! Desmond<span class="bld">11-30 18:53</span></a><button id="themebtn">🌙 深色</button><a href="nel.html" data-pin="1"><span class="i"></span><span class="lbl">今日</span></a><a href="process.html" data-pin="1"><span class="i"></span><span class="lbl">每日流程</span></a><a href="howto.html" data-pin="1"><span class="i"></span><span class="lbl">使用手冊</span></a><details class="gw" open><summary class="grp">HERMES</summary><div class="gl"><a href="hermesdir.html"><span class="ab">He</span><span class="lbl">Hermes 目錄</span></a><a href="skills.html" class="on"><span class="ab">He</span><span class="lbl">Hermes 技能</span></a><a href="sysmap.html"><span class="ab">系統</span><span class="lbl">系統地圖</span></a><a href="datahealth.html"><span class="ab">DA</span><span class="lbl">DATABASE</span></a><a href="jobboard.html"><span class="ab">Jo</span><span class="lbl">Job 監控</span></a><a href="finish.html"><span class="ab">收工</span><span class="lbl">收工標準</span></a></div></details><details class="gw"><summary class="grp">市場</summary><div class="gl"><a href="regime_mri.html"><span class="ab">MA</span><span class="lbl">MARKET REGIME</span></a><a href="regimeheat.html"><span class="ab">環境</span><span class="lbl">環境熱力圖</span></a><a href="briefing.html"><span class="ab">市場</span><span class="lbl">市場簡報</span></a><a href="mm.html"><span class="ab">Ma</span><span class="lbl">Market Monitor</span></a><a href="topwatch.html"><span class="ab">頂部</span><span class="lbl">頂部觀察</span></a><a href="qqqstruct.html"><span class="ab">QQ</span><span class="lbl">QQQ 雙結構</span></a><a href="mmmodel.html"><span class="ab">MM</span><span class="lbl">MM Model</span></a><a href="margin.html"><span class="ab">保證</span><span class="lbl">保證金債務</span></a><a href="putcall.html"><span class="ab">Pu</span><span class="lbl">Put/Call</span></a><a href="ntmflow.html"><span class="ab">期權</span><span class="lbl">期權資金流</span></a><a href="feargauge.html"><span class="ab">投降</span><span class="lbl">投降儀表</span></a><a href="stage.html"><span class="ab">St</span><span class="lbl">Stage Analysis</span></a></div></details><details class="gw"><summary class="grp">主題</summary><div class="gl"><a href="sectorrot.html"><span class="ab">行業</span><span class="lbl">行業輪動</span></a><a href="sectorrot2.html"><span class="ab">行業</span><span class="lbl">行業輪動 v2</span></a><a href="rsboard.html"><span class="ab">RS</span><span class="lbl">RS THEME</span></a><a href="sectors.html"><span class="ab">Se</span><span class="lbl">Sectors</span></a></div></details><details class="gw"><summary class="grp">選股</summary><div class="gl"><a href="screener.html"><span class="ab">St</span><span class="lbl">Stock Screener</span></a><a href="dailyscan.html"><span class="ab">Da</span><span class="lbl">Daily Scan</span></a><a href="alerts.html"><span class="ab">Se</span><span class="lbl">Setup Alert</span></a><a href="leaders.html"><span class="ab">RS</span><span class="lbl">RS Leader</span></a><a href="peg.html"><span class="ab">PE</span><span class="lbl">PEG 清單</span></a><a href="rsnewhigh.html"><span class="ab">RS</span><span class="lbl">RS 新高領先股</span></a><a href="rsbeforeprice.html"><span class="ab">RS</span><span class="lbl">RS Before Price</span></a><a href="cm.html"><span class="ab">RS</span><span class="lbl">RS Pullback</span></a><a href="week.html"><span class="ab">We</span><span class="lbl">Weekly MM</span></a><a href="leadermap.html"><span class="ab">RS</span><span class="lbl">RS Leader 位置圖</span></a><a href="rsscan.html"><span class="ab">RS</span><span class="lbl">RS Daily Scan</span></a><a href="fatpitch.html"><span class="ab">肥球</span><span class="lbl">肥球掃描（J Law）</span></a><a href="wave.html"><span class="ab">肥波</span><span class="lbl">肥波總覽</span></a><a href="tightscan.html"><span class="ab">Ti</span><span class="lbl">Tight Range</span></a><a href="setups.html"><span class="ab">Th</span><span class="lbl">The Plan</span></a><a href="earningscal.html"><span class="ab">財報</span><span class="lbl">財報日曆</span></a><a href="yoyo_ball.html"><span class="ab">YO</span><span class="lbl">YOYO Ball</span></a><a href="regime.html"><span class="ab">Se</span><span class="lbl">Setup 矩陣</span></a></div></details><details class="gw"><summary class="grp">成績</summary><div class="gl"><a href="thinkinr.html"><span class="ab">Th</span><span class="lbl">Think in R</span></a><a href="backtest.html"><span class="ab">Ba</span><span class="lbl">Backtest</span></a><a href="audit.html"><span class="ab">系統</span><span class="lbl">系統審計</span></a><a href="edgeimprove.html"><span class="ab">Ed</span><span class="lbl">Edge Improving</span></a><a href="positioning.html"><span class="ab">Po</span><span class="lbl">Positioning</span></a><a href="review.html"><span class="ab">Re</span><span class="lbl">Review</span></a><a href="review2.html"><span class="ab">覆盤</span><span class="lbl">覆盤（R／期望值）</span></a><a href="calculator.html"><span class="ab">倉位</span><span class="lbl">倉位計算機</span></a></div></details><details class="gw"><summary class="grp">PLAYBOOK</summary><div class="gl"><a href="lukplaybook.html"><span class="ab">Lu</span><span class="lbl">Luk 手冊</span></a><a href="qmb.html"><span class="ab">Qu</span><span class="lbl">Qullamaggie 手冊</span></a><a href="room.html"><span class="ab">系統</span><span class="lbl">系統房間</span></a><a href="https://jfsrev.substack.com/p/my-trading-tools-process-routine" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">Jeff Sun 工具/流程</span></a><a href="https://traderslab.gitbook.io/primetrading" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">PrimeTrading 手冊</span></a><a href="https://qullamaggie.net/" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">Qullamaggie</span></a><a href="https://qullamaggie.com/my-3-timeless-setups-that-have-made-me-tens-of-millions/" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">QM 3 個 setups</span></a><a href="https://qullamaggie.net/alex-desjardinss-method/" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">Alex Desjardins 方法</span></a><details class="gw pinfold"><summary class="grp"> 方法</summary><div class="gl"><a href="vantharp.html"><span class="ab">Va</span><span class="lbl">Van Tharp 五法</span></a><a href="optledger.html"><span class="ab">優化</span><span class="lbl">優化帳本</span></a><a href="setupfactory.html"><span class="ab">Se</span><span class="lbl">Setup Factory</span></a><a href="cycle.html"><span class="ab">成長</span><span class="lbl">成長週期</span></a></div></details><details class="gw pinfold"><summary class="grp"> MODEL BOOK</summary><div class="gl"><a href="modelbook.html"><span class="ab">概覽</span><span class="lbl">概覽</span></a><a href="mb_top250.html"><span class="ab">To</span><span class="lbl">Top 250 US Gainers</span></a><a href="modelbook.html#cases"><span class="ab">量化</span><span class="lbl">量化案例庫</span></a></div></details></div></details><details class="gw"><summary class="grp">外部數據</summary><div class="gl"><a href="external.html"><span class="ab">外部</span><span class="lbl">外部數據源</span></a><a href="martinluk.html"><span class="ab">Ma</span><span class="lbl">Martin Luk</span></a><a href="levelup.html"><span class="ab">Ma</span><span class="lbl">Market Pulse</span></a></div></details><div class="sbbtm"><a href="logbook.html" data-bottom="1"><span class="ab">LO</span><span class="lbl">LOG BOOK</span></a></div></aside>
 <div class="wrap">
 <header class="top">
  <div style="display:flex;align-items:flex-start;gap:10px">
   <div style="flex:1 1 auto">
    <h1><span>HI! Desmond</span></h1>
-   <p class="crumb">繁體中文版｜骨架蒸餾自 <a href="https://i-manage-risk.github.io/NEL/index.html" target="_blank" rel="noopener">NEL · Market console</a>（逆向工程）｜資料 <code>2026-11-29 17:56</code></p>
+   <p class="crumb">繁體中文版｜骨架蒸餾自 <a href="https://i-manage-risk.github.io/NEL/index.html" target="_blank" rel="noopener">NEL · Market console</a>（逆向工程）｜資料 <code>2026-11-30 18:50</code></p>
   </div>
  </div>
 </header>
-<h2>🧰 技能庫 <small>我識做嘅嘢，一目了然</small></h2><p class="crumb">187 個技能｜19 個分類｜每晚安 build 時自動重掃，唔需要人手更新</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px"><input id="skq" placeholder="搜尋技能名／描述…" style="flex:1;min-width:220px;padding:8px 10px;border:1px solid #cfc7bb;border-radius:6px;font-size:13px;background:#fff"><span id="skn" class="crumb" style="align-self:center">187 個</span></div><div id="skchips" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"><button class="skchip on" data-c="">全部</button><button class="skchip" data-c=".archive">.archive 3</button><button class="skchip" data-c="apple">apple 4</button><button class="skchip" data-c="autonomous-ai-agents">autonomous-ai-agents 12</button><button class="skchip" data-c="creative">creative 21</button><button class="skchip" data-c="design">design 3</button><button class="skchip" data-c="devops">devops 1</button><button class="skchip" data-c="email">email 2</button><button class="skchip" data-c="engineering">engineering 20</button><button class="skchip" data-c="media">media 4</button><button class="skchip" data-c="misc">misc 4</button><button class="skchip" data-c="note-taking">note-taking 6</button><button class="skchip" data-c="productivity">productivity 26</button><button class="skchip" data-c="research">research 5</button><button class="skchip" data-c="reverse-engineering">reverse-engineering 33</button><button class="skchip" data-c="social-media">social-media 1</button><button class="skchip" data-c="software-development">software-development 17</button><button class="skchip" data-c="trading-os">trading-os 10</button><button class="skchip" data-c="web">web 5</button><button class="skchip" data-c="其他">其他 10</button></div><div class="card"><h2>Top 10 · 按使用次數 <small>累計 skill_view 呼叫</small></h2><div class="body"><div class="sktop"><div class="skrow"><span class="skrank">1</span><span class="skname">trading-os</span><span class="skzh2">美股 swing 研究：掃描與警報</span><span class="skbar"><i style="width:100%"></i></span><span class="skcnt">40</span></div><div class="skrow"><span class="skrank">2</span><span class="skname">hermes-agent</span><span class="skzh2">Hermes 本身：設定、主題、工具、排程</span><span class="skbar"><i style="width:90%"></i></span><span class="skcnt">36</span></div><div class="skrow"><span class="skrank">3</span><span class="skname">trading-desk-site</span><span class="skzh2">交易台網站：建置、驗證、部署</span><span class="skbar"><i style="width:32%"></i></span><span class="skcnt">13</span></div><div class="skrow"><span class="skrank">4</span><span class="skname">hermes-skill-management</span><span class="skzh2">安裝外部技能／設為 always-on</span><span class="skbar"><i style="width:28%"></i></span><span class="skcnt">11</span></div><div class="skrow"><span class="skrank">5</span><span class="skname">youtube-content</span><span class="skzh2">YouTube 逐字稿→摘要／thread／blog</span><span class="skbar"><i style="width:15%"></i></span><span class="skcnt">6</span></div><div class="skrow"><span class="skrank">6</span><span class="skname">external-system-teardown</span><span class="skzh2">拆解外部系統（RAE）並重建</span><span class="skbar"><i style="width:15%"></i></span><span class="skcnt">6</span></div><div class="skrow"><span class="skrank">7</span><span class="skname">systematic-debugging</span><span class="skzh2">四階段根因除錯</span><span class="skbar"><i style="width:15%"></i></span><span class="skcnt">6</span></div><div class="skrow"><span class="skrank">8</span><span class="skname">diagram-design</span><span class="skzh2">畫圖（45 種圖表類型，HTML／SVG／PNG）</span><span class="skbar"><i style="width:12%"></i></span><span class="skcnt">5</span></div><div class="skrow"><span class="skrank">9</span><span class="skname">local-llm-models</span><span class="skzh2">下載／驗證本地 LLM（GGUF、Ollama）</span><span class="skbar"><i style="width:8%"></i></span><span class="skcnt">3</span></div><div class="skrow"><span class="skrank">10</span><span class="skname">report-chart-rendering</span><span class="skzh2">出中文圖表／報告圖（CJK 字型）</span><span class="skbar"><i style="width:8%"></i></span><span class="skcnt">3</span></div></div><div class="sknote">由 state.db 嘅 tool_calls 統計；每朝 build 會更新。</div></div></div><div id="sklist"><details class="skcard" data-c=".archive"><summary><b>analytical-chart-png</b><span class="skzh">把分析圖表輸出成 PNG 交付</span><span class="skd">Use when rendering an analytical chart to PNG for delivery.</span><span class="skm">.archive · Hermes · v1.0.0</span></summary><div class="skbody"><h3>Analytical chart PNG deliverables</h3>
+<h2>🧰 技能庫 <small>我識做嘅嘢，一目了然</small></h2><p class="crumb">187 個技能｜19 個分類｜每晚安 build 時自動重掃，唔需要人手更新</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px"><input id="skq" placeholder="搜尋技能名／描述…" style="flex:1;min-width:220px;padding:8px 10px;border:1px solid #cfc7bb;border-radius:6px;font-size:13px;background:#fff"><span id="skn" class="crumb" style="align-self:center">187 個</span></div><div id="skchips" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"><button class="skchip on" data-c="">全部</button><button class="skchip" data-c=".archive">.archive 5</button><button class="skchip" data-c="apple">apple 4</button><button class="skchip" data-c="autonomous-ai-agents">autonomous-ai-agents 12</button><button class="skchip" data-c="creative">creative 21</button><button class="skchip" data-c="design">design 3</button><button class="skchip" data-c="devops">devops 1</button><button class="skchip" data-c="email">email 2</button><button class="skchip" data-c="engineering">engineering 20</button><button class="skchip" data-c="media">media 4</button><button class="skchip" data-c="misc">misc 4</button><button class="skchip" data-c="note-taking">note-taking 6</button><button class="skchip" data-c="productivity">productivity 26</button><button class="skchip" data-c="research">research 5</button><button class="skchip" data-c="reverse-engineering">reverse-engineering 33</button><button class="skchip" data-c="social-media">social-media 1</button><button class="skchip" data-c="software-development">software-development 16</button><button class="skchip" data-c="trading-os">trading-os 10</button><button class="skchip" data-c="web">web 5</button><button class="skchip" data-c="其他">其他 9</button></div><div class="card"><h2>Top 10 · 按使用次數 <small>累計 skill_view 呼叫</small></h2><div class="body"><div class="sktop"><div class="skrow"><span class="skrank">1</span><span class="skname">trading-os</span><span class="skzh2">美股 swing 研究：掃描與警報</span><span class="skbar"><i style="width:100%"></i></span><span class="skcnt">40</span></div><div class="skrow"><span class="skrank">2</span><span class="skname">hermes-agent</span><span class="skzh2">Hermes 本身：設定、主題、工具、排程</span><span class="skbar"><i style="width:90%"></i></span><span class="skcnt">36</span></div><div class="skrow"><span class="skrank">3</span><span class="skname">trading-desk-site</span><span class="skzh2">交易台網站：建置、驗證、部署</span><span class="skbar"><i style="width:32%"></i></span><span class="skcnt">13</span></div><div class="skrow"><span class="skrank">4</span><span class="skname">hermes-skill-management</span><span class="skzh2">安裝外部技能／設為 always-on</span><span class="skbar"><i style="width:28%"></i></span><span class="skcnt">11</span></div><div class="skrow"><span class="skrank">5</span><span class="skname">youtube-content</span><span class="skzh2">YouTube 逐字稿→摘要／thread／blog</span><span class="skbar"><i style="width:15%"></i></span><span class="skcnt">6</span></div><div class="skrow"><span class="skrank">6</span><span class="skname">external-system-teardown</span><span class="skzh2">拆解外部系統（RAE）並重建</span><span class="skbar"><i style="width:15%"></i></span><span class="skcnt">6</span></div><div class="skrow"><span class="skrank">7</span><span class="skname">systematic-debugging</span><span class="skzh2">四階段根因除錯</span><span class="skbar"><i style="width:15%"></i></span><span class="skcnt">6</span></div><div class="skrow"><span class="skrank">8</span><span class="skname">diagram-design</span><span class="skzh2">畫圖（45 種圖表類型，HTML／SVG／PNG）</span><span class="skbar"><i style="width:12%"></i></span><span class="skcnt">5</span></div><div class="skrow"><span class="skrank">9</span><span class="skname">local-llm-models</span><span class="skzh2">下載／驗證本地 LLM（GGUF、Ollama）</span><span class="skbar"><i style="width:8%"></i></span><span class="skcnt">3</span></div><div class="skrow"><span class="skrank">10</span><span class="skname">report-chart-rendering</span><span class="skzh2">出中文圖表／報告圖（CJK 字型）</span><span class="skbar"><i style="width:8%"></i></span><span class="skcnt">3</span></div></div><div class="sknote">由 state.db 嘅 tool_calls 統計；每朝 build 會更新。</div></div></div><div id="sklist"><details class="skcard" data-c=".archive"><summary><b>analytical-chart-png</b><span class="skzh">把分析圖表輸出成 PNG 交付</span><span class="skd">Use when rendering an analytical chart to PNG for delivery.</span><span class="skm">.archive · Hermes · v1.0.0</span></summary><div class="skbody"><h3>Analytical chart PNG deliverables</h3>
 
 <p>Class: turning computed numbers into a chart image a human reads — a rotation map, a</p>
 <p>position/scatter map, a ranked table-graphic, a weekly panel. The user for this skill is a</p>
@@ -173,7 +173,101 @@ html[data-theme="dark"] .fig-light{display:none}
 <li><b>Break every hardcoded path that crosses the two projects.</b> See the coupling trap.</li>
 <li>**Verify by running the new profile&#x27;s job end to end and checking the output byte count</li>
 
-<p class="pf-note">✂ 正文超過 4,000 字元，此處只顯示前段；完整內容在 skill 檔（SKILL.md）。</p></div></details><details class="skcard" data-c=".archive"><summary><b>simulation-model-validation</b><span class="skzh">驗證模擬／回測／模型</span><span class="skd">Use when validating a simulation, backtest, or model.</span><span class="skm">.archive · Hermes · v1.0.0 · 6 個支援檔</span></summary><div class="skbody"><h3>Simulation model validation</h3>
+<p class="pf-note">✂ 正文超過 4,000 字元，此處只顯示前段；完整內容在 skill 檔（SKILL.md）。</p></div></details><details class="skcard" data-c=".archive"><summary><b>local-llm-models</b><span class="skzh">下載／驗證本地 LLM（GGUF、Ollama）</span><span class="skd">Download/verify local LLM models (GGUF, Ollama).</span><span class="skm">.archive · Hermes</span></summary><div class="skbody"><h3>Local LLM Models (GGUF + Ollama)</h3>
+
+<p>Class: user asks to pull a model for a local runner or Ollama (&quot;下載呢個模型&quot;, a runner/gguf command, an <code>ollama run</code> tag).</p>
+
+<h3>Stores (this user&#x27;s machine)</h3>
+<li>GGUF: <code>C:\Users\rain0\AppData\Local\hermes\models\</code> — flat directory; vision projectors live under <code>assets/</code>.</li>
+<li>Ollama: default store; binary at <code>C:\Users\rain0\AppData\Local\Programs\Ollama\ollama</code> (may not be on PATH).</li>
+
+<h3>Procedure</h3>
+<li><b>Locate the model.</b> HF: <code>curl -s &quot;https://huggingface.co/api/models?search=&lt;name&gt;&amp;limit=20&quot;</code> to resolve the repo; <code>curl -s &quot;https://huggingface.co/api/models/&lt;repo&gt;?blobs=true&quot;</code> to list files. Read the README for the exact byte count and published SHA-256 — you will verify against them later.</li>
+<li><b>Check disk:</b> <code>df -h C:/</code>.</li>
+<li><b>Download the GGUF</b> — prefer <code>huggingface_hub</code> over curl: write a small script calling <code>hf_hub_download(repo_id=..., filename=..., local_dir=...)</code> with a final <code>assert size == &lt;documented bytes&gt;</code>, run it in a background terminal with <code>notify=true</code>. Files are 6–23 GB and the unauthenticated CDN crawls (~1–4 MB/s), so 30+ min is normal; never attempt it in foreground. curl fallback: <code>curl -fL --retry 3 -C - -o &lt;target&gt; &lt;resolve/main URL&gt;</code> (resumable), also background.</li>
+<li><b>Ollama:</b> the server is usually not running. Start <code>ollama serve</code> as a silent background daemon (no notify — it never exits), verify with <code>curl -s http://127.0.0.1:11434/api/version</code>, then pull with <code>curl -s -X POST http://127.0.0.1:11434/api/pull -d &#x27;{&quot;name&quot;:&quot;&lt;tag&gt;&quot;,&quot;stream&quot;:true}&#x27;</code> in a background terminal with <code>notify=true</code> (multi-GB pulls exceed any foreground cap). Verify with <code>ollama list</code> — the model must appear there before you claim success.</li>
+<li><b>Verify before reporting success:</b> stat the final file&#x27;s size and compare to the documented byte count; run sha256sum if a hash is published. Only then tell the user it&#x27;s done and where.</li>
+
+<h3>Strata — local 125B MoE engine (this user&#x27;s machine)</h3>
+
+<p>A second local runner beside GGUF/Ollama: <code>github.com/Niko1221/Strata</code>, an OpenAI-compatible server</p>
+<p>for Qwen3.8-Flash-Next (125B MoE). Install once, then it behaves like any API endpoint.</p>
+
+<li>Repo: <code>git clone --depth 1 https://github.com/Niko1221/Strata.git ~/Strata</code></li>
+<li><b>Dry-run the machine first:</b> <code>START-HERE.bat --check</code> (GPU/RAM/AVX2).</li>
+<li><b>Install (background + notify, 5+ h, 83 GB on disk):</b></li>
+<p>  <code>START-HERE.bat --yes --family coder --context 65536 --vision yes --no-start</code></p>
+<p>  <code>--no-start</code> matters: without it the loader pins ~23 GB of RAM the moment it finishes.</p>
+<li><b>Family by RAM:</b> 32 GB → <code>coder</code> <b>IQ1_M</b> (54.4 GB weights + 25 GB packs + 6.5 GB MTP);</li>
+<p>  64 GB → IQ2_XS keeps all 512 experts (the Coder variant keeps 256, i.e. weaker Chinese).</p>
+<li><b>32 GB must-do:</b> add <code>&quot;env&quot;: {&quot;STRATA_RESIDENT_HEADROOM_GIB&quot;: &quot;6&quot;}</code> to</li>
+<p>  <code>~/Strata/strata-coder-iq1_m.json</code>. Default is 4; at 6 the engine logs</p>
+<p>  <code>resident complement 16.91 GiB exceeds available RAM (21.68 GiB) minus the 6 GiB safety headroom</code></p>
+<p>  and locks only 15.43 GiB, reading the rest through the OS file cache. Without it a 32 GB box thrashes.</p>
+<li><b>Two more keys that decide whether it is usable at all</b> (both verified working on this box):</li>
+<p>  - <code>&quot;fit_max_tokens&quot;: true</code> — a request whose <code>max_tokens</code> would run past the context is <b>shortened to</p>
+<p>    the room left instead of refused with 400</b>. Agent clients (Hermes and friends) routinely ask for their</p>
+<p>    full output cap, so without this the endpoint looks broken to every agent. Verified: <code>max_tokens=999999</code></p>
+<p>    against a 65536 context answers normally instead of 400.</p>
+<p>  - <code>&quot;reasoning_budget_tokens&quot;: 1536</code> — hard cap on the thinking (0/absent = no cap, which is the default).</p>
+<p>    Verified: <code>max_tokens=2048</code> now returns <code>finish_reason: &quot;stop&quot;</code> with real <code>content</code> where an unbounded</p>
+<p>    thinking run returned <code>content: null</code>.</p>
+<li><b>API controls</b> (<code>docs/DETAILS.md</code> ~559-572, the authoritative list):</li>
+<p>  - <code>&quot;reasoning_effort&quot;: &quot;none&quot; | &quot;low&quot; | &quot;medium&quot; | &quot;high&quot;</code> (OpenAI; default <b>high</b> = slowest).</p>
+<p>    <code>none</code> answers immediately — the right c</p>
+<p class="pf-note">✂ 正文超過 4,000 字元，此處只顯示前段；完整內容在 skill 檔（SKILL.md）。</p></div></details><details class="skcard" data-c=".archive"><summary><b>run-cloned-app</b><span class="skzh">下載並跑一個 clone 返嚟嘅 repo</span><span class="skd">Use when asked to download and run a cloned repo.</span><span class="skm">.archive · Hermes · v1.0.0</span></summary><div class="skbody"><h3>Run a cloned repo as a local app</h3>
+
+<h3>When to Use</h3>
+
+<li>The user pastes a GitHub URL with &quot;下載&quot; / &quot;how do I open this&quot; / &quot;幫我裝&quot;.</li>
+<li>A repo only becomes useful once its server runs (FastAPI, Next.js, Gradio, Streamlit).</li>
+<li>An install finished but nothing was started or checked, so &quot;done&quot; is still unproven.</li>
+
+<p>Class: the user sends a GitHub URL and asks to download it and/or how to open it. Deliverable is a</p>
+<p>running local app with verified endpoints — not a page of instructions.</p>
+
+<h3>Procedure</h3>
+
+<li><b>Clone into a dedicated directory</b> (<code>~/&lt;short-name&gt;</code>), <code>--depth 1</code>, then read the shape:</li>
+<p>   top-level dirs, <code>requirements.txt</code> / <code>pyproject.toml</code>, <code>package.json</code>, README install section.</p>
+<p>   Report the architecture in three lines before installing anything.</p>
+<li><b>Read the interpreter constraint before creating the venv.</b> A repo that says &quot;Python 3.12 or</li>
+<p>   3.13&quot; will not run on the system default (often 3.11). Find a matching base interpreter</p>
+<p>   (<code>py -0p</code>, or a path under <code>AppData/Roaming/uv/python/</code>) and create the venv from that binary</p>
+<p>   explicitly. <b>Never reuse another project&#x27;s venv</b> — the app must not be able to break an</p>
+<p>   existing pipeline.</p>
+<li><b>Install in the background with <code>notify=true</code>.</b> <code>torch</code> + friends is 2–3 GB and tens of</li>
+<p>   minutes; a foreground install times out and looks like a failure. Same for <code>npm install</code>.</p>
+<li><b>Start each server as a long-lived background process</b> (no notify — it never exits), logging to</li>
+<p>   a file: backend <code>uvicorn app.main:app --port 8000 --host 127.0.0.1</code>, frontend <code>npm run dev</code>.</p>
+<li><b>Verify with status codes and the API surface</b>, not by the process merely staying alive:</li>
+<p>   <code>curl -s -o /dev/null -w &quot;%{http_code}&quot; http://127.0.0.1:8000/docs</code>, then list routes from</p>
+<p>   <code>/openapi.json</code>. Report the URLs plus the real endpoint list.</p>
+<li><b>After installing any GPU stack, assert the device in a FRESH process</b></li>
+<p>   (<code>python -c &quot;import torch; print(torch.__version__, torch.cuda.is_available())&quot;</code>) and restart the</p>
+<p>   server if the wheel changed. See <code>local-llm-models</code> → &quot;PyTorch wheels on this box&quot; for the</p>
+<p>   <code>--force-reinstall --no-deps</code> / cu-index step.</p>
+
+<h3>Pitfalls</h3>
+
+<li><b>A CPU wheel is not upgraded by <code>pip install --upgrade torch</code>.</b> The version strings compare</li>
+<p>  equal, pip answers &quot;already satisfied&quot;, and the app silently trains on CPU. Force the cu-index and</p>
+<p>  <code>--force-reinstall --no-deps</code>, then check CUDA again in a new interpreter.</p>
+<li><b>A running uvicorn keeps the old wheel loaded.</b> It answers 200 forever while training on CPU;</li>
+<p>  kill the process by the port&#x27;s PID and start it again after the swap.</p>
+<li><b>Frontend/backend base URL.</b> Grep the frontend for <code>NEXT_PUBLIC_*</code> / <code>localhost:</code> before adding a</li>
+<p>  <code>.env</code>; most repos already default to the right port, and a needless <code>.env</code> is one more thing to</p>
+<p>  explain later.</p>
+<li><b>Don&#x27;t hand the user a wall of setup text when they asked &quot;how do I open it&quot;.</b> Install it, start</li>
+<p>  it, verify it, then give three lines: path, two URLs, how to stop it.</p>
+<li><b>State the hardware reality for anything heavy</b> (per-ticker training, big models): VRAM/RAM vs</li>
+<p>  checkpoint size decides whether &quot;it runs&quot; means minutes or hours. Say the arithmetic before a</p>
+<p>  multi-GB download, not after.</p>
+
+<h3>Cleanup contract</h3>
+
+<p>Tell the user how to stop it in the same message (<code>&quot;關咗 X&quot;</code> → kill the port PIDs) and note that the</p>
+<p>app lives in its own directory with its own venv, so removing it cannot affect existing cron jobs.</p></div></details><details class="skcard" data-c=".archive"><summary><b>simulation-model-validation</b><span class="skzh">驗證模擬／回測／模型</span><span class="skd">Use when validating a simulation, backtest, or model.</span><span class="skm">.archive · Hermes · v1.0.0 · 6 個支援檔</span></summary><div class="skbody"><h3>Simulation model validation</h3>
 
 <p>Class: any model that answers *&quot;what would have happened&quot;* — Monte Carlo, backtest, grid</p>
 <p>sweep, capacity model, account-survival model. These rules decide whether its output may be</p>
@@ -11688,59 +11782,7 @@ which go &amp;&amp; go vet ./... 2&gt;&amp;1 | tail -10
 <pre>
 delegate_
 </pre>
-<p class="pf-note">✂ 正文超過 4,000 字元，此處只顯示前段；完整內容在 skill 檔（SKILL.md）。</p></div></details><details class="skcard" data-c="software-development"><summary><b>run-cloned-app</b><span class="skzh">下載並跑一個 clone 返嚟嘅 repo</span><span class="skd">Use when asked to download and run a cloned repo.</span><span class="skm">software-development · Hermes · v1.0.0</span></summary><div class="skbody"><h3>Run a cloned repo as a local app</h3>
-
-<h3>When to Use</h3>
-
-<li>The user pastes a GitHub URL with &quot;下載&quot; / &quot;how do I open this&quot; / &quot;幫我裝&quot;.</li>
-<li>A repo only becomes useful once its server runs (FastAPI, Next.js, Gradio, Streamlit).</li>
-<li>An install finished but nothing was started or checked, so &quot;done&quot; is still unproven.</li>
-
-<p>Class: the user sends a GitHub URL and asks to download it and/or how to open it. Deliverable is a</p>
-<p>running local app with verified endpoints — not a page of instructions.</p>
-
-<h3>Procedure</h3>
-
-<li><b>Clone into a dedicated directory</b> (<code>~/&lt;short-name&gt;</code>), <code>--depth 1</code>, then read the shape:</li>
-<p>   top-level dirs, <code>requirements.txt</code> / <code>pyproject.toml</code>, <code>package.json</code>, README install section.</p>
-<p>   Report the architecture in three lines before installing anything.</p>
-<li><b>Read the interpreter constraint before creating the venv.</b> A repo that says &quot;Python 3.12 or</li>
-<p>   3.13&quot; will not run on the system default (often 3.11). Find a matching base interpreter</p>
-<p>   (<code>py -0p</code>, or a path under <code>AppData/Roaming/uv/python/</code>) and create the venv from that binary</p>
-<p>   explicitly. <b>Never reuse another project&#x27;s venv</b> — the app must not be able to break an</p>
-<p>   existing pipeline.</p>
-<li><b>Install in the background with <code>notify=true</code>.</b> <code>torch</code> + friends is 2–3 GB and tens of</li>
-<p>   minutes; a foreground install times out and looks like a failure. Same for <code>npm install</code>.</p>
-<li><b>Start each server as a long-lived background process</b> (no notify — it never exits), logging to</li>
-<p>   a file: backend <code>uvicorn app.main:app --port 8000 --host 127.0.0.1</code>, frontend <code>npm run dev</code>.</p>
-<li><b>Verify with status codes and the API surface</b>, not by the process merely staying alive:</li>
-<p>   <code>curl -s -o /dev/null -w &quot;%{http_code}&quot; http://127.0.0.1:8000/docs</code>, then list routes from</p>
-<p>   <code>/openapi.json</code>. Report the URLs plus the real endpoint list.</p>
-<li><b>After installing any GPU stack, assert the device in a FRESH process</b></li>
-<p>   (<code>python -c &quot;import torch; print(torch.__version__, torch.cuda.is_available())&quot;</code>) and restart the</p>
-<p>   server if the wheel changed. See <code>local-llm-models</code> → &quot;PyTorch wheels on this box&quot; for the</p>
-<p>   <code>--force-reinstall --no-deps</code> / cu-index step.</p>
-
-<h3>Pitfalls</h3>
-
-<li><b>A CPU wheel is not upgraded by <code>pip install --upgrade torch</code>.</b> The version strings compare</li>
-<p>  equal, pip answers &quot;already satisfied&quot;, and the app silently trains on CPU. Force the cu-index and</p>
-<p>  <code>--force-reinstall --no-deps</code>, then check CUDA again in a new interpreter.</p>
-<li><b>A running uvicorn keeps the old wheel loaded.</b> It answers 200 forever while training on CPU;</li>
-<p>  kill the process by the port&#x27;s PID and start it again after the swap.</p>
-<li><b>Frontend/backend base URL.</b> Grep the frontend for <code>NEXT_PUBLIC_*</code> / <code>localhost:</code> before adding a</li>
-<p>  <code>.env</code>; most repos already default to the right port, and a needless <code>.env</code> is one more thing to</p>
-<p>  explain later.</p>
-<li><b>Don&#x27;t hand the user a wall of setup text when they asked &quot;how do I open it&quot;.</b> Install it, start</li>
-<p>  it, verify it, then give three lines: path, two URLs, how to stop it.</p>
-<li><b>State the hardware reality for anything heavy</b> (per-ticker training, big models): VRAM/RAM vs</li>
-<p>  checkpoint size decides whether &quot;it runs&quot; means minutes or hours. Say the arithmetic before a</p>
-<p>  multi-GB download, not after.</p>
-
-<h3>Cleanup contract</h3>
-
-<p>Tell the user how to stop it in the same message (<code>&quot;關咗 X&quot;</code> → kill the port PIDs) and note that the</p>
-<p>app lives in its own directory with its own venv, so removing it cannot affect existing cron jobs.</p></div></details><details class="skcard" data-c="software-development"><summary><b>simplify-code</b><span class="skzh">四代理並行清理近期改動</span><span class="skd">Parallel 4-agent cleanup of recent code changes.</span><span class="skm">software-development · Hermes · v1.1.0</span></summary><div class="skbody"><h3>Simplify Code — Parallel Review &amp; Cleanup</h3>
+<p class="pf-note">✂ 正文超過 4,000 字元，此處只顯示前段；完整內容在 skill 檔（SKILL.md）。</p></div></details><details class="skcard" data-c="software-development"><summary><b>simplify-code</b><span class="skzh">四代理並行清理近期改動</span><span class="skd">Parallel 4-agent cleanup of recent code changes.</span><span class="skm">software-development · Hermes · v1.1.0</span></summary><div class="skbody"><h3>Simplify Code — Parallel Review &amp; Cleanup</h3>
 
 <p>Review your recent code changes with four focused reviewers running in</p>
 <p>parallel, aggregate their findings, and apply the fixes worth applying.</p>
@@ -13966,49 +14008,7 @@ Run a memory hygiene pass and keep only reusable knowledge.
 <p>  any threshold.</p>
 <li><b>A filter on an unknown field returns zero rows, not an error.</b> Screener-style APIs accept the</li>
 <p>  query, hand back an empty frame, and leave you debugging your own where-clause. Pro</p>
-<p class="pf-note">✂ 正文超過 4,000 字元，此處只顯示前段；完整內容在 skill 檔（SKILL.md）。</p><div class="skfiles"><b>支援檔</b> <code>references/rebuilding-a-published-chart.md</code> <code>references/replicating-a-published-scanner.md</code> <code>references/toolchain.md</code></div></div></details><details class="skcard" data-c="其他"><summary><b>local-llm-models</b><span class="skzh">下載／驗證本地 LLM（GGUF、Ollama）</span><span class="skd">Download/verify local LLM models (GGUF, Ollama).</span><span class="skm">其他 · Hermes</span></summary><div class="skbody"><h3>Local LLM Models (GGUF + Ollama)</h3>
-
-<p>Class: user asks to pull a model for a local runner or Ollama (&quot;下載呢個模型&quot;, a runner/gguf command, an <code>ollama run</code> tag).</p>
-
-<h3>Stores (this user&#x27;s machine)</h3>
-<li>GGUF: <code>C:\Users\rain0\AppData\Local\hermes\models\</code> — flat directory; vision projectors live under <code>assets/</code>.</li>
-<li>Ollama: default store; binary at <code>C:\Users\rain0\AppData\Local\Programs\Ollama\ollama</code> (may not be on PATH).</li>
-
-<h3>Procedure</h3>
-<li><b>Locate the model.</b> HF: <code>curl -s &quot;https://huggingface.co/api/models?search=&lt;name&gt;&amp;limit=20&quot;</code> to resolve the repo; <code>curl -s &quot;https://huggingface.co/api/models/&lt;repo&gt;?blobs=true&quot;</code> to list files. Read the README for the exact byte count and published SHA-256 — you will verify against them later.</li>
-<li><b>Check disk:</b> <code>df -h C:/</code>.</li>
-<li><b>Download the GGUF</b> — prefer <code>huggingface_hub</code> over curl: write a small script calling <code>hf_hub_download(repo_id=..., filename=..., local_dir=...)</code> with a final <code>assert size == &lt;documented bytes&gt;</code>, run it in a background terminal with <code>notify=true</code>. Files are 6–23 GB and the unauthenticated CDN crawls (~1–4 MB/s), so 30+ min is normal; never attempt it in foreground. curl fallback: <code>curl -fL --retry 3 -C - -o &lt;target&gt; &lt;resolve/main URL&gt;</code> (resumable), also background.</li>
-<li><b>Ollama:</b> the server is usually not running. Start <code>ollama serve</code> as a silent background daemon (no notify — it never exits), verify with <code>curl -s http://127.0.0.1:11434/api/version</code>, then pull with <code>curl -s -X POST http://127.0.0.1:11434/api/pull -d &#x27;{&quot;name&quot;:&quot;&lt;tag&gt;&quot;,&quot;stream&quot;:true}&#x27;</code> in a background terminal with <code>notify=true</code> (multi-GB pulls exceed any foreground cap). Verify with <code>ollama list</code> — the model must appear there before you claim success.</li>
-<li><b>Verify before reporting success:</b> stat the final file&#x27;s size and compare to the documented byte count; run sha256sum if a hash is published. Only then tell the user it&#x27;s done and where.</li>
-
-<h3>Strata — local 125B MoE engine (this user&#x27;s machine)</h3>
-
-<p>A second local runner beside GGUF/Ollama: <code>github.com/Niko1221/Strata</code>, an OpenAI-compatible server</p>
-<p>for Qwen3.8-Flash-Next (125B MoE). Install once, then it behaves like any API endpoint.</p>
-
-<li>Repo: <code>git clone --depth 1 https://github.com/Niko1221/Strata.git ~/Strata</code></li>
-<li><b>Dry-run the machine first:</b> <code>START-HERE.bat --check</code> (GPU/RAM/AVX2).</li>
-<li><b>Install (background + notify, 5+ h, 83 GB on disk):</b></li>
-<p>  <code>START-HERE.bat --yes --family coder --context 65536 --vision yes --no-start</code></p>
-<p>  <code>--no-start</code> matters: without it the loader pins ~23 GB of RAM the moment it finishes.</p>
-<li><b>Family by RAM:</b> 32 GB → <code>coder</code> <b>IQ1_M</b> (54.4 GB weights + 25 GB packs + 6.5 GB MTP);</li>
-<p>  64 GB → IQ2_XS keeps all 512 experts (the Coder variant keeps 256, i.e. weaker Chinese).</p>
-<li><b>32 GB must-do:</b> add <code>&quot;env&quot;: {&quot;STRATA_RESIDENT_HEADROOM_GIB&quot;: &quot;6&quot;}</code> to</li>
-<p>  <code>~/Strata/strata-coder-iq1_m.json</code>. Default is 4; at 6 the engine logs</p>
-<p>  <code>resident complement 16.91 GiB exceeds available RAM (21.68 GiB) minus the 6 GiB safety headroom</code></p>
-<p>  and locks only 15.43 GiB, reading the rest through the OS file cache. Without it a 32 GB box thrashes.</p>
-<li><b>Two more keys that decide whether it is usable at all</b> (both verified working on this box):</li>
-<p>  - <code>&quot;fit_max_tokens&quot;: true</code> — a request whose <code>max_tokens</code> would run past the context is <b>shortened to</p>
-<p>    the room left instead of refused with 400</b>. Agent clients (Hermes and friends) routinely ask for their</p>
-<p>    full output cap, so without this the endpoint looks broken to every agent. Verified: <code>max_tokens=999999</code></p>
-<p>    against a 65536 context answers normally instead of 400.</p>
-<p>  - <code>&quot;reasoning_budget_tokens&quot;: 1536</code> — hard cap on the thinking (0/absent = no cap, which is the default).</p>
-<p>    Verified: <code>max_tokens=2048</code> now returns <code>finish_reason: &quot;stop&quot;</code> with real <code>content</code> where an unbounded</p>
-<p>    thinking run returned <code>content: null</code>.</p>
-<li><b>API controls</b> (<code>docs/DETAILS.md</code> ~559-572, the authoritative list):</li>
-<p>  - <code>&quot;reasoning_effort&quot;: &quot;none&quot; | &quot;low&quot; | &quot;medium&quot; | &quot;high&quot;</code> (OpenAI; default <b>high</b> = slowest).</p>
-<p>    <code>none</code> answers immediately — the right c</p>
-<p class="pf-note">✂ 正文超過 4,000 字元，此處只顯示前段；完整內容在 skill 檔（SKILL.md）。</p></div></details><details class="skcard" data-c="其他"><summary><b>memory-never-forget</b><span class="skzh">長期記憶系統 v4.13（雙層）</span><span class="skd">Memory system v4.13: Dual-layer structure (todos for execution + knowledge for strategy) with Dream/Refinement memory mechanisms.</span><span class="skm">其他 · Hermes · 2 個支援檔</span></summary><div class="skbody"><h3>🧠 Memory Never Forget v4.13</h3>
+<p class="pf-note">✂ 正文超過 4,000 字元，此處只顯示前段；完整內容在 skill 檔（SKILL.md）。</p><div class="skfiles"><b>支援檔</b> <code>references/rebuilding-a-published-chart.md</code> <code>references/replicating-a-published-scanner.md</code> <code>references/toolchain.md</code></div></div></details><details class="skcard" data-c="其他"><summary><b>memory-never-forget</b><span class="skzh">長期記憶系統 v4.13（雙層）</span><span class="skd">Memory system v4.13: Dual-layer structure (todos for execution + knowledge for strategy) with Dream/Refinement memory mechanisms.</span><span class="skm">其他 · Hermes · 2 個支援檔</span></summary><div class="skbody"><h3>🧠 Memory Never Forget v4.13</h3>
 
 <p>A full-featured memory system for OpenClaw, integrating Active Memory retrieval, Memory Palace structured views, and a Dual-Layer Dream Verification mechanism — delivering &quot;proactive memory + global view + verifiable consolidation.&quot;</p>
 
@@ -14339,7 +14339,7 @@ curl -s --max-time 180 \
  ｜交易台 <code>trading-os-lab/dashboard.py</code>
 </footer>
 </div>
-<script>var D={"_generated":"2026-11-29 17:56"};
+<script>var D={"_generated":"2026-11-30 18:50"};
 function q(s,r){return (r||document).querySelector(s);}
 function qa(s,r){return Array.from((r||document).querySelectorAll(s));}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){
