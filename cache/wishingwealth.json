@@ -1,15 +1,15 @@
 {
  "status": "OK",
- "gmi": 1,
+ "gmi": 0,
  "gmi_max": 6,
  "gmi2": 5,
  "gmi2_max": 9,
- "t2108": 43.0,
+ "t2108": 41.0,
  "color": null,
- "qqq_day": 31,
+ "qqq_day": 32,
  "qqq_dir": "down",
- "title": "Day 31 of $QQQ short term down-trend. QQQ may be forming a Stage 4 decline and is in a daily BWR down-trend. See 10:30 weekly chart and daily modified Guppy cha",
- "published": "Mon, 30 Nov 2026 01:06:53 +0000",
+ "title": "Day 32 of $QQQ short term down-trend; GMI=0; QQQ and major indexes remain in BWR down-trends, see daily Guppy chart for QQQ.",
+ "published": "Tue, 01 Dec 2026 02:10:16 +0000",
  "source": "https://wishingwealthblog.com/feed/",
- "_ts": 1796053978.8734565
+ "_ts": 1796121913.5092347
 }
