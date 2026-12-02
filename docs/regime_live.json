@@ -8,10 +8,10 @@
  "diff": "CHOP",
  "opp": "觀察：等待 breadth 或結構確認",
  "delta": null,
- "mmtw": 48.34,
+ "mmtw": 48.19,
  "mmtw_rising": false,
  "oversold": false,
- "mmfi": 40.15,
+ "mmfi": 40.05,
  "mmfi_n": 5084,
  "mmfi_asof": "2026-12-03",
  "delta_txt": "昨日資料建立中",
@@ -28,7 +28,7 @@
    "name": "MMTW 寬度",
    "w": 20,
    "s": 9.4,
-   "d": "48.3%"
+   "d": "48.2%"
   },
   {
    "n": 3,
@@ -49,7 +49,7 @@
    "name": "VIX 風險",
    "w": 10,
    "s": 7.0,
-   "d": "18.5｜HOLD 持倉觀察"
+   "d": "18.6｜HOLD 持倉觀察"
   },
   {
    "n": 6,
@@ -66,5 +66,5 @@
    "d": "12 月 +1.0%｜季節順風"
   }
  ],
- "updated": "02:45"
+ "updated": "03:00"
 }
