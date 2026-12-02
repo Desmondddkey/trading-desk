@@ -8,10 +8,10 @@
  "diff": "CHOP",
  "opp": "觀察：等待 breadth 或結構確認",
  "delta": null,
- "mmtw": 47.23,
+ "mmtw": 46.31,
  "mmtw_rising": false,
  "oversold": false,
- "mmfi": 40.66,
+ "mmfi": 39.5,
  "mmfi_n": 5084,
  "mmfi_asof": "2026-12-02",
  "delta_txt": "昨日資料建立中",
@@ -27,8 +27,8 @@
    "n": 2,
    "name": "MMTW 寬度",
    "w": 20,
-   "s": 9.1,
-   "d": "47.2%"
+   "s": 8.8,
+   "d": "46.3%"
   },
   {
    "n": 3,
@@ -66,5 +66,5 @@
    "d": "12 月 +1.0%｜季節順風"
   }
  ],
- "updated": "23:30"
+ "updated": "23:45"
 }
