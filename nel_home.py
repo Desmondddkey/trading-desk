@@ -233,7 +233,7 @@ def build():
                f"可以做 {cap} 單（只做 A+）" if isinstance(cap, int) else "—")
     status = br.get("status") or "—"
 
-    P = [f"<style>{CSS}{_tsp.CSS}</style>", '<div class="nxt">']
+    P = [f"<style>{CSS}{_tsp.CSS}{_tsp.PCSS}</style>", '<div class="nxt">']
     P.append(f'<div class="nxt-top"><span class="nxt-brand">交易台</span>'
              f'<span class="nxt-asof">{day}｜{br.get("_file", "—")}</span></div>')
 
