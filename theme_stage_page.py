@@ -33,6 +33,11 @@ PCSS = """
 .thp-row{display:flex;align-items:center;gap:6px;padding:3px 0;
   border-bottom:1px solid rgba(148,163,184,.08)}
 .thp-nm{flex:0 0 40%;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.q1{color:#3ddc97}.q2{color:#3b82f6}.q3{color:#f5c542}.q4{color:#ec4899}
+html[data-theme="light"] .q1{color:#0f7a52}
+html[data-theme="light"] .q2{color:#1d4ed8}
+html[data-theme="light"] .q3{color:#8a6d00}
+html[data-theme="light"] .q4{color:#c2185b}
 .thp-bw{flex:1 1 auto;position:relative;height:9px;display:flex;align-items:center}
 .thp-mid{position:absolute;left:50%;top:-1px;bottom:-1px;width:1px;background:currentColor;
   opacity:.18}
@@ -210,6 +215,22 @@ def perf_html() -> str:
     bch = d.get("bench") or {}
     bench1w = float(bch.get("1W") or 0.0)
     bench1m = float(bch.get("1M") or 0.0)
+
+    def _qcls(t) -> str:
+        """同輪動圖同一個四象限規則（X = 1W 超額、Y = 1M 超額）。
+        回 CSS class 而唔係 inline hex：淺色主題要另一組深色，寫死 hex 會變隱形字。"""
+        r = t.get("r") or {}
+        if r.get("1W") is None or r.get("1M") is None:
+            return ""
+        x = float(r["1W"]) - bench1w
+        y = float(r["1M"]) - bench1m
+        if x > 0 and y > 0:
+            return "q1"               # 已確認
+        if x > 0:
+            return "q2"               # 剛轉強
+        if y > 0:
+            return "q3"               # 轉弱
+        return "q4"                   # 弱
     default = "1M" if "1M" in periods else (periods[0] if periods else "")
     pills, lists = [], []
     for p in periods:
@@ -226,7 +247,7 @@ def perf_html() -> str:
             nm = t["name"]
             rows.append(
                 f'<div class="thp-row" data-thm="{nm}" title="{nm}｜{t["n"]} 隻">'
-                f'<span class="thp-nm">{nm}</span>'
+                f'<span class="thp-nm {_qcls(t)}">{nm}</span>'
                 f'<span class="thp-bw"><i class="thp-mid"></i>'
                 f'<i class="thp-bar" style="{pos};background:{col}"></i></span>'
                 f'<span class="thp-v" style="color:{col}">{float(v):+.2f}%</span></div>')
@@ -243,7 +264,11 @@ def perf_html() -> str:
             f'{"".join(lists)}'
             f'<p class="nxt-note">{d.get("as_of", "—")}｜{len(themes)} 個主題'
             f'（{len(d.get("dropped") or [])} 個成員不足 {d.get("min_n", 5)} 隻唔顯示）'
-            f'｜池 {d.get("universe", "—")} 隻。中位數＝一隻暴漲唔會蓋過成個主題。</p>'
+            f'｜池 {d.get("universe", "—")} 隻。中位數＝一隻暴漲唔會蓋過成個主題。'
+            f'<br><span style="color:#3ddc97">綠</span> 已確認｜'
+            f'<span style="color:#3b82f6">藍</span> 剛轉強｜'
+            f'<span style="color:#f5c542">黃</span> 轉弱｜'
+            f'<span style="color:#ec4899">粉</span> 弱（同輪動圖同一個四象限）。</p>'
             '</div>'
             + (f'<div class="nxt-block"><h3>主題輪動圖（X 1W 超額／Y 1M 超額）</h3>'
                f'{scatter}'
