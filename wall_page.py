@@ -33,6 +33,12 @@ CSS = """
 .wl-f{display:flex;gap:8px;flex-wrap:wrap;font-size:10px;opacity:.62;margin-top:2px;
   font-variant-numeric:tabular-nums}
 .wl-empty{font-size:12px;opacity:.7;padding:20px 0}
+.wl-card.aplus{border-color:#22c55e;box-shadow:0 0 0 1px rgba(34,197,94,.45)}
+.wl-grade{font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:999px;
+  border:1px solid currentColor;letter-spacing:.03em}
+.wl-g0{color:#22c55e}.wl-g1{color:#f5c542}
+.wl-ok{color:#22c55e}.wl-hot{color:#ef4444}
+.wl-legend{font-size:10.5px;opacity:.55}
 """
 
 JS = r"""
@@ -52,14 +58,30 @@ JS = r"""
    .then(function(r){return r.json()})
    .then(function(d){
      var T=d.tickers||{}, bars=d.bars||45, out=[];
-     var EMA=[10,21,50];
+     var EMA=[10,20];
+     // 等級（同 budget_gate 嘅 A+ 條件一致；門檻寫喺畫面，讀者可以自己覆核）
+     function grade(o){
+       if(!o) return 9;
+       var rs=o.rs, ax=o.ax, d52=o.d52, tg=o.tg;
+       if(rs>=90 && ax!==null && ax>=0 && ax<=4 && d52>=-10 && tg>=45) return 0;
+       if(rs>=80 && ax!==null && ax>=0 && ax<=4 && (d52===null||d52>=-15)) return 1;
+       if(rs>=70 && ax!==null && ax<=5) return 2;
+       return 3;
+     }
+     var nAPlus=0;
+     list.forEach(function(tk){ if(grade(T[tk])===0) nAPlus++; });
+     list.sort(function(a,b){
+       var ga=grade(T[a]), gb=grade(T[b]);
+       if(ga!==gb) return ga-gb;
+       return ((T[b]&&T[b].rs)||0)-((T[a]&&T[a].rs)||0);
+     });
      list.forEach(function(tk){
        var o=T[tk];
        if(!o){ out.push('<div class="wl-card"><div class="wl-h"><a class="wl-tk" href="https://www.tradingview.com/chart/?symbol='+tk+'" target="_blank" rel="noopener">'+tk+'</a></div><div class="wl-sub">冇圖表數據</div></div>'); return; }
-       out.push(card(tk,o,bars,EMA));
+       out.push(card(tk,o,bars,EMA,grade(o)));
      });
      grid.innerHTML=out.join('');
-     head.textContent=list.length+' 隻｜圖表截至 '+(d.as_of||'—');
+     head.textContent=list.length+' 隻（A+ '+nAPlus+'）｜按 A+ → A → B → C 排｜圖表截至 '+(d.as_of||'—');
    })
    .catch(function(e){
      grid.innerHTML='<div class="wl-empty">圖表包讀唔到（wall_series.json）：'+e+'</div>';
@@ -85,7 +107,7 @@ JS = r"""
     for(var i=0;i<n-1;i++) out[i]=null;
     return out;
   }
-  function card(tk,o,bars,spans){
+  function card(tk,o,bars,spans,g){
     var B=dec(o.k||'');
     if(B.length<5){return '<div class="wl-card"><div class="wl-h"><a class="wl-tk" href="https://www.tradingview.com/chart/?symbol='+tk+'" target="_blank" rel="noopener">'+tk+'</a></div><div class="wl-sub">K 線唔夠</div></div>';}
     var W=340,H=118,PL=3,PR=30,PT=4,PB=4;
@@ -107,7 +129,7 @@ JS = r"""
       var y1=Y(Math.max(b[0],b[3])), y2=Y(Math.min(b[0],b[3]));
       svg.push('<rect x="'+(x-bw/2).toFixed(1)+'" y="'+y1.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(0.8,(y2-y1)).toFixed(1)+'" fill="'+col+'" opacity="0.85"/>');
     }
-    var COLS=['#94a3b8','#f97316','#3b82f6'];
+    var COLS=['#f5c542','#a78bfa'];
     es.forEach(function(e,k){
       var d='', started=false;
       e.forEach(function(v,i){
@@ -125,13 +147,18 @@ JS = r"""
     var chg=o.chg===null||o.chg===undefined?'—':((o.chg>0?'+':'')+o.chg.toFixed(1)+'%');
     var cls=(o.chg>0)?'wl-up':(o.chg<0?'wl-dn':'');
     var n=function(v,d){return (v===null||v===undefined)?'—':Number(v).toFixed(d)};
-    return '<div class="wl-card">'
+    var gname=['A+','A','B','C'][g]||'';
+      var badge=(g<=1)?('<span class="wl-grade wl-g'+g+'">'+gname+'</span>'):'';
+      var extv=n(o.ax,2);
+      var extcls=(o.ax!==null&&o.ax!==undefined&&o.ax>4)?'wl-hot':'wl-ok';
+      return '<div class="wl-card'+(g===0?' aplus':'')+'">'
       +'<div class="wl-h"><a class="wl-tk" href="https://www.tradingview.com/chart/?symbol='+tk+'" target="_blank" rel="noopener">'+tk+'</a>'
-      +'<span class="wl-nm">'+(o.n||'')+'</span></div>'
+      +'<span class="wl-nm">'+(o.n||'')+'</span>'+badge+'</div>'
       +'<div class="wl-sub">'+(o.s||'')+(o.i?(' · '+o.i):'')+'</div>'
-      +'<div class="wl-num">收 '+n(o.c,2)+' <span class="'+cls+'">('+chg+')</span> · ATR% '+n(o.atr,1)+' · ADR '+n(o.adr,1)+'</div>'
+      +'<div class="wl-num">收 '+n(o.c,2)+' <span class="'+cls+'">('+chg+')</span> · ATR% '+n(o.atr,1)+' · ADR% '+n(o.adr,1)+'</div>'
       +svg.join('')
-      +'<div class="wl-f"><span>RS '+n(o.rs,0)+'</span><span>ATRX '+n(o.ax,2)+'</span>'
+      +'<div class="wl-f"><span>RS '+n(o.rs,0)+'</span>'
+      +'<span class="'+extcls+'">EXT '+extv+'</span>'
       +'<span>TIGHT '+n(o.tg,0)+'</span><span>距52高 '+n(o.d52,1)+'%</span></div>'
       +'</div>';
   }
@@ -145,6 +172,8 @@ def build():
         '<div class="card" id="wlRoot">',
         '<div class="wl-top"><h2>STOCK WALL</h2>'
         '<span class="wl-meta" id="wlMeta">載入中…</span>'
+        '<span class="wl-legend">EXT ≤4 綠＝未過熱（綠唔等於好，負數＝跌穿 50MA）／'
+        '&gt;4 紅＝過熱</span>'
         '<a class="wl-back" href="screener.html">← 返 Stock Screener</a></div>',
         '<div class="wl-grid" id="wlGrid"></div>',
         '</div>',
