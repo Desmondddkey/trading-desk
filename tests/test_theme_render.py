@@ -46,6 +46,26 @@ class TestThemeRender(unittest.TestCase):
             self.assertTrue(rows, f"{name} 冇成員")
             self.assertIn("t", rows[0])
             self.assertIn("m", rows[0])
+            self.assertIn("rs", rows[0])
+            self.assertTrue(rows[0].get("c"), f"{name} 冇 K 線數據")
+
+    def test_rs_sorted(self):
+        m = re.search(r'<script type="application/json" id="thp-data">(.*?)</script>',
+                      self.html, re.S)
+        d = json.loads(m.group(1))
+        for name, rows in d.items():
+            rs = [r["rs"] for r in rows if r.get("rs") is not None]
+            self.assertEqual(rs, sorted(rs, reverse=True), f"{name} 唔係按 RS 排")
+
+    def test_js_syntax(self):
+        """JS 係獨立檔案 —— 用 node --check 守住（嵌套引號曾經令整段 script 死咗）。"""
+        import shutil
+        import subprocess
+        js = os.path.join(HERE, "theme_stage_page.js")
+        if not shutil.which("node"):
+            self.skipTest("冇 node")
+        r = subprocess.run(["node", "--check", js], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr[:400])
 
     def test_five_period_lists(self):
         for p in ("Today", "1W", "1M", "3M", "YTD"):

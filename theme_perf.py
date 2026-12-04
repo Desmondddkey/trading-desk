@@ -30,7 +30,10 @@ IND = os.path.join(HERE, "data", "ticker_industry.json")
 OUT = os.path.join(HERE, "data", "theme_perf.json")
 
 PERIODS = [("Today", 1), ("1W", 5), ("1M", 21), ("3M", 63), ("YTD", 0)]
-MIN_N = 5
+SCREENER = os.path.join(HERE, "data", "screener.json")
+MIN_N = 5              # 主題最少幾多隻成員才顯示
+CANDLE_N = 20          # 每張卡顯示幾多根日 K
+TOP_N = 5              # 每個主題列幾多隻（按 RS）
 
 # ── 主題定義：行業名（來自 ticker_industry.json）+ 明確個股 ──
 # 個股名單只用池內存在嘅 ticker；唔存在嘅會自動剔走並計入 dropped。
@@ -95,17 +98,29 @@ def _k(x) -> str:
     return round(float(x), 2)
 
 
-def _top_members(R: dict, members, k: int = 6):
-    """該主題最強個股（按 1M 回報，附 1W）。回傳前 k 隻。"""
+def _candles(df, n: int = CANDLE_N):
+    """最後 n 根日 K：[open, high, low, close]，兩位小數。NaN 略過。"""
+    if df is None or len(df) == 0:
+        return []
+    d = df.dropna(subset=["Open", "High", "Low", "Close"]).tail(n)
+    return [[round(float(r.Open), 2), round(float(r.High), 2),
+             round(float(r.Low), 2), round(float(r.Close), 2)] for r in d.itertuples()]
+
+
+def _top_members(R: dict, members, rs: dict, raw: dict, k: int = TOP_N):
+    """該主題最強個股 —— **按 RS rating 排**（Desmond 2026-12-04：
+    「最好用 RS 黎做排名」），附 1M/1W 同 20 根日 K 供卡片顯示。"""
     out = []
     for t in sorted(members):
         rr = R.get(t) or {}
         m1 = rr.get("1M")
         if m1 is None:
             continue
-        out.append({"t": t, "m": _k(m1),
-                    "w": _k(rr["1W"]) if rr.get("1W") is not None else None})
-    out.sort(key=lambda x: -x["m"])
+        out.append({"t": t, "rs": rs.get(t), "m": _k(m1),
+                    "w": _k(rr["1W"]) if rr.get("1W") is not None else None,
+                    "c": _candles(raw.get(t))})
+    # RS 優先；冇 RS 嘅排在後面，再用 1M 決定次序
+    out.sort(key=lambda x: (-(x["rs"] if x["rs"] is not None else -1), -x["m"]))
     return out[:k]
 
 
@@ -131,6 +146,16 @@ def compute() -> dict:
     ind = {t: ((ti.get(t) or {}).get("industry") or "") for t in closes}
     as_of = max(pd.Timestamp(s.index[-1]) for s in closes.values()).strftime("%Y-%m-%d")
 
+    # RS rating（0-99）來自 screener.json —— 同 screener 頁同一把尺，唔另計一套
+    rsmap = {}
+    try:
+        scr = json.load(io.open(SCREENER, encoding="utf-8"))
+        for r in scr.get("rows") or []:
+            if r.get("t") is not None and r.get("rs") is not None:
+                rsmap[r["t"]] = round(float(r["rs"]), 1)
+    except (OSError, ValueError):
+        rsmap = {}
+
     # 每隻股每個期間只計一次（唔好每個主題重算）
     R = {t: {label: _ret(s, bars) for label, bars in PERIODS}
          for t, s in closes.items()}
@@ -154,7 +179,7 @@ def compute() -> dict:
                     if R.get(t, {}).get(label) is not None]
             r[label] = _k(pd.Series(vals).median()) if vals else None
         rows.append({"name": name, "n": len(members), "r": r,
-                     "top": _top_members(R, members)})
+                     "top": _top_members(R, members, rsmap, raw)})
 
     return {
         "status": "OK",

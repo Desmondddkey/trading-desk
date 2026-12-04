@@ -21,6 +21,7 @@ HCOL = {"Strong": "#3ddc97", "Healthy": "#7DBE8A", "Neutral": "#f5c542", "Weak":
 HZH = {"Strong": "強", "Healthy": "健", "Neutral": "中", "Weak": "弱"}
 
 PERF = os.path.join(HERE, "data", "theme_perf.json")
+JSF = os.path.join(HERE, "theme_stage_page.js")
 PCSS = """
 .thp-pills{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
 .thp-pill{appearance:none;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.28);
@@ -38,6 +39,15 @@ PCSS = """
 .thp-bar{position:absolute;height:8px;border-radius:2px}
 .thp-v{flex:0 0 58px;text-align:right;font-size:12px;font-weight:800;
   font-variant-numeric:tabular-nums}
+.thc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}
+.thc-card{display:block;text-decoration:none;color:inherit;border:1px solid rgba(148,163,184,.18);
+  border-radius:10px;padding:7px 8px 6px;background:rgba(148,163,184,.04)}
+.thc-card:hover{border-color:rgba(59,130,246,.5)}
+.thc-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.thc-tk{font-size:13px;font-weight:800;letter-spacing:.01em}
+.thc-rs{font-size:13px;font-weight:800;color:#3b82f6;font-variant-numeric:tabular-nums}
+.thc-svg{width:100%;height:56px;display:block;margin:4px 0 3px}
+.thc-px{font-size:10.5px;opacity:.7;font-variant-numeric:tabular-nums}
 """
 
 CSS = """
@@ -223,33 +233,7 @@ def perf_html() -> str:
         pills.append(f'<a href="#" class="thp-pill{on}" data-p="{p}">{p}</a>')
         lists.append(f'<div class="thp-list{on}" data-p="{p}">' + "".join(rows) + "</div>")
 
-    js = ("<script>(function(){var w=document.getElementById('thp-wrap');if(!w)return;"
-          "w.querySelectorAll('.thp-pill').forEach(function(b){"
-          "b.addEventListener('click',function(e){e.preventDefault();"
-          "var p=b.getAttribute('data-p');"
-          "w.querySelectorAll('.thp-pill').forEach(function(x){"
-          "x.classList.toggle('on',x===b);});"
-          "w.querySelectorAll('.thp-list').forEach(function(x){"
-          "x.classList.toggle('on',x.getAttribute('data-p')===p);});"
-          "window.scrollTo(0,0);});});"
-          "var el=document.getElementById('thp-data');"
-          "var D={};try{D=JSON.parse(el.textContent||'{}');}catch(_e){}"
-          "var box=document.getElementById('thp-detail');"
-          "function pick(n){var rs=(D[n]||[]);if(!rs.length){box.style.display='none';return;}"
-          "var h='<h3>'+n+' · 最強個股（1M）</h3><table class=\"ths-tbl\"><thead><tr>"
-          "<th>代號</th><th>1M</th><th>1W</th></tr></thead><tbody>';"
-          "rs.forEach(function(r){var c=(r.m>=0)?'#3b82f6':'#ec4899';"
-          "var wk=(r.w===null||r.w===undefined)?'—':(r.w>0?'+':'')+r.w.toFixed(1)+'%';"
-          "h+='<tr><td><a href=\"https://www.tradingview.com/chart/?symbol='+r.t+'\" "
-          "target=\"_blank\" rel=\"noopener\">'+r.t+'</a></td><td style=\"color:'+c+'\">'+"
-          "(r.m>0?'+':'')+r.m.toFixed(1)+'%</td><td class=\"ths-dn\">'+wk+'</td></tr>';});"
-          "box.innerHTML=h+'</tbody></table><p class=\"nxt-note\">撳任何主題（圖或下面列表）都會轉呢格。</p>';"
-          "box.style.display='block';"
-          "if(box.scrollIntoView)box.scrollIntoView({block:'nearest',behavior:'smooth'});}"
-          "w.querySelectorAll('[data-thm]').forEach(function(e){"
-          "e.addEventListener('click',function(ev){ev.preventDefault();"
-          "pick(e.getAttribute('data-thm'));});});"
-          "})();</script>")
+    js = "<script>" + io.open(JSF, encoding="utf-8").read() + "</script>"
     name_to_top = {t["name"]: (t.get("top") or []) for t in themes}
     data_json = json.dumps(name_to_top, ensure_ascii=False, separators=(",", ":"))
     scatter = _scatter(d)
