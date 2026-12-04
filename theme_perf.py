@@ -99,19 +99,28 @@ def _k(x) -> str:
 
 
 def _candles(df, n: int = CANDLE_N):
-    """最後 n 根日 K：[open, high, low, close, volume(百萬)], 兩位小數。NaN 略過。"""
+    """最後 n 根日 K：[open, high, low, close, volume(百萬), ema10, ema21]。
+    EMA 用全條歷史種子再取尾部，短窗唔會失真。NaN 略過。"""
     if df is None or len(df) == 0:
         return []
-    d = df.dropna(subset=["Open", "High", "Low", "Close"]).tail(n)
+    d = df.dropna(subset=["Open", "High", "Low", "Close"])
+    if len(d) == 0:
+        return []
+    c = d["Close"].astype(float)
+    e10 = c.ewm(span=10, adjust=False).mean()
+    e21 = c.ewm(span=21, adjust=False).mean()
+    d = d.tail(n)
     out = []
-    for r in d.itertuples():
-        v = getattr(r, "Volume", None)
+    for ts, r in d.iterrows():
+        v = r.get("Volume")
         try:
             vm = round(float(v) / 1e6, 1) if v is not None and float(v) > 0 else 0
         except (TypeError, ValueError):
             vm = 0
-        out.append([round(float(r.Open), 2), round(float(r.High), 2),
-                    round(float(r.Low), 2), round(float(r.Close), 2), vm])
+        out.append([round(float(r["Open"]), 2), round(float(r["High"]), 2),
+                    round(float(r["Low"]), 2), round(float(r["Close"]), 2), vm,
+                    round(float(e10.get(ts, r["Close"])), 2),
+                    round(float(e21.get(ts, r["Close"])), 2)])
     return out
 
 
