@@ -99,12 +99,20 @@ def _k(x) -> str:
 
 
 def _candles(df, n: int = CANDLE_N):
-    """最後 n 根日 K：[open, high, low, close]，兩位小數。NaN 略過。"""
+    """最後 n 根日 K：[open, high, low, close, volume(百萬)], 兩位小數。NaN 略過。"""
     if df is None or len(df) == 0:
         return []
     d = df.dropna(subset=["Open", "High", "Low", "Close"]).tail(n)
-    return [[round(float(r.Open), 2), round(float(r.High), 2),
-             round(float(r.Low), 2), round(float(r.Close), 2)] for r in d.itertuples()]
+    out = []
+    for r in d.itertuples():
+        v = getattr(r, "Volume", None)
+        try:
+            vm = round(float(v) / 1e6, 1) if v is not None and float(v) > 0 else 0
+        except (TypeError, ValueError):
+            vm = 0
+        out.append([round(float(r.Open), 2), round(float(r.High), 2),
+                    round(float(r.Low), 2), round(float(r.Close), 2), vm])
+    return out
 
 
 def _members(R: dict, members, meta: dict, raw: dict):
@@ -119,7 +127,8 @@ def _members(R: dict, members, meta: dict, raw: dict):
         mm = meta.get(t) or {}
         out.append({"t": t, "rs": mm.get("rs"), "m": _k(m1),
                     "w": _k(rr["1W"]) if rr.get("1W") is not None else None,
-                    "d": mm.get("d52"), "x": mm.get("atrx")})
+                    "d": mm.get("d52"), "x": mm.get("atrx"),
+                    "e": mm.get("pivot"), "s": mm.get("stop")})
     # RS 優先；冇 RS 嘅排在後面，再用 1M 決定次序
     out.sort(key=lambda x: (-(x["rs"] if x["rs"] is not None else -1), -x["m"]))
     # 只有 RS 頭 CANDLE_TOP 隻有 K 線：其餘卡片照列（RS/1M/52高/ATRX），
@@ -162,6 +171,8 @@ def compute() -> dict:
                 "rs": round(float(r["rs"]), 1) if r.get("rs") is not None else None,
                 "d52": round(float(r["d52w"]), 1) if r.get("d52w") is not None else None,
                 "atrx": round(float(r["atrx"]), 1) if r.get("atrx") is not None else None,
+                "pivot": round(float(r["pivot"]), 2) if r.get("pivot") else None,
+                "stop": round(float(r["stop"]), 2) if r.get("stop") else None,
             }
     except (OSError, ValueError):
         rsmap = {}
