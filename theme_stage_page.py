@@ -79,6 +79,16 @@ CSS = """
 .ths-tbl col.c-g{width:auto}
 .ths-hb{font-size:11px;font-weight:800;letter-spacing:.02em}
 .ths-dn{opacity:.45}
+.thi-row{padding:5px 0;border-bottom:1px solid rgba(148,163,184,.1)}
+.thi-l1{display:flex;align-items:center;gap:7px}
+.thi-nm{flex:1 1 auto;font-size:12.5px;font-weight:600;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.thi-bw{flex:0 0 62px;height:7px;border-radius:4px;background:rgba(148,163,184,.18);
+  overflow:hidden}
+.thi-bf{display:block;height:100%;border-radius:4px}
+.thi-v{flex:0 0 36px;text-align:right;font-size:12px;font-weight:800;
+  font-variant-numeric:tabular-nums}
+.thi-l2{font-size:10.5px;opacity:.55;margin-top:2px;font-variant-numeric:tabular-nums}
 """
 
 
@@ -325,18 +335,20 @@ def panel_html() -> str:
         col = HCOL.get(r.get("health"), "currentColor")
         lb = HZH.get(r.get("health"), "—")
         d2 = r.get("d_s2")
-        d2s = "—" if d2 is None else f'{d2:+.0f}'
-        d2cls = "" if d2 is None or abs(d2) >= 1 else " ths-dn"
+        d2s = "—" if d2 is None else f'{d2:+.0f}pp'
+        s2 = r.get("s2") or 0
         g = r["group"]
         rows.append(
-            f'<tr><td title="{g}">{g}</td>'
-            f'<td class="ths-dn">{r.get("n", "—")}</td>'
-            f'<td class="ths-dn">{r.get("s1", "—")}%</td>'
-            f'<td style="font-weight:800;color:{C_S2}">{r.get("s2", "—")}%</td>'
-            f'<td class="ths-dn">{r.get("s3", "—")}%</td>'
-            f'<td style="color:{C_S4}">{r.get("s4", "—")}%</td>'
-            f'<td class="{d2cls.strip()}">{d2s}</td>'
-            f'<td class="ths-hb" style="color:{col}" title="{r.get("health", "")}">{lb}</td></tr>')
+            f'<div class="thi-row" title="{g}">'
+            f'<div class="thi-l1">'
+            f'<span class="thi-nm" style="color:{col}">{g}</span>'
+            f'<span class="thi-bw"><i class="thi-bf" '
+            f'style="width:{min(100, s2)}%;background:{C_S2}"></i></span>'
+            f'<span class="thi-v" style="color:{C_S2}">{s2}%</span></div>'
+            f'<div class="thi-l2">N {r.get("n", "—")} 隻 · '
+            f'S1 {r.get("s1", "—")}% · S3 {r.get("s3", "—")}% · '
+            f'<span style="color:{C_S4}">S4 {r.get("s4", "—")}%</span> · '
+            f'ΔS2 {d2s} · <b style="color:{col}">{lb}</b></div></div>')
 
     h = ['<section class="nxt-panel" id="panel-theme">', perf_html(), head,
          f'<p class="nxt-note" style="margin:0 0 8px">{d.get("as_of", "—")}｜'
@@ -350,19 +362,12 @@ def panel_html() -> str:
          f'<p class="ths-rd">{rd}</p>',
          '</div>',
          '<div class="nxt-block"><h3>行業分佈（按 S2 排）</h3>',
-         '<div class="nxt-hscroll"><table class="ths-tbl">'
-         '<colgroup><col class="c-g"><col style="width:22px"><col style="width:34px">'
-         '<col style="width:38px"><col style="width:34px"><col style="width:38px">'
-         '<col style="width:34px"><col style="width:24px"></colgroup>'
-         '<thead><tr>'
-         '<th>行業</th><th>n</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th>'
-         '<th>ΔS2</th><th>健</th></tr></thead><tbody>',
          "".join(rows),
-         '</tbody></table></div>',
-         f'<p class="nxt-note">健 = 強/健/中/弱（= S2%−S4%：≥+5／≥−15／≥−35／其餘）。'
+         f'<p class="nxt-note">N = 該行業有幾多隻股（<b>家數，唔係 RS</b>）。'
+         f'健 = 強/健/中/弱（S2%−S4%：≥+5／≥−15／≥−35／其餘）。'
          f'只列 ≥{d.get("def", {}).get("min_n", 5)} 隻嘅行業'
          f'（{d.get("groups_shown", "—")}/{d.get("groups_total", "—")} 個）；'
-         f'n&lt;10 嘅百分比波動大。ΔS2 = 相對 20 個交易日前（pp）。</p></div>',
+         f'N&lt;10 嘅百分比波動大。ΔS2 = 相對 20 個交易日前（pp）。</p></div>',
          '<div class="nxt-block"><h3>定義（可以自己覆核）</h3>'
          '<p class="nxt-note" style="margin:0">'
          'MA150（≈30 週線）＋斜率（20 日／60 日，ATR 單位）。'
