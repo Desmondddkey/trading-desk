@@ -48,6 +48,7 @@ PCSS = """
 .thc-rs{font-size:13px;font-weight:800;color:#3b82f6;font-variant-numeric:tabular-nums}
 .thc-svg{width:100%;height:56px;display:block;margin:4px 0 3px}
 .thc-px{font-size:10.5px;opacity:.7;font-variant-numeric:tabular-nums}
+.thc-px2{font-size:10px;opacity:.55;font-variant-numeric:tabular-nums;margin-top:1px}
 """
 
 CSS = """

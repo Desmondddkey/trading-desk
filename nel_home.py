@@ -16,6 +16,7 @@ if HERE not in sys.path:
 from nel import (_load, _key_shots, _sector_agg, _zh_sector,      # noqa: E402
                  _f, _cls, _j)
 import theme_stage_page as _tsp                                 # noqa: E402
+import breadth_panel as _bn                                     # noqa: E402
 
 HW = os.path.join(HERE, "data", "headwinds.json")
 CR = os.path.join(HERE, "data", "correction_risk.json")
@@ -233,7 +234,7 @@ def build():
                f"可以做 {cap} 單（只做 A+）" if isinstance(cap, int) else "—")
     status = br.get("status") or "—"
 
-    P = [f"<style>{CSS}{_tsp.CSS}{_tsp.PCSS}</style>", '<div class="nxt">']
+    P = [f"<style>{CSS}{_tsp.CSS}{_tsp.PCSS}{_bn.CSS}</style>", '<div class="nxt">']
     P.append(f'<div class="nxt-top"><span class="nxt-brand">交易台</span>'
              f'<span class="nxt-asof">{day}｜{br.get("_file", "—")}</span></div>')
 
@@ -273,6 +274,7 @@ def build():
 
     # ── 大市 ──
     P.append('<section class="nxt-panel" id="panel-market">')
+    P.append(_bn.block_html())
     P.append(_cr_block(cr))
     P.append(_hw_block(hw))
     P.append(_thrust_block(th20))

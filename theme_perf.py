@@ -32,8 +32,8 @@ OUT = os.path.join(HERE, "data", "theme_perf.json")
 PERIODS = [("Today", 1), ("1W", 5), ("1M", 21), ("3M", 63), ("YTD", 0)]
 SCREENER = os.path.join(HERE, "data", "screener.json")
 MIN_N = 5              # 主題最少幾多隻成員才顯示
-CANDLE_N = 20          # 每張卡顯示幾多根日 K
-TOP_N = 5              # 每個主題列幾多隻（按 RS）
+CANDLE_N = 16          # 每張卡顯示幾多根日 K
+CANDLE_TOP = 10        # 每主題只為 RS 頭 N 隻畫 K 線（全部成員都畫 = 413KB JSON）
 
 # ── 主題定義：行業名（來自 ticker_industry.json）+ 明確個股 ──
 # 個股名單只用池內存在嘅 ticker；唔存在嘅會自動剔走並計入 dropped。
@@ -107,7 +107,7 @@ def _candles(df, n: int = CANDLE_N):
              round(float(r.Low), 2), round(float(r.Close), 2)] for r in d.itertuples()]
 
 
-def _top_members(R: dict, members, rs: dict, raw: dict, k: int = TOP_N):
+def _members(R: dict, members, meta: dict, raw: dict):
     """該主題最強個股 —— **按 RS rating 排**（Desmond 2026-12-04：
     「最好用 RS 黎做排名」），附 1M/1W 同 20 根日 K 供卡片顯示。"""
     out = []
@@ -116,12 +116,17 @@ def _top_members(R: dict, members, rs: dict, raw: dict, k: int = TOP_N):
         m1 = rr.get("1M")
         if m1 is None:
             continue
-        out.append({"t": t, "rs": rs.get(t), "m": _k(m1),
+        mm = meta.get(t) or {}
+        out.append({"t": t, "rs": mm.get("rs"), "m": _k(m1),
                     "w": _k(rr["1W"]) if rr.get("1W") is not None else None,
-                    "c": _candles(raw.get(t))})
+                    "d": mm.get("d52"), "x": mm.get("atrx")})
     # RS 優先；冇 RS 嘅排在後面，再用 1M 決定次序
     out.sort(key=lambda x: (-(x["rs"] if x["rs"] is not None else -1), -x["m"]))
-    return out[:k]
+    # 只有 RS 頭 CANDLE_TOP 隻有 K 線：其餘卡片照列（RS/1M/52高/ATRX），
+    # 全部畫 = 413KB JSON，手機唔值得。
+    for row in out[:CANDLE_TOP]:
+        row["c"] = _candles(raw.get(row["t"]))
+    return out
 
 
 def compute() -> dict:
@@ -151,8 +156,13 @@ def compute() -> dict:
     try:
         scr = json.load(io.open(SCREENER, encoding="utf-8"))
         for r in scr.get("rows") or []:
-            if r.get("t") is not None and r.get("rs") is not None:
-                rsmap[r["t"]] = round(float(r["rs"]), 1)
+            if r.get("t") is None:
+                continue
+            rsmap[r["t"]] = {
+                "rs": round(float(r["rs"]), 1) if r.get("rs") is not None else None,
+                "d52": round(float(r["d52w"]), 1) if r.get("d52w") is not None else None,
+                "atrx": round(float(r["atrx"]), 1) if r.get("atrx") is not None else None,
+            }
     except (OSError, ValueError):
         rsmap = {}
 
@@ -179,7 +189,7 @@ def compute() -> dict:
                     if R.get(t, {}).get(label) is not None]
             r[label] = _k(pd.Series(vals).median()) if vals else None
         rows.append({"name": name, "n": len(members), "r": r,
-                     "top": _top_members(R, members, rsmap, raw)})
+                     "top": _members(R, members, rsmap, raw)})
 
     return {
         "status": "OK",
@@ -200,7 +210,7 @@ def main() -> int:
         print("⚠ theme_perf：DATA_UNAVAILABLE（唔寫檔、唔當 0）")
         return 1
     with io.open(OUT, "w", encoding="utf-8") as f:
-        json.dump(d, f, ensure_ascii=False, indent=1)
+        json.dump(d, f, ensure_ascii=False, separators=(",", ":"))  # 機器讀，唔要 indent（indent 令 16 根 K 每根一行，檔案大一倍）
     by1m = sorted(d["themes"], key=lambda x: -(x["r"].get("1M") or -999))
     print(f"✓ 主題表現 {d['as_of']}｜{len(d['themes'])} 個主題"
           f"（{len(d['dropped'])} 個成員不足 {MIN_N} 隻唔顯示）")

@@ -70,16 +70,21 @@
     rows.forEach(function (r) {
       var c = (r.m >= 0) ? '#3b82f6' : '#ec4899';
       var rs = (r.rs === null || r.rs === undefined) ? '—' : r.rs;
+      var xv = (r.x === null || r.x === undefined) ? '—' : r.x.toFixed(1);
+      var xc = (r.x !== null && r.x !== undefined && r.x > 4) ? '#f5c542' : 'inherit';
       h += '<a class="thc-card" target="_blank" rel="noopener" ' +
            'href="https://www.tradingview.com/chart/?symbol=' + r.t + '">' +
            '<div class="thc-top"><b class="thc-tk">' + r.t + '</b>' +
            '<span class="thc-rs">' + rs + '</span></div>' +
            candles(r.c) +
            '<div class="thc-px">1M <span style="color:' + c + '">' + pct(r.m) +
-           '</span>　1W ' + pct(r.w) + '</div></a>';
+           '</span>　1W ' + pct(r.w) + '</div>' +
+           '<div class="thc-px2">52高 ' + pct(r.d) + '　<span style="color:' + xc +
+           '">ATRX ' + xv + '</span></div></a>';
     });
     h += '</div><p class="nxt-note">RS 0-99（同 Stock Screener 同一把尺）；' +
-         'K 線 = 最近 20 個交易日。撳卡片開 TradingView。</p>';
+         'K 線 = 最近 16 個交易日（只有 RS 頭 10 隻有）。52高 = 距 52 週高 %；' +
+         'ATRX > 4 標黃（過熱）。撳卡片開 TradingView。</p>';
     box.innerHTML = h;
     box.style.display = 'block';
     if (box.scrollIntoView) box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
