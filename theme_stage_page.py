@@ -267,6 +267,9 @@ def perf_html() -> str:
 
     js = "<script>" + io.open(JSF, encoding="utf-8").read() + "</script>"
     name_to_top = {t["name"]: (t.get("top") or []) for t in themes}
+    # 行業成員用 IND: 前綴，避免同名（例如 Software 主題 vs Packaged Software 行業）
+    for g in d.get("industries") or []:
+        name_to_top["IND:" + g["name"]] = g.get("members") or []
     data_json = json.dumps(name_to_top, ensure_ascii=False, separators=(",", ":"))
     scatter = _scatter(d)
     return ('<div class="nxt-block" id="thp-wrap"><h3>主題表現（成員回報中位數）</h3>'
@@ -339,7 +342,8 @@ def panel_html() -> str:
         s2 = r.get("s2") or 0
         g = r["group"]
         rows.append(
-            f'<div class="thi-row" title="{g}">'
+            f'<div class="thi-row" data-thm="IND:{g}" style="cursor:pointer" '
+            f'title="{g}｜撳睇最強個股">'
             f'<div class="thi-l1">'
             f'<span class="thi-nm" style="color:{col}">{g}</span>'
             f'<span class="thi-bw"><i class="thi-bf" '
@@ -363,11 +367,13 @@ def panel_html() -> str:
          '</div>',
          '<div class="nxt-block"><h3>行業分佈（按 S2 排）</h3>',
          "".join(rows),
+         '<div id="thi-detail" style="display:none;margin-top:10px"></div>',
          f'<p class="nxt-note">N = 該行業有幾多隻股（<b>家數，唔係 RS</b>）。'
          f'健 = 強/健/中/弱（S2%−S4%：≥+5／≥−15／≥−35／其餘）。'
          f'只列 ≥{d.get("def", {}).get("min_n", 5)} 隻嘅行業'
          f'（{d.get("groups_shown", "—")}/{d.get("groups_total", "—")} 個）；'
-         f'N&lt;10 嘅百分比波動大。ΔS2 = 相對 20 個交易日前（pp）。</p></div>',
+         f'N&lt;10 嘅百分比波動大。ΔS2 = 相對 20 個交易日前（pp）。'
+         f'<br>撳行業名 = 該行業最強個股（按 RS）。</p></div>',
          '<div class="nxt-block"><h3>定義（可以自己覆核）</h3>'
          '<p class="nxt-note" style="margin:0">'
          'MA150（≈30 週線）＋斜率（20 日／60 日，ATR 單位）。'

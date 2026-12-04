@@ -47,7 +47,19 @@ class TestThemeRender(unittest.TestCase):
             self.assertIn("t", rows[0])
             self.assertIn("m", rows[0])
             self.assertIn("rs", rows[0])
+            if name.startswith("IND:"):
+                # 行業成員刻意唔包 K 線（522 隻 × 16 根 = +150KB，唔值得）
+                continue
             self.assertTrue(rows[0].get("c"), f"{name} 冇 K 線數據")
+
+    def test_industry_keys(self):
+        m = re.search(r'<script type="application/json" id="thp-data">(.*?)</script>',
+                      self.html, re.S)
+        d = json.loads(m.group(1))
+        ind = [k for k in d if k.startswith("IND:")]
+        self.assertGreaterEqual(len(ind), 10, "行業成員冇入 data")
+        for k in ind:
+            self.assertTrue(d[k], f"{k} 冇成員")
 
     def test_rs_sorted(self):
         m = re.search(r'<script type="application/json" id="thp-data">(.*?)</script>',

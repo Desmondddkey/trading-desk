@@ -24,8 +24,10 @@
   var el = document.getElementById('thp-data');
   var D = {};
   try { D = JSON.parse((el && el.textContent) || '{}'); } catch (_e) { D = {}; }
-  var box = document.getElementById('thp-detail');
-  if (!box) return;
+  // 兩格詳情：主題 → 圖下面；行業 → 行業列表下面（唔會撳完跳去好遠）
+  function boxFor(name) {
+    return document.getElementById(name.indexOf('IND:') === 0 ? 'thi-detail' : 'thp-detail');
+  }
 
   // ── 迷你 K 線（每張卡 20 根）──
   function candles(bars) {
@@ -64,9 +66,14 @@
 
   // ── 撳主題 → 卡片 ──
   function pick(name) {
+    var box = boxFor(name);
+    if (!box) return;
     var rows = D[name] || [];
     if (!rows.length) { box.style.display = 'none'; return; }
-    var h = '<h3>' + name + ' · 最強個股（按 RS）</h3><div class="thc-grid">';
+    var label = (name.indexOf('IND:') === 0) ? name.slice(4) : name;
+    var anyChart = false;
+    for (var z = 0; z < rows.length; z++) { if (rows[z].c && rows[z].c.length) { anyChart = true; break; } }
+    var h = '<h3>' + label + ' · 最強個股（按 RS）</h3><div class="thc-grid">';
     rows.forEach(function (r) {
       var c = (r.m >= 0) ? '#3b82f6' : '#ec4899';
       var rs = (r.rs === null || r.rs === undefined) ? '—' : r.rs;
@@ -83,17 +90,20 @@
            '">ATRX ' + xv + '</span></div></a>';
     });
     h += '</div><p class="nxt-note">RS 0-99（同 Stock Screener 同一把尺）；' +
-         'K 線 = 最近 16 個交易日（只有 RS 頭 10 隻有）。52高 = 距 52 週高 %；' +
-         'ATRX > 4 標黃（過熱）。撳卡片開 TradingView。</p>';
+         (anyChart ? 'K 線 = 最近 16 個交易日（只有 RS 頭 10 隻有）。' : '') +
+         '52高 = 距 52 週高 %；ATRX > 4 標黃（過熱）。撳卡片開 TradingView。</p>';
     box.innerHTML = h;
     box.style.display = 'block';
     if (box.scrollIntoView) box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
-  w.querySelectorAll('[data-thm]').forEach(function (e) {
-    e.addEventListener('click', function (ev) {
-      ev.preventDefault();
-      pick(e.getAttribute('data-thm'));
-    });
+  // ★ 用事件委派：行業列表喺呢段 script 之後才 render，
+  //   逐個 addEventListener 會漏掉（實測撳行業名完全冇反應）。
+  var root = document.getElementById('panel-theme') || document;
+  root.addEventListener('click', function (ev) {
+    var el = ev.target && ev.target.closest ? ev.target.closest('[data-thm]') : null;
+    if (!el || !root.contains(el)) return;
+    ev.preventDefault();
+    pick(el.getAttribute('data-thm'));
   });
 })();

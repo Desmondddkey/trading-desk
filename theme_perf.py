@@ -191,6 +191,30 @@ def compute() -> dict:
         rows.append({"name": name, "n": len(members), "r": r,
                      "top": _members(R, members, rsmap, raw)})
 
+    # 行業層成員（畀「撳行業名睇最強個股」用）。唔包 K 線：
+    # 522 隻 × 16 根 = +150KB，唔值得；卡片冇 c 就會自動唔畫圖。
+    grp = {}
+    for t in closes:
+        g = ind.get(t) or "未分類"
+        grp.setdefault(g, []).append(t)
+    inds = []
+    for g, mem in grp.items():
+        if len(mem) < MIN_N:
+            continue
+        members = []
+        for t in sorted(mem):
+            rr = R.get(t) or {}
+            if rr.get("1M") is None:
+                continue
+            mm = rsmap.get(t) or {}
+            members.append({"t": t, "rs": mm.get("rs"), "m": _k(rr["1M"]),
+                            "w": _k(rr["1W"]) if rr.get("1W") is not None else None,
+                            "d": mm.get("d52"), "x": mm.get("atrx")})
+        members.sort(key=lambda x: (-(x["rs"] if x["rs"] is not None else -1), -x["m"]))
+        if members:
+            inds.append({"name": g, "n": len(members), "members": members})
+    inds.sort(key=lambda x: -x["n"])
+
     return {
         "status": "OK",
         "as_of": as_of,
@@ -200,6 +224,7 @@ def compute() -> dict:
         "min_n": MIN_N,
         "bench": bench,
         "themes": rows,
+        "industries": inds,
         "dropped": dropped,
     }
 
