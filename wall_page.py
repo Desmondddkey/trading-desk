@@ -152,6 +152,13 @@ JS = r"""
       }
       if(d50) svg.push('<path d="'+d50+'" fill="none" stroke="#94a3b8" stroke-width="1" opacity="0.55"/>');
     }
+    // ── EXT > 6：圖頂橙色點（2026-12-05 Desmond）──
+    if(o.x6){
+      for(var i=0;i<o.x6.length && i<B.length;i++){
+        if(o.x6.charAt(i)!=='1') continue;
+        svg.push('<circle cx="'+X(i).toFixed(1)+'" cy="'+(PT+2)+'" r="1.8" fill="#f97316"/>');
+      }
+    }
     // ── NHBP 藍點（成交量下面一行）──
     if(o.nb){
       for(var i=0;i<o.nb.length && i<B.length;i++){

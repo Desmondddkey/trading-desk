@@ -71,7 +71,7 @@ html[data-theme="light"] .nxt-top{background:rgba(246,248,251,.95)}
 .nxt-hscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -15px;padding:0 15px}
 .nxt-tabs{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:760px;
   box-sizing:border-box;z-index:60;display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
+  grid-template-columns:repeat(4,minmax(0,1fr));
   background:rgba(8,13,26,.97);backdrop-filter:blur(12px);
   border-top:1px solid rgba(148,163,184,.25)}
 @media(max-width:420px){.nxt-vd{font-size:24px}.nxt-lamp{font-size:38px}

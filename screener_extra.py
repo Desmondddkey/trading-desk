@@ -311,6 +311,22 @@ def _wall_extra(df, spy_c, n=WALL_BARS):
     except (KeyError, ValueError):
         return "", ""
     s50 = c.rolling(50).mean().tail(n)
+    # EXT>6 旗標（逐根）：(close − SMA50) / ATR14
+    x6 = ""
+    try:
+        if "High" in df.columns and "Low" in df.columns:
+            hi = df["High"].astype(float)
+            lo = df["Low"].astype(float)
+            pc = c.shift(1)
+            tr = (hi - lo).to_frame("a").join(
+                (hi - pc).abs().to_frame("b")).join(
+                (lo - pc).abs().to_frame("c")).max(axis=1)
+            atr = tr.rolling(14, min_periods=14).mean()
+            ext = (c - s50.reindex(c.index)) / atr
+            x6 = "".join("1" if (e == e and e > 6) else "0"
+                         for e in ext.tail(n))
+    except (KeyError, ValueError):
+        x6 = ""
     s = ",".join("" if x != x else "%.2f" % x for x in s50)
     nb = ""
     if spy_c is not None and len(c) > 25:
@@ -323,7 +339,7 @@ def _wall_extra(df, spy_c, n=WALL_BARS):
             nb = "".join("1" if bool(x) else "0" for x in fl)
         except (KeyError, ValueError):
             nb = ""
-    return s, nb
+    return s, nb, x6
 
 
 def main():
@@ -392,7 +408,7 @@ def main():
             "rs": r.get("rs"), "ax": r.get("atrx"), "tg": r.get("tight"),
             "d52": r.get("d52w"), "p": r.get("pivot"), "st": r.get("stop"),
             "k": _enc(df),
-            "s50": _wx[0], "nb": _wx[1],
+            "s50": _wx[0], "nb": _wx[1], "x6": _wx[2],
         }
     with io.open(WALL, "w", encoding="utf-8") as f:
         json.dump(wall, f, ensure_ascii=False, separators=(",", ":"))
