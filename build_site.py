@@ -609,6 +609,15 @@ code{background:#16203a;padding:1px 5px;border-radius:4px;font-size:11.5px}
 .cand .tk{font-size:11.5px;font-weight:700;color:#cfe4ff;margin-top:3px}
 .cand .mini{min-height:66px;display:flex;align-items:center;justify-content:center}
 .cand:hover{border-color:#4a90d9}
+.cand.aplus{border-color:#22c55e;box-shadow:0 0 0 1px rgba(34,197,94,.5)}
+.cand .gr{font-size:9px;font-weight:800;padding:0 4px;border-radius:999px;
+  border:1px solid currentColor;margin-left:3px}
+.cand .g0{color:#22c55e}.cand .g1{color:#f5c542}
+.cand .ext-ok{color:#22c55e}.cand .ext-hot{color:#ef4444}
+html[data-theme="light"] .cand .ext-ok{color:#15803d}
+html[data-theme="light"] .cand .ext-hot{color:#b91c1c}
+html[data-theme="light"] .cand .g0{color:#15803d}
+html[data-theme="light"] .cand .g1{color:#a16207}
 .tk.hl{color:#22c55e;text-shadow:0 0 10px rgba(34,197,94,.4)}
 tr.buyrow td{background:rgba(34,197,94,.07)}
 .controls{display:flex;gap:6px;align-items:center;margin-left:auto;flex:0 0 auto}
@@ -1904,10 +1913,16 @@ def build():
         c = scan["counts"]
         th = scan["thresholds"]
         # 圖表牆（一次過睇哂所有 NEL 圖）
-        chart_tickers = [r["symbol"] for r in sorted(
-            scan["nel"], key=lambda r: -(r["perf"].get("3m") or -99))][:48]
+        _cand60 = [r["symbol"] for r in sorted(
+            scan["nel"], key=lambda r: -(r["perf"].get("3m") or -99))][:60]
+        # 等級（同 budget_gate 同一條式）：A+ → A → B → C，同級按 RS
+        _gmeta = charts.screener_meta(_cand60)
+        chart_tickers = sorted(
+            _cand60,
+            key=lambda t: ((_gmeta.get(t) or {}).get("g", 9),
+                           -((_gmeta.get(t) or {}).get("rs") or 0)))[:48]
         try:
-            wall = charts.grid_html(charts.build_grid(chart_tickers))
+            wall = charts.grid_html(charts.build_grid(chart_tickers), meta=_gmeta)
             # ★ 2026-10-20 Desmond：RS-D / RS-W 要應用到「選股」全部列表
             #   所以一次過抓齊所有列表嘅股票，唔止 48 隻 NEL
             _all = set(chart_tickers)
@@ -1983,7 +1998,7 @@ def build():
  <div class="kpi"><div class="k">動能池（四窗前 5%）</div><div class="v" style="color:#9fd4ff">{c["momentum"]}</div></div>
  <div class="kpi"><div class="k">NEL（延伸 ≤{th["max_extension"]}×）</div><div class="v" style="color:#4ade80">{c["nel"]}</div></div>
 </div>
-<div class="card"><h2>圖表牆 · 一次過睇哂所有 NEL <small>迷你 K 線 ＋ 50SMA ＋ ADR%（90 日，最後 40 支）</small></h2>
+<div class="card"><h2>圖表牆 · 一次過睇哂所有 NEL <small>迷你 K 線 ＋ 10/20EMA ＋ EXT／ADR%（90 日，最後 40 支）｜A+ 綠框，EXT &gt;4 紅</small></h2>
  <div class="body">{wall}
  <div class="note">點解係「最後 40 支」：90 支喺 58px 闊會變成色塊。SMA50 線喺圖上畫出嚟，只係參考，唔係入場信號。</div></div></div>
 <div class="card"><h2>NEL · 非延伸領導股 <small>{len(nel)} 隻｜延伸 ≤ {th["max_extension"]}×</small></h2>

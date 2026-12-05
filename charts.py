@@ -15,6 +15,7 @@ file:// 同 Pages 都開得）。一支 56×64px，直接 inline 落 HTML，唔�
 """
 import datetime
 import io
+import json
 import math
 import os
 import sys
@@ -87,7 +88,13 @@ def render_mini(ohlc, n=40, w=58, h=64):
     if len(f) < 5:
         return None, None
     o, hh, ll, c = f["Open"], f["High"], f["Low"], f["Close"]
-    sma = c.rolling(50).mean()
+    # EMA 要用「全條歷史」種子再切尾部；喺 tail(40) 上 rolling(50) 只會得到 NaN
+    # （原本條 SMA50 就係咁：計足咁耐，但一次都冇畫過）。
+    full_c = ohlc["Close"].dropna()
+    e10 = full_c.ewm(span=10, adjust=False).mean().reindex(f.index)
+    e20 = full_c.ewm(span=20, adjust=False).mean().reindex(f.index)
+    sma50 = (full_c.rolling(50).mean().reindex(f.index)
+             if len(full_c) >= 50 else None)
     lo = float(ll.min())
     hi = float(hh.max())
     rg = (hi - lo) or 1
@@ -104,15 +111,24 @@ def render_mini(ohlc, n=40, w=58, h=64):
     def Y(v):
         return pad + (1 - (v - lo) / rg) * ph
 
-    # SMA50 線
-    pts = []
-    for i, (idx, v) in enumerate(sma.items()):
-        if not math.isfinite(v):
-            continue
-        pts.append(f"{X(i):.0f},{Y(v):.0f}")
-    if len(pts) > 1:
-        out.append(f'<polyline points="{" ".join(pts)}" fill="none" '
-                   f'stroke="#8ea0bf" stroke-width="1" opacity=".55"/>')
+    # MA 線：50SMA 淡、20EMA 紫、10EMA 黃（顏色同「主題」卡片一致）
+    def _line(series, colour, width, op):
+        if series is None:
+            return
+        pts = []
+        for i, (idx, v) in enumerate(series.items()):
+            if not math.isfinite(v):
+                pts.append("")
+                continue
+            pts.append(f"{X(i):.0f},{Y(v):.0f}")
+        if sum(1 for q in pts if q) > 1:
+            out.append(f'<polyline points="{" ".join(q for q in pts if q)}" '
+                       f'fill="none" stroke="{colour}" stroke-width="{width}" '
+                       f'opacity="{op}"/>')
+
+    _line(sma50, "#8ea0bf", 1, 0.28)
+    _line(e20, "#a78bfa", 1, 0.85)
+    _line(e10, "#f5c542", 1, 0.95)
     # K 線
     for i in range(len(f)):
         x = X(i)
@@ -219,23 +235,82 @@ def rs_col(t):
             f'<td>{rs_svg(w)}<div class="dim" style="font-size:10px">{wv}</div></td>')
 
 
-def grid_html(grid, cell_w=72):
-    """一行 HTML：每格 = 迷你圖 ＋ 代號 ＋ ADR%。成格 click 開 TradingView。"""
+def grid_html(grid, cell_w=72, meta=None):
+    """一行 HTML：每格 = 迷你圖 ＋ 代號 ＋ EXT/ADR%。成格 click 開 TradingView。
+
+    meta = screener_meta(...)；A+ 綠框＋徽章，EXT >4 紅、其餘綠。
+    """
+    meta = meta or {}
+    gname = ("A+", "A", "B", "C")
     cells = []
     for t, svg, adr in grid:
         url = f"https://www.tradingview.com/chart/?symbol={t}"
+        m = meta.get(t) or {}
+        g = m.get("g")
+        ext = m.get("ext")
+        cls = "cand aplus" if g == 0 else "cand"
+        badge = (f'<span class="gr g{g}">{gname[g]}</span>'
+                 if isinstance(g, int) and g <= 1 else "")
+        if ext is None:
+            ext_html = '<span class="dim">EXT —</span>'
+        else:
+            ec = "ext-hot" if ext > 4 else "ext-ok"
+            ext_html = f'<span class="{ec}">EXT {ext:.1f}</span>'
+        adr_html = f'<span>ADR {adr:.0f}%</span>' if adr else ""
         if svg:
             cells.append(
-                f'<a class="cand" href="{url}" target="_blank" rel="noopener" '
+                f'<a class="{cls}" href="{url}" target="_blank" rel="noopener" '
                 f'title="{t} — 開 TradingView"><div class="mini">{svg}</div>'
-                f'<div class="tk">{t}</div>'
-                f'<div class="dim">{"ADR " + f"{adr:.0f}%" if adr else "—"}</div></a>')
+                f'<div class="tk">{t}{badge}</div>'
+                f'<div class="dim" style="font-size:9.5px;line-height:1.35">'
+                f'{ext_html}<br>{adr_html}</div></a>')
         else:
             cells.append(f'<a class="cand" href="{url}" target="_blank" rel="noopener" '
                          f'title="{t} — 開 TradingView"><div class="mini" '
                          f'style="color:#5f708c;font-size:10.5px">—</div>'
                          f'<div class="tk">{t}</div></a>')
     return ('<div class="chartwall">' + "".join(cells) + "</div>")
+
+
+# ── 等級（同 budget_gate.py 完全同一條式，唔可以喺呢頁另立一套） ──
+_GRADE_CACHE = {}
+
+
+def screener_meta(tickers):
+    """{ticker: {"g":0-3, "ext":.., "rs":..}}，讀 data/screener.json。
+
+    門檻：A+ = RS≥90 ∧ 0≤EXT≤4 ∧ 距52高≥−10 ∧ TIGHT≥45（budget_gate 定義）
+          A  = RS≥80 ∧ 0≤EXT≤4 ∧ 距52高≥−15
+          B  = RS≥70 ∧ EXT≤5
+    讀唔到 = 唔參與（唔會當 C，亦唔會當 A+）。
+    """
+    global _GRADE_CACHE
+    if not _GRADE_CACHE:
+        p = os.path.join(DATA, "screener.json")
+        try:
+            with open(p, encoding="utf-8") as f:
+                rows = json.load(f).get("rows") or []
+        except (OSError, ValueError):
+            rows = []
+        for r in rows:
+            t = r.get("t")
+            if not t:
+                continue
+            rs, ax = r.get("rs"), r.get("atrx")
+            d52, tg = r.get("d52w"), r.get("tight")
+            if rs is None or ax is None:
+                continue
+            if rs >= 90 and 0 <= ax <= 4 and d52 is not None and d52 >= -10                     and tg is not None and tg >= 45:
+                g = 0
+            elif rs >= 80 and 0 <= ax <= 4 and (d52 is None or d52 >= -15):
+                g = 1
+            elif rs >= 70 and ax <= 5:
+                g = 2
+            else:
+                g = 3
+            _GRADE_CACHE[t] = {"g": g, "ext": round(float(ax), 2),
+                               "rs": int(rs)}
+    return {t: _GRADE_CACHE[t] for t in tickers if t in _GRADE_CACHE}
 
 
 if __name__ == "__main__":
