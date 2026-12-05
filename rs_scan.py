@@ -588,7 +588,9 @@ def build(snap=None):
     gates = d.get("gates") or {}
     n_univ = d.get("n_universe")
     n_pass = d.get("n_gate_pass")
-    n_box = d.get("n_buy_box_all")
+    # 2026-12-05：唔可以用上游 n_buy_box_all（佢用 0–1 同舊規則）。
+    # 同一個「框內」只可以有一個答案 → 一律由 reassign 後嘅 in_buy_box 數。
+    n_box = sum(1 for r in rows if r.get("in_buy_box"))
 
     parts = [f"<style>{CSS}</style><script>{JS}</script>"]
     parts.append('<div class="rs-h"><h2>RS Daily Scan</h2>'
