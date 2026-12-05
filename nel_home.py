@@ -222,10 +222,11 @@ _TV_CSS = """<style>
 .tvr-copy{float:right;font:inherit;font-size:11px;font-weight:700;padding:1px 10px;
   border-radius:999px;border:1px solid #3b82f6;color:#3b82f6;background:transparent;cursor:pointer}
 .tvr-src{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.tvr-row{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:4px 0;
+.tvr-row{display:block;padding:6px 0;
   border-bottom:1px solid rgba(148,163,184,.1);font-size:13px}
-.tvr-row b{min-width:150px}
-.tvr-n{font-size:11px;opacity:.55;font-variant-numeric:tabular-nums;min-width:46px}
+.tvr-hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.tvr-ps{display:flex;gap:14px;flex-wrap:wrap;margin-top:3px;padding-left:2px}
+.tvr-n{font-size:11px;opacity:.55;font-variant-numeric:tabular-nums}
 .tvr-s{text-decoration:none;font-weight:700;font-size:12.5px;color:inherit}
 .tvr-s i{font-style:normal;opacity:.55;font-size:10.5px;margin-left:3px}
 </style>"""
@@ -302,8 +303,10 @@ def _tv_block(top_n: int = 10) -> str:
             f' target="_blank" rel="noopener">{m["t"]}'
             f'<i>{int(round(float(m["rs"])))}</i>'
             f'{"★" if m.get("L") else ""}</a>' for m in ps)
-        body.append(f'<div class="tvr-row"><b>{g} {name}</b>'
-                    f'<span class="tvr-n">{score:+.1f}</span>{cells}</div>')
+        body.append(f'<div class="tvr-row">'
+                    f'<div class="tvr-hd"><b>{g} {name}</b>'
+                    f'<span class="tvr-n">{score:+.1f}</span></div>'
+                    f'<div class="tvr-ps">{cells}</div></div>')
     return (_TV_CSS + _TV_JS + '<div class="nxt-block"><h3>板塊最強 3 隻'
             f'<button class="tvr-copy" onclick="nxtTvCopy(this)">COPY</button></h3>'
             f'<textarea class="tvr-src" readonly aria-hidden="true">{csv}</textarea>'
