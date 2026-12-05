@@ -613,6 +613,13 @@ code{background:#16203a;padding:1px 5px;border-radius:4px;font-size:11.5px}
 .cand .gr{font-size:9px;font-weight:800;padding:0 4px;border-radius:999px;
   border:1px solid currentColor;margin-left:3px}
 .cand .g0{color:#22c55e}.cand .g1{color:#f5c542}
+.gr{font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px;
+  border:1px solid currentColor;white-space:nowrap}
+.g0{color:#22c55e}.g1{color:#f5c542}.g2{color:#94a3b8}.g3{color:#64748b}
+html[data-theme="light"] .g0{color:#15803d}
+html[data-theme="light"] .g1{color:#a16207}
+html[data-theme="light"] .g2{color:#64748b}
+html[data-theme="light"] .g3{color:#94a3b8}
 .cand .ext-ok{color:#22c55e}.cand .ext-hot{color:#ef4444}
 html[data-theme="light"] .cand .ext-ok{color:#15803d}
 html[data-theme="light"] .cand .ext-hot{color:#b91c1c}
@@ -1908,7 +1915,8 @@ def build():
         _cand60 = [r["symbol"] for r in sorted(
             scan["nel"], key=lambda r: -(r["perf"].get("3m") or -99))][:60]
         # 等級（同 budget_gate 同一條式）：A+ → A → B → C，同級按 RS
-        _gmeta = charts.screener_meta(_cand60)
+        _gmeta = charts.screener_meta(
+            sorted({r["symbol"] for r in scan["nel"]} | set(_cand60)))
         chart_tickers = sorted(
             _cand60,
             key=lambda t: ((_gmeta.get(t) or {}).get("g", 9),
@@ -1960,16 +1968,26 @@ def build():
                     + f'<td>{pct(r.get("off52w"),1)}</td>'
                     + (f'<td>{_kell.chip(r["symbol"], kstage.get(r["symbol"]))}</td>'
                        if _kell else "")
-                    + f'<td>{_cm.chip(r["symbol"], cmres.get(r["symbol"])) if _cm else "—"}'
+                    + f'<td>{_gcell(r["symbol"])}'
                     + (_wg.badge((cmres.get(r["symbol"]) or {}).get("w10")) if _cm else '')
                     + '</td>'
                     + '</tr>')
             return tr
+        _GNAME = ("A+", "A", "B", "C")
+
+        def _gcell(sym):
+            """A+/A/B/C（同 budget_gate 同一條式）；冇資料顯示 —，唔會當 C。"""
+            m = _gmeta.get(sym) or {}
+            g = m.get("g")
+            if not isinstance(g, int):
+                return '<span class="dim">—</span>'
+            return f'<span class="gr g{g}">{_GNAME[g]}</span>'
+
         head = ('<tr><th class="l">代號 / 行業</th><th>RS-D</th><th>RS-W</th>'
                 '<th>1週</th><th>1月</th><th>3月</th>'
                 '<th>6月</th><th>1年</th><th>延伸</th><th>ADR%</th><th>成交額</th>'
                 '<th>距52週高</th>'
-                + ('<th>Kell 階段</th>' if _kell else "") + '<th>1CM 評級</th></tr>')
+                + ('<th>Kell 階段</th>' if _kell else "") + '<th>A+ 評級</th></tr>')
         nel = sorted(scan["nel"], key=lambda r: -(r["perf"].get("3m") or -99))
         mom = sorted(scan["momentum"], key=lambda r: -(r["perf"].get("3m") or -99))
         # 按行業分組

@@ -119,6 +119,13 @@ code{background:#16203a;padding:1px 5px;border-radius:4px;font-size:12px}
 .cand .gr{font-size:12px;font-weight:800;padding:0 4px;border-radius:999px;
   border:1px solid currentColor;margin-left:3px}
 .cand .g0{color:#15803d}.cand .g1{color:#f5c542}
+.gr{font-size:12px;font-weight:800;padding:1px 6px;border-radius:999px;
+  border:1px solid currentColor;white-space:nowrap}
+.g0{color:#15803d}.g1{color:#f5c542}.g2{color:#64748b}.g3{color:#64748b}
+html[data-theme="light"] .g0{color:#15803d}
+html[data-theme="light"] .g1{color:#a16207}
+html[data-theme="light"] .g2{color:#64748b}
+html[data-theme="light"] .g3{color:#64748b}
 .cand .ext-ok{color:#15803d}.cand .ext-hot{color:#b91c1c}
 html[data-theme="light"] .cand .ext-ok{color:#15803d}
 html[data-theme="light"] .cand .ext-hot{color:#b91c1c}
