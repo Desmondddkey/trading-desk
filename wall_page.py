@@ -94,7 +94,7 @@ JS = r"""
       if(p.length<4||p.some(isNaN)) return;
       var base = prev===null ? 0 : prev;
       var o=p[0]+base,h=p[1]+base,l=p[2]+base,c=p[3]+base;
-      arr.push([o/100,h/100,l/100,c/100]); prev=c;
+      arr.push([o/100,h/100,l/100,c/100, (p.length>4?p[4]:0)]); prev=c;
     });
     return arr;
   }
@@ -110,14 +110,15 @@ JS = r"""
   function card(tk,o,bars,spans,g){
     var B=dec(o.k||'');
     if(B.length<5){return '<div class="wl-card"><div class="wl-h"><a class="wl-tk" href="https://www.tradingview.com/chart/?symbol='+tk+'" target="_blank" rel="noopener">'+tk+'</a></div><div class="wl-sub">K 線唔夠</div></div>';}
-    var W=340,H=118,PL=3,PR=30,PT=4,PB=4;
+    var W=340,H=152,PL=3,PR=30,PT=4,PB=4;
+    var PH=92, volTop=PT+PH+6, volH=24, dotY=volTop+volH+8;
     var lo=Infinity,hi=-Infinity;
     B.forEach(function(b){lo=Math.min(lo,b[2]);hi=Math.max(hi,b[1]);});
     var closes=B.map(function(b){return b[3];});
     var es=spans.map(function(n){return ema(closes,n)});
     es.forEach(function(e){e.forEach(function(v){if(v!==null){lo=Math.min(lo,v);hi=Math.max(hi,v);}})});
     var pad=(hi-lo)*0.06; lo-=pad; hi+=pad;
-    var pw=W-PL-PR, ph=H-PT-PB;
+    var pw=W-PL-PR, ph=PH;
     function X(i){return PL+(i+0.5)*pw/B.length;}
     function Y(v){return PT+(hi-v)/(hi-lo)*ph;}
     var bw=Math.max(1.6,pw/B.length*0.62);
@@ -128,6 +129,35 @@ JS = r"""
       svg.push('<line x1="'+x.toFixed(1)+'" y1="'+Y(b[1]).toFixed(1)+'" x2="'+x.toFixed(1)+'" y2="'+Y(b[2]).toFixed(1)+'" stroke="'+col+'" stroke-width="0.8" opacity="0.75"/>');
       var y1=Y(Math.max(b[0],b[3])), y2=Y(Math.min(b[0],b[3]));
       svg.push('<rect x="'+(x-bw/2).toFixed(1)+'" y="'+y1.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(0.8,(y2-y1)).toFixed(1)+'" fill="'+col+'" opacity="0.85"/>');
+    }
+    // ── 成交量（底部）──
+    var maxV=0; B.forEach(function(b){ if((b[4]||0)>maxV) maxV=b[4]||0; });
+    if(maxV>0){
+      for(var i=0;i<B.length;i++){
+        var vv=B[i][4]||0; if(!vv) continue;
+        var vh=Math.max(0.8, vv/maxV*volH);
+        svg.push('<rect x="'+(X(i)-bw/2).toFixed(1)+'" y="'+(volTop+volH-vh).toFixed(1)+
+                 '" width="'+bw.toFixed(1)+'" height="'+vh.toFixed(1)+'" fill="'+
+                 (B[i][3]>=B[i][0]?'#16a34a':'#dc2626')+'" opacity="0.35"/>');
+      }
+    }
+    // ── SMA50（灰線，由 producer 計好）──
+    if(o.s50){
+      var s50v=o.s50.split(','), d50='', st50=false;
+      for(var i=0;i<s50v.length && i<B.length;i++){
+        if(!s50v[i]) continue;
+        var yv=Y(parseFloat(s50v[i]));
+        if(yv<PT||yv>PT+PH) continue;
+        d50+=(st50?'L':'M')+X(i).toFixed(1)+' '+yv.toFixed(1)+' '; st50=true;
+      }
+      if(d50) svg.push('<path d="'+d50+'" fill="none" stroke="#94a3b8" stroke-width="1" opacity="0.55"/>');
+    }
+    // ── NHBP 藍點（成交量下面一行）──
+    if(o.nb){
+      for(var i=0;i<o.nb.length && i<B.length;i++){
+        if(o.nb.charAt(i)!=='1') continue;
+        svg.push('<circle cx="'+X(i).toFixed(1)+'" cy="'+dotY+'" r="1.6" fill="#3b82f6"/>');
+      }
     }
     var COLS=['#f5c542','#a78bfa'];
     es.forEach(function(e,k){

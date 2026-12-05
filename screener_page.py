@@ -128,10 +128,6 @@ JS = r"""
     }
   }
   var ids=['fQ','fSector','fRs','fAtrx','fTight','fAtrp','fRvol','fD52','fDvol','fTag','fAvw'];
-  var bw=$('scrWs');
-  if(bw){ bw.addEventListener('click',function(){
-    wsOn=!wsOn; bw.classList.toggle('on',wsOn); apply();
-  });}
   ids.forEach(function(id){
     var el=$(id); if(!el) return;
     el.addEventListener('input',apply); el.addEventListener('change',apply);
@@ -150,6 +146,7 @@ JS = r"""
   var PRESETS={
     '全部':      {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:''},
     'A+ 候選':   {fRs:'80',fAtrx:'4',fTight:'40',fD52:'-15',fDvol:'30',fTag:''},
+    'Weekly Scan':{fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'',ws:1},
     '關鍵球':    {fRs:'90',fAtrx:'4',fTight:'45',fD52:'-10',fDvol:'',fTag:''},
     '領導':      {fRs:'90',fAtrx:'',fTight:'',fD52:'-10',fDvol:'',fTag:'領導'},
     '近突破':    {fRs:'',fAtrx:'4',fTight:'',fD52:'-2',fDvol:'30',fTag:''},
@@ -166,6 +163,7 @@ JS = r"""
     b.addEventListener('click',function(){
       var p=PRESETS[b.dataset.p]||{};
       Object.keys(p).forEach(function(k){ var e=$(k); if(e) e.value=p[k]; });
+      wsOn = !!p.ws;                     // 單選：只有 Weekly Scan 會開
       btns.forEach(function(x){x.classList.remove('on')});
       b.classList.add('on');
       apply();
@@ -284,7 +282,7 @@ def build(snap=None):
         f'｜掃描 {str(d.get("scan_generated") or "")[:10] or "—"}'
         f'｜RS = 本池百分位（基準 SPY）</span></div>')
 
-    presets = ["全部", "A+ 候選", "關鍵球", "AVWAP52 重疊", "iain 6", "領導", "近突破", "回調", "收縮", "新高", "RS新高"]
+    presets = ["全部", "A+ 候選", "Weekly Scan", "關鍵球", "AVWAP52 重疊", "iain 6", "領導", "近突破", "回調", "收縮", "新高", "RS新高"]
     pbtn = "".join(
         f'<button class="scr-btn{" on" if p == "全部" else ""}" data-p="{p}">{p}</button>'
         for p in presets)
@@ -312,7 +310,6 @@ def build(snap=None):
                 '<div class="scr-f"><label for="fAcct">帳戶淨值</label>'
                 '<input id="fAcct" type="number" step="1000" value="20000" style="min-width:92px"></div>'
                 '<button class="scr-btn" id="scrWall" title="把現時篩選結果排成圖表牆（最多 60 隻）">📊 Stock Wall</button>'
-                f'<button class="scr-btn" id="scrWs" title="TradingView Weekly Scan 九條條件">{ws_label}</button>'
                 '<span class="scr-count" id="scrCount"></span></div>')
 
     def fld(fid, label, ph="", wide=False, typ="number", step="any"):
@@ -355,7 +352,6 @@ def build(snap=None):
         ("距20日高", "（價 ÷ 20日最高 − 1）× 100；0 = 喺突破位"),
         ("距52高", "（價 ÷ 52週最高 − 1）× 100"),
         ("RVOL", "成交額相對 50 日平均（TradingView）"),
-        ("成交額$M", "10 日平均成交額（百萬美元）"),
         ("止蝕", "3% 係上限；10 日低點更緊（距入場 <0.60 ATR）就用 LOD — 同 daily_plan.stop_plan 同一條規則"),
         ("股數", "min(帳戶 × 0.5% ÷ (價 − 止蝕), 帳戶 × 33% ÷ 價)；帳戶喺頁頂可改"),
         ("訊號", "領導 RS≥90 且距52高≥−10｜新高 距52高≥−0.5｜突破 距20日高≥−0.3 且 RVOL≥1.5｜回調 距21EMA ±0.5 且 RS≥75 且喺50MA上｜收縮 TIGHT≥70 且距52高≥−12｜RS新高 RS line 距自己52週高≤0.5%"),
@@ -402,7 +398,6 @@ def build(snap=None):
             f'<td>{_n(r.get("dist_pivot"), 1)}</td>'
             f'<td>{_n(d52, 1)}</td>'
             f'<td>{_n(r.get("rvol"), 1)}×</td>'
-            f'<td>{_n(r.get("dvol_m"), 0)}</td>'
             f'<td>{_n(r.get("stop"), 2)} <span style="opacity:.45;font-size:9.5px">{r.get("stop_kind") or ""}</span></td>'
             f'<td class="sh">—</td>'
             f'<td>{tg}</td>'

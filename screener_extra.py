@@ -287,15 +287,43 @@ def _tags(r, htf, bb):
 
 
 def _enc(df, n=WALL_BARS):
+    """o,h,l,c 用「同前一根收市嘅差」壓縮；第 5 個值 = 成交量（百萬股，絕對值）。"""
     d = df.tail(n)
     prev, out = None, []
-    for o, h, l, c in zip(d["Open"], d["High"], d["Low"], d["Close"]):
+    vols = d["Volume"] if "Volume" in d.columns else None
+    for i, (o, h, l, c) in enumerate(zip(d["Open"], d["High"], d["Low"], d["Close"])):
         base = prev if prev is not None else c
         q = [round(float(x) * 100) for x in (o, h, l, c)]
         b = round(float(base) * 100)
-        out.append("%d,%d,%d,%d" % (q[0] - b, q[1] - b, q[2] - b, q[3] - b))
+        try:
+            v = int(round(float(vols.iloc[i]) / 1e6)) if vols is not None else 0
+        except (TypeError, ValueError, IndexError):
+            v = 0
+        out.append("%d,%d,%d,%d,%d" % (q[0] - b, q[1] - b, q[2] - b, q[3] - b, v))
         prev = c
     return ";".join(out)
+
+
+def _wall_extra(df, spy_c, n=WALL_BARS):
+    """SMA50（逐根，空 = 未有 50 日）＋ NHBP 旗標（RS 線新高但價未新高）。"""
+    try:
+        c = df["Close"].astype(float)
+    except (KeyError, ValueError):
+        return "", ""
+    s50 = c.rolling(50).mean().tail(n)
+    s = ",".join("" if x != x else "%.2f" % x for x in s50)
+    nb = ""
+    if spy_c is not None and len(c) > 25:
+        try:
+            sp = spy_c.reindex(c.index).ffill()
+            rs = (c / sp).dropna()
+            rh = rs.rolling(21, min_periods=21).max().shift(1)
+            ph = c.rolling(21, min_periods=21).max().shift(1)
+            fl = ((rs >= rh) & (c < ph)).tail(n)
+            nb = "".join("1" if bool(x) else "0" for x in fl)
+        except (KeyError, ValueError):
+            nb = ""
+    return s, nb
 
 
 def main():
@@ -356,6 +384,7 @@ def main():
         df = db.get(r["t"])
         if df is None or len(df) < 20:
             continue
+        _wx = _wall_extra(df, spy_c)
         wall["tickers"][r["t"]] = {
             "n": r.get("name") or "", "s": r.get("sector") or "",
             "i": r.get("industry") or "", "c": r.get("close"),
@@ -363,6 +392,7 @@ def main():
             "rs": r.get("rs"), "ax": r.get("atrx"), "tg": r.get("tight"),
             "d52": r.get("d52w"), "p": r.get("pivot"), "st": r.get("stop"),
             "k": _enc(df),
+            "s50": _wx[0], "nb": _wx[1],
         }
     with io.open(WALL, "w", encoding="utf-8") as f:
         json.dump(wall, f, ensure_ascii=False, separators=(",", ":"))
