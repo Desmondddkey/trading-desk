@@ -138,3 +138,19 @@
     pick(el.getAttribute('data-thm'));
   });
 })();
+
+// 行業分佈：Top 5 / 全部（預設 Top 5，server 端已收起 rank>5）
+document.addEventListener('click', function (e) {
+  var b = e.target.closest ? e.target.closest('.thi-b') : null;
+  if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  var n = parseInt(b.getAttribute('data-n'), 10) || 0;
+  var seg = b.parentElement;
+  Array.prototype.forEach.call(seg.querySelectorAll('.thi-b'), function (x) {
+    x.classList.toggle('on', x === b);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.thi-row'), function (r) {
+    var k = parseInt(r.getAttribute('data-rank'), 10) || 0;
+    r.style.display = (n > 0 && k > n) ? 'none' : '';
+  });
+});

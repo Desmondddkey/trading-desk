@@ -235,8 +235,9 @@ def build():
     status = br.get("status") or "—"
 
     P = [f"<style>{CSS}{_tsp.CSS}{_tsp.PCSS}{_bn.CSS}</style>", '<div class="nxt">']
-    P.append(f'<div class="nxt-top"><span class="nxt-brand">交易台</span>'
-             f'<span class="nxt-asof">{day}｜{br.get("_file", "—")}</span></div>')
+    # 2026-12-05 Desmond：最頂「交易台／日期」bar 唔再顯示（☰ 選單仍由共用 shell 提供）。
+    # 保留 46px 頂部留白，否則懸浮選單會壓住第一個卡。
+    P.append('<div style="height:54px"></div>')
 
     # ── 今日 ──
     P.append('<section class="nxt-panel on" id="panel-today">')

@@ -80,6 +80,10 @@ CSS = """
 .ths-hb{font-size:11px;font-weight:800;letter-spacing:.02em}
 .ths-dn{opacity:.45}
 .thi-row{padding:5px 0;border-bottom:1px solid rgba(148,163,184,.1)}
+.thi-seg{float:right;display:inline-flex;gap:4px;font-weight:600}
+.thi-b{font:inherit;font-size:11px;padding:1px 8px;border-radius:999px;cursor:pointer;
+  background:transparent;color:inherit;opacity:.55;border:1px solid rgba(148,163,184,.35)}
+.thi-b.on{opacity:1;border-color:#3b82f6;color:#3b82f6}
 .thi-l1{display:flex;align-items:center;gap:7px}
 .thi-nm{flex:1 1 auto;font-size:12.5px;font-weight:600;overflow:hidden;
   text-overflow:ellipsis;white-space:nowrap}
@@ -346,7 +350,7 @@ def panel_html() -> str:
         rd += f'<br>S2 線期內 <b>{dd:+.1f}pp</b>。'
 
     rows = []
-    for r in d["rows"]:
+    for _i, r in enumerate(d["rows"]):
         col = HCOL.get(r.get("health"), "currentColor")
         lb = HZH.get(r.get("health"), "—")
         d2 = r.get("d_s2")
@@ -354,7 +358,8 @@ def panel_html() -> str:
         s2 = r.get("s2") or 0
         g = r["group"]
         rows.append(
-            f'<div class="thi-row" data-thm="IND:{g}" style="cursor:pointer" '
+            f'<div class="thi-row" data-thm="IND:{g}" data-rank="{_i + 1}" '
+            f'style="cursor:pointer{";display:none" if _i >= 5 else ""}" '
             f'title="{g}｜撳睇最強個股">'
             f'<div class="thi-l1">'
             f'<span class="thi-nm" style="color:{col}">{g}</span>'
@@ -377,7 +382,11 @@ def panel_html() -> str:
          _svg(hist),
          f'<p class="ths-rd">{rd}</p>',
          '</div>',
-         '<div class="nxt-block"><h3>行業分佈（按 S2 排）</h3>',
+         '<div class="nxt-block"><h3>行業分佈（按 S2 排）'
+         '<span class="thi-seg">'
+         '<button class="thi-b on" data-n="5">Top 5</button>'
+         f'<button class="thi-b" data-n="0">全部 {len(rows)}</button>'
+         '</span></h3>',
          "".join(rows),
          '<div id="thi-detail" style="display:none;margin-top:10px"></div>',
          f'<p class="nxt-note">N = 該行業有幾多隻股（<b>家數，唔係 RS</b>）。'
