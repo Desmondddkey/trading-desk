@@ -32,8 +32,9 @@
   // ── 迷你 K 線 + 成交量 + 10/21 EMA（2026-12-04：移除進場線，改畫 EMA）──
   function candles(bars) {
     if (!bars || !bars.length) return '';
-    var W = 148, H = 66, pad = 2;
-    var volTop = 49, volH = 13, pTop = 2, pBot = 45;
+    var W = 148, H = 80, pad = 2;
+    var volTop = 49, volH = 11, pTop = 2, pBot = 44;
+    var nhTop = 64, nhH = 12;
 
     var hi = -Infinity, lo = Infinity, maxV = 0;
     for (var k = 0; k < bars.length; k++) {
@@ -76,6 +77,11 @@
         out += "<rect x='" + (cx - bd / 2) + "' y='" + (volTop + volH - vh) + "' width='" + bd +
                "' height='" + vh + "' fill='" + col + "' fill-opacity='.45'/>";
       }
+      // NHBP（new high before price）：RS 線創 20 日新高但價格未創 → 藍點
+      if (b[7] === 1) {
+        out += "<circle cx='" + cx + "' cy='" + (nhTop + nhH / 2) + "' r='1.9' " +
+               "fill='#3b82f6'/>";
+      }
     }
     return "<svg class='thc-svg' viewBox='0 0 " + W + " " + H +
            "' preserveAspectRatio='none'>" + out + '</svg>';
@@ -113,7 +119,7 @@
            '<div class="thc-px2">52高 ' + pct(r.d) + '</div></a>';
     });
     h += '</div><p class="nxt-note">RS 0-99（同 Stock Screener 同一把尺）；' +
-         (anyChart ? 'K 線 = 最近 16 個交易日（只有 RS 頭 10 隻有）。' : '') +
+         (anyChart ? 'K 線 = 最近 30 個交易日（只有 RS 頭 10 隻有）；藍點 = NHBP（RS 線新高、價格未新高）。' : '') +
          '52高 = 距 52 週高 %；EXT = 距 50MA 幾多個 ATR，> 4 標黃（過熱）。' +
          '黃線 = 10EMA、紫線 = 21EMA（Qullamaggie：貼 10/21EMA 嘅回調最好做）。' +
          '撳卡片開 TradingView。</p>';

@@ -48,6 +48,20 @@ MIN_BARS = 60
 CHUNK = 120
 
 
+
+def _us_open(now=None):
+    """美股 regular session 開緊？（09:30–16:00 ET，週一至五）"""
+    from datetime import datetime as _dt
+    try:
+        from zoneinfo import ZoneInfo
+        n = now or _dt.now(ZoneInfo("America/New_York"))
+    except Exception:                                        # noqa: BLE001
+        return False
+    if n.weekday() >= 5:
+        return False
+    m = n.hour * 60 + n.minute
+    return 9 * 60 + 30 <= m < 16 * 60
+
 def log(*a):
     print(*a, flush=True)
 
@@ -192,6 +206,15 @@ def build(force=False):
     exp_last = _last_bar(spy)
     if exp_last is not None:
         stale = [t for t in uni if t in cache and (_last_bar(cache[t]) or exp_last) < exp_last]
+    # ★ 開市期間同一日會再跑（開市後／收市前）：日期一樣但價格已經郁，
+    #   只靠「last bar 日期」永遠唔會 refetch → EXT 會停留喺上一次。
+    try:
+        _age_min = (time.time() - os.path.getmtime(OHLC)) / 60 if os.path.exists(OHLC) else 1e9
+    except OSError:
+        _age_min = 1e9
+    if _us_open() and _age_min > 30:
+        log(f"  開市中，快取已 {_age_min:.0f} 分鐘 → 全部重新抓")
+        stale = list(uni)
         for i in range(0, len(stale), CHUNK):
             part = stale[i:i + CHUNK]
             got = _dl(part, "10d")

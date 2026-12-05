@@ -31,8 +31,9 @@ OUT = os.path.join(HERE, "data", "theme_perf.json")
 
 PERIODS = [("Today", 1), ("1W", 5), ("1M", 21), ("3M", 63), ("YTD", 0)]
 SCREENER = os.path.join(HERE, "data", "screener.json")
+RSBOARD = os.path.join(HERE, "data", "rsboard_ohlc.pkl")   # 有 SPY，用嚟計 RS 線
 MIN_N = 5              # 主題最少幾多隻成員才顯示
-CANDLE_N = 16          # 每張卡顯示幾多根日 K
+CANDLE_N = 30          # 每張卡顯示幾多根日 K（≈6 週）
 CANDLE_TOP = 10        # 每主題只為 RS 頭 N 隻畫 K 線（全部成員都畫 = 413KB JSON）
 
 # ── 主題定義：行業名（來自 ticker_industry.json）+ 明確個股 ──
@@ -98,9 +99,23 @@ def _k(x) -> str:
     return round(float(x), 2)
 
 
-def _candles(df, n: int = CANDLE_N):
-    """最後 n 根日 K：[open, high, low, close, volume(百萬), ema10, ema21]。
-    EMA 用全條歷史種子再取尾部，短窗唔會失真。NaN 略過。"""
+def _spy_closes():
+    """SPY 收市（RS 線要用）。讀 rsboard_ohlc.pkl；冇就回 None。"""
+    try:
+        x = pd.read_pickle(RSBOARD)
+        for key in (("SPY", "Close"), ("Close", "SPY")):
+            if key in x.columns:
+                return x[key].dropna()
+    except (OSError, ValueError):
+        pass
+    return None
+
+
+def _candles(df, spy=None, n: int = CANDLE_N):
+    """最後 n 根日 K：
+    [open, high, low, close, volume(百萬), ema10, ema21, nhbp]
+    nhbp = 1 代表嗰日「RS 線創 20 日新高但價格未創新高」（new high before price）。
+    EMA / RS 都用全條歷史種子再切尾部。"""
     if df is None or len(df) == 0:
         return []
     d = df.dropna(subset=["Open", "High", "Low", "Close"])
@@ -108,10 +123,19 @@ def _candles(df, n: int = CANDLE_N):
         return []
     c = d["Close"].astype(float)
     e10 = c.ewm(span=10, adjust=False).mean()
-    e21 = c.ewm(span=21, adjust=False).mean()
-    d = d.tail(n)
+    e21 = c.ewm(span=20, adjust=False).mean()
+    flag = pd.Series(0, index=c.index, dtype=int)
+    if spy is not None and len(c) > 25:
+        sp = spy.reindex(c.index).ffill()
+        ok = sp.notna() & (sp > 0)
+        rs = (c / sp.where(ok))
+        rs_hi = rs.rolling(21, min_periods=21).max().shift(1)
+        px_hi = c.rolling(21, min_periods=21).max().shift(1)
+        flag[(ok) & rs.notna() & rs_hi.notna() & (rs >= rs_hi)
+             & (c < px_hi)] = 1
+    d2 = d.tail(n)
     out = []
-    for ts, r in d.iterrows():
+    for ts, r in d2.iterrows():
         v = r.get("Volume")
         try:
             vm = round(float(v) / 1e6, 1) if v is not None and float(v) > 0 else 0
@@ -120,11 +144,12 @@ def _candles(df, n: int = CANDLE_N):
         out.append([round(float(r["Open"]), 2), round(float(r["High"]), 2),
                     round(float(r["Low"]), 2), round(float(r["Close"]), 2), vm,
                     round(float(e10.get(ts, r["Close"])), 2),
-                    round(float(e21.get(ts, r["Close"])), 2)])
+                    round(float(e21.get(ts, r["Close"])), 2),
+                    int(flag.get(ts, 0))])
     return out
 
 
-def _members(R: dict, members, meta: dict, raw: dict):
+def _members(R: dict, members, meta: dict, raw: dict, spy=None):
     """該主題最強個股 —— **按 RS rating 排**（Desmond 2026-12-04：
     「最好用 RS 黎做排名」），附 1M/1W 同 20 根日 K 供卡片顯示。"""
     out = []
@@ -143,7 +168,7 @@ def _members(R: dict, members, meta: dict, raw: dict):
     # 只有 RS 頭 CANDLE_TOP 隻有 K 線：其餘卡片照列（RS/1M/52高/ATRX），
     # 全部畫 = 413KB JSON，手機唔值得。
     for row in out[:CANDLE_TOP]:
-        row["c"] = _candles(raw.get(row["t"]))
+        row["c"] = _candles(raw.get(row["t"]), spy)
     return out
 
 
@@ -187,6 +212,7 @@ def compute() -> dict:
         rsmap = {}
 
     # 每隻股每個期間只計一次（唔好每個主題重算）
+    spy = _spy_closes()
     R = {t: {label: _ret(s, bars) for label, bars in PERIODS}
          for t, s in closes.items()}
 
@@ -209,7 +235,7 @@ def compute() -> dict:
                     if R.get(t, {}).get(label) is not None]
             r[label] = _k(pd.Series(vals).median()) if vals else None
         rows.append({"name": name, "n": len(members), "r": r,
-                     "top": _members(R, members, rsmap, raw)})
+                     "top": _members(R, members, rsmap, raw, spy)})
 
     # 行業層成員（畀「撳行業名睇最強個股」用）。唔包 K 線：
     # 522 隻 × 16 根 = +150KB，唔值得；卡片冇 c 就會自動唔畫圖。

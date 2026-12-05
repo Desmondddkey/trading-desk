@@ -750,14 +750,14 @@ def build():
         except (TypeError, ValueError):
             av = 0
         brow("ADL", _num(av), (av + 200) / 400 * 100, 50,
-             "0 以上偏多（升跌線，−200…+200）")
+             "0 以上偏多、0 以下偏空（升跌線，−200…+200）")
     if b.get("nnnl") is not None:
         try:
             nv = float(b.get("nnnl"))
         except (TypeError, ValueError):
             nv = 0
         brow("NNNL", _num(nv), (nv + 100) / 200 * 100, 50,
-             "0 以上偏多（新高−新低）")
+             "0 以上偏多、0 以下偏空（新高−新低）")
     if b.get("lsr") is not None:
         try:
             lv = float(b.get("lsr"))
@@ -781,6 +781,8 @@ def build():
              + _esc(rl.get("asof") or "—")
              + f'｜更新 {_esc(rl.get("updated") or "—")}'
              '（Market Regime 頁同一個源，唔會兩把尺）</div>')
+    P.append('<div class="pf-note">每條 bar 中間嘅細線 = 分界線：'
+             '右邊偏多、左邊偏空（今日全部喺同一邊，就只有嗰邊出標籤）。</div>')
     P.append('</div>')
 
     # ── ③ 板塊 ──

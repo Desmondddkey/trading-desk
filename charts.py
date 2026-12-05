@@ -19,6 +19,7 @@ import json
 import math
 import os
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
@@ -33,6 +34,19 @@ def log(*a):
     print(*a, flush=True)
 
 
+
+def _us_open():
+    """美股 regular session 開緊？（09:30–16:00 ET）"""
+    try:
+        from zoneinfo import ZoneInfo
+        n = datetime.datetime.now(ZoneInfo("America/New_York"))
+    except Exception:                                        # noqa: BLE001
+        return False
+    if n.weekday() >= 5:
+        return False
+    m = n.hour * 60 + n.minute
+    return 9 * 60 + 30 <= m < 16 * 60
+
 def fetch(tickers, maxage_days=1):
     """一批過下載 OHLC。命中快取（1 日內）就直接用。"""
     import pandas as pd
@@ -45,8 +59,18 @@ def fetch(tickers, maxage_days=1):
             last = d.index[-1].date()
             need = set(tickers) - have
             if not need and (datetime.date.today() - last).days <= maxage_days:
-                log(f"  圖表快取命中（{len(have)} 隻，至 {last}）")
-                return d
+                # ★ 同日開市中：快取超過 30 分鐘就要重抓，否則 22:40 同 04:45
+                #   兩次 rebuild 會用同一份早上嘅價，EXT 就會停留喺舊值。
+                _fresh = True
+                if (datetime.date.today() - last).days == 0 and _us_open():
+                    try:
+                        _fresh = (time.time() - os.path.getmtime(CACHE)) < 1800
+                    except OSError:
+                        _fresh = False
+                if _fresh:
+                    log(f"  圖表快取命中（{len(have)} 隻，至 {last}）")
+                    return d
+                log("  開市中，快取過期 → 重新下載")
         except Exception:                                    # noqa: BLE001
             pass
     if not tickers:
