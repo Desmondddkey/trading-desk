@@ -52,6 +52,22 @@ def test_account_default_20000():
     assert m and m.group(1) == "20000", f"帳戶淨值預設應為 20000，實為 {m.group(1) if m else '—'}"
 
 
+def test_mobile_hides_right_columns():
+    """手機隱藏欄必須係「行業/板塊RS/價/1D/1W/1M/3M/RVOL」，
+    而且 RS(1) 同 代號(2) 一定唔可以隱藏。
+
+    2026-12-05 事故：原本寫死 nth-child(2..7,15,16)，一改欄序就變咗
+    隱藏「代號」，手機只剩一堆數字冇名。
+    """
+    import re as _re
+    b = _page()
+    heads = _re.findall(r'<th title="[^"]*">([^<]+)</th>', b)
+    idx = sorted({int(x) for x in _re.findall(r"nth-child\((\d+)\)", b)})
+    hidden = {heads[i - 1] for i in idx if 1 <= i <= len(heads)}
+    assert hidden == {"行業", "板塊RS", "價", "1D", "1W", "1M", "3M", "RVOL"},         f"手機隱藏欄唔對：{sorted(hidden)}"
+    assert 1 not in idx and 2 not in idx, "RS 或 代號 唔可以喺手機隱藏"
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):

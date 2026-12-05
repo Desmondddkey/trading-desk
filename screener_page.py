@@ -62,16 +62,9 @@ CSS = """
 .scr-up{color:#22c55e}.scr-dn{color:#ef4444}
 .scr-note{font-size:10.5px;line-height:1.7;opacity:.6;margin:10px 0 0;max-width:900px}
 html[data-theme="light"] .scr-tbl th{background:#f6f8fb!important}
-/* 手機：只留決策欄（代號 RS ATR% ATRX TIGHT 距21EMA 距20日高 距52高 訊號） */
+/* 手機隱藏欄由 build 時按【欄名】計 index（見 _hide_css），唔再寫死位置 */
+.SM_HIDE_MARK{}
 @media (max-width:900px){
-  .scr-tbl th:nth-child(2),.scr-tbl td:nth-child(2),
-  .scr-tbl th:nth-child(3),.scr-tbl td:nth-child(3),
-  .scr-tbl th:nth-child(4),.scr-tbl td:nth-child(4),
-  .scr-tbl th:nth-child(5),.scr-tbl td:nth-child(5),
-  .scr-tbl th:nth-child(6),.scr-tbl td:nth-child(6),
-  .scr-tbl th:nth-child(7),.scr-tbl td:nth-child(7),
-  .scr-tbl th:nth-child(15),.scr-tbl td:nth-child(15),
-  .scr-tbl th:nth-child(16),.scr-tbl td:nth-child(16){display:none}
   .scr-tbl{font-size:12px}
   .scr-tbl th,.scr-tbl td{padding:3px 5px}
   .scr-f input,.scr-f select{min-width:58px}
@@ -274,7 +267,7 @@ def build(snap=None):
     sec_opts = "".join(f'<option value="{s}">{s}</option>' for s in sectors)
 
     body = []
-    body.append(f"<style>{CSS}</style>")
+
     body.append('<div class="card" id="scrRoot">')
     body.append(
         '<div class="scr-head"><h2>STOCK SCREENER</h2>'
@@ -357,6 +350,13 @@ def build(snap=None):
         ("訊號", "領導 RS≥90 且距52高≥−10｜新高 距52高≥−0.5｜突破 距20日高≥−0.3 且 RVOL≥1.5｜回調 距21EMA ±0.5 且 RS≥75 且喺50MA上｜收縮 TIGHT≥70 且距52高≥−12｜RS新高 RS line 距自己52週高≤0.5%"),
         ("AVWAP52", "由 52 週最高價當日 anchor 起計嘅成交量加權平均價；距線以 ATR 表示。重疊＝|距| ≤0.5 ATR（可執行入場區）、在上＝已重奪、在下＝未收復（The Setup Factory）"),
     ]
+    SM_HIDE = {"行業", "板塊RS", "價", "1D", "1W", "1M", "3M", "RVOL"}
+    _hide_idx = [i + 1 for i, (h, _t) in enumerate(heads) if h in SM_HIDE]
+    _hide_css = ("@media (max-width:900px){"
+                 + ",".join(f".scr-tbl th:nth-child({i}),.scr-tbl td:nth-child({i})"
+                            for i in _hide_idx)
+                 + "{display:none}}") if _hide_idx else ""
+    body.append(f"<style>{CSS}{_hide_css}</style>")
     th = "".join(f'<th title="{t}">{h}</th>' for h, t in heads)
 
     rows = sorted(rows, key=lambda r: -(r.get("rs") if r.get("rs") is not None else -1))
