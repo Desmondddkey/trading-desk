@@ -1998,7 +1998,16 @@ def build():
             f'<tr><td class="l">{esc(k)}</td><td>{len(v)}</td>'
             f'<td class="l">{esc("、".join(x["symbol"] for x in sorted(v, key=lambda z: -(z["perf"].get("3m") or -99))))}</td></tr>'
             for k, v in sorted(byind.items(), key=lambda kv: -len(kv[1])))
-        leaders_body = f"""
+        # 2026-12-05 Desmond：選股 › RS Leader 頁都要同一個位置圖
+        try:
+            import leadermap_live as _lml2
+            _lm_card = ('<div class="card"><h2>位置圖 '
+                        '<small>X = 距 21EMA（ATR）｜Y = ATRX（距 50MA）</small></h2>'
+                        f'<div class="body">{_lml2.live_map()}</div></div>')
+        except Exception as _elm:                             # noqa: BLE001
+            _lm_card = ''
+            log(f"⚠ RS Leader 位置圖失敗：{type(_elm).__name__}: {_elm}")
+        leaders_body = _lm_card + f"""
 <div class="warn">⚠ <b>同 NEL 唔完全一樣</b>：NEL 用 TradingView 網頁版匯出嘅
  <code>average_dollar_volume_30d</code> 同 <code>ADRP</code>；我哋用 Python 套件打同一個 API，
  成交額自己計（<code>收市 × 10 日平均量</code>），而套件嘅 <code>ADRP</code> 同網頁版有出入。
@@ -2642,6 +2651,16 @@ def build():
                          ) :  # 2026-10-25 Desmond：移除 ATRX 風險頁
             if _k in _parts:
                 _body = f"{_st}" + _parts[_k]
+                if _k == "leadermap":
+                    # 2026-12-05：即時 SVG（RS ≥ 90 池）放最頂。
+                    # ★ 呢個 block 係 leadermap 嘅【最後一個 writer】，
+                    #   之前 leadermap.build() 出嘅 68 KB 會被呢度覆蓋 ——
+                    #   所以即時圖一定要喺呢度加，唔可以只改 leadermap.py。
+                    try:
+                        import leadermap_live as _lml
+                        _body = _st + _lml.live_map() + _parts[_k]
+                    except Exception as _el:              # noqa: BLE001
+                        log(f"⚠ 即時位置圖失敗：{type(_el).__name__}: {_el}")
                 if _k == "sectors":
                     # ★ 2026-10-27 Desmond：RS GROUP MOVE 放最頂；移除「行業輪動 資金去邊」區塊
                     _top = ""
