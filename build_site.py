@@ -500,7 +500,7 @@ body{margin:0;background:#070b16;color:#e8eef8;
  font-family:"Segoe UI","Microsoft JhengHei",system-ui,-apple-system,"Noto Sans TC",sans-serif;
  -webkit-text-size-adjust:100%}
 a{color:#7cc4ff}
-.wrap{max-width:1420px;margin:0 auto;padding:0 14px 60px}
+.wrap{max-width:1420px;margin:0 auto;padding:14px 14px 60px}
 header.top{position:sticky;top:0;z-index:50;background:#080d1aee;border-bottom:1px solid #1c2740;
  backdrop-filter:blur(9px);margin:0 -14px 18px;padding:10px 14px 0}
 h1{font-size:20px;margin:0 0 2px;letter-spacing:.4px}
@@ -1082,7 +1082,7 @@ html[data-theme="light"] small,html[data-theme="light"] .crumb{color:#6B6A63}
   border:1px solid var(--hair)}
 code,pre{font-size:12px}
 @media(max-width:700px){
-  .wrap{padding:0 10px 40px}
+  .wrap{padding:12px 10px 40px}
   .card>.body{padding:0}
   .card>h2{padding:9px 11px;font-size:12.5px}
   h3{font-size:13.5px;margin:14px 0 6px}
@@ -1539,13 +1539,6 @@ html[data-theme="dark"] .fig-light{{display:none}}
 </script>
 {sidebar_html("index.html" if active == "briefing" else (active + ".html" if active else ""))}
 <div class="wrap">
-<header class="top">
- <div style="display:flex;align-items:flex-start;gap:10px">
-  <div style="flex:1 1 auto">
-   <h1><span>HI! Desmond</span></h1>
-  </div>
- </div>
-</header>
 {body}
 {LOGBOOK}
 <footer>
