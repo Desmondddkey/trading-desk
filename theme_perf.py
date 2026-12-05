@@ -149,6 +149,23 @@ def _candles(df, spy=None, n: int = CANDLE_N):
     return out
 
 
+LEADER_RS_MIN = 85.0   # 低過呢個分唔配叫「板塊領導股」（可調：80/85/90）
+
+
+def _mark_leader(members):
+    """True Leader：該組 RS 最高 **而且 RS ≥ 90** 嘅一隻，標 L=1。
+
+    為咩要 RS ≥ 90：一組全部 RS 60 嘅股票，最高分嗰隻都唔配叫 leader；
+    寧願唔標，都唔好將「矮仔裏面最高」當領導股。
+    同分（已按 RS desc、1M desc 排）取第一個。
+    """
+    for m in members:
+        if (m.get("rs") or 0) >= LEADER_RS_MIN:
+            m["L"] = 1
+            return members
+    return members
+
+
 def _members(R: dict, members, meta: dict, raw: dict, spy=None):
     """該主題最強個股 —— **按 RS rating 排**（Desmond 2026-12-04：
     「最好用 RS 黎做排名」），附 1M/1W 同 20 根日 K 供卡片顯示。"""
@@ -165,6 +182,7 @@ def _members(R: dict, members, meta: dict, raw: dict, spy=None):
                     "e": mm.get("pivot"), "s": mm.get("stop")})
     # RS 優先；冇 RS 嘅排在後面，再用 1M 決定次序
     out.sort(key=lambda x: (-(x["rs"] if x["rs"] is not None else -1), -x["m"]))
+    _mark_leader(out)
     # 只有 RS 頭 CANDLE_TOP 隻有 K 線：其餘卡片照列（RS/1M/52高/ATRX），
     # 全部畫 = 413KB JSON，手機唔值得。
     for row in out[:CANDLE_TOP]:
@@ -257,6 +275,7 @@ def compute() -> dict:
                             "w": _k(rr["1W"]) if rr.get("1W") is not None else None,
                             "d": mm.get("d52"), "x": mm.get("atrx")})
         members.sort(key=lambda x: (-(x["rs"] if x["rs"] is not None else -1), -x["m"]))
+        _mark_leader(members)
         if members:
             inds.append({"name": g, "n": len(members), "members": members})
     inds.sort(key=lambda x: -x["n"])

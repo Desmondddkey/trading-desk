@@ -111,6 +111,7 @@
       h += '<a class="thc-card" target="_blank" rel="noopener" ' +
            'href="https://www.tradingview.com/chart/?symbol=' + r.t + '">' +
            '<div class="thc-top"><b class="thc-tk">' + r.t + '</b>' +
+           (r.L ? '<span class="thc-star" title="True Leader：RS 最高且 ≥85">★</span>' : '') +
            '<span class="thc-rs" style="color:' + rsCol + '">' + rs + '</span></div>' +
            candles(r.c) +
            '<div class="thc-px">1M <span style="color:' + c + '">' + pct(r.m) +
@@ -122,7 +123,7 @@
          (anyChart ? 'K 線 = 最近 30 個交易日（只有 RS 頭 10 隻有）；藍點 = NHBP（RS 線新高、價格未新高）。' : '') +
          '52高 = 距 52 週高 %；EXT = 距 50MA 幾多個 ATR，> 4 標黃（過熱）。' +
          '黃線 = 10EMA、紫線 = 21EMA（Qullamaggie：貼 10/21EMA 嘅回調最好做）。' +
-         '撳卡片開 TradingView。</p>';
+         '★ = 該組 True Leader（RS 最高且 ≥85；唔夠 85 唔標，因為矮仔裏面最高唔算領導股）。撳卡片開 TradingView。</p>';
     box.innerHTML = h;
     box.style.display = 'block';
     if (box.scrollIntoView) box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });

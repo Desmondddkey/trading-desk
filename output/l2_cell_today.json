@@ -5,22 +5,22 @@
   {
    "ticker": "ANF",
    "src": "FOCUS",
-   "ref": 178.06,
-   "stop": 172.72,
-   "trim2r": 188.74,
-   "atrx8": 230.47,
-   "e10": 173.63,
+   "ref": 184.17,
+   "stop": 178.64,
+   "trim2r": 195.22,
+   "atrx8": 232.53,
+   "e10": 175.55,
    "new": false,
    "score": 100
   },
   {
    "ticker": "APPN",
    "src": "FOCUS",
-   "ref": 56.31,
-   "stop": 54.62,
-   "trim2r": 59.69,
-   "atrx8": 70.56,
-   "e10": 55.2,
+   "ref": 56.05,
+   "stop": 54.37,
+   "trim2r": 59.41,
+   "atrx8": 71.51,
+   "e10": 55.35,
    "new": false,
    "score": 100
   }
