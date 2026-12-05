@@ -302,7 +302,7 @@ COLS = [
 SC_W, SC_H = 900, 620
 SC_PADL, SC_PADR, SC_PADT, SC_PADB = 46, 14, 14, 30
 SC_XMIN, SC_XMAX = -0.5, 2.5      # X = 距 21EMA（ATR）
-SC_YMIN, SC_YMAX = -1.0, 5.0      # Y = 距 50MA（ATR）= ATRX
+SC_YMIN, SC_YMAX = -0.3, 4.6      # Y = 距 50MA（ATR）= ATRX
 
 
 def _scatter(rows, hist=None):
@@ -405,6 +405,10 @@ def _scatter(rows, hist=None):
                 _g = grade_of(r)[0]
             except Exception:                                  # noqa: BLE001
                 _g = "—"
+        # 2026-12-05 Desmond：「紅點可以唔 show，唔係我射程範圍」
+        # C（紅）同 D（深紅、ATRX>4 過度延伸）都唔畫；A+ / A / B 保留。
+        if _g in ("C", "D"):
+            continue
         from grade_colors import col as _gcol_fn
         col = _gcol_fn(_g)
         rad = 5.4 if box else 3.6
@@ -485,10 +489,14 @@ def _scatter(rows, hist=None):
                    'style="cursor:pointer">'
                    f'{_esc(tk)}</text></a>')
     out.append('</svg>')
+    try:
+        _n_hidden = sum(1 for _r in rows if grade_of(_r)[0] in ("C", "D"))
+    except Exception:                                         # noqa: BLE001
+        _n_hidden = 0
     out.append(
         '<div class="rs-xnote">'
         '<b>點睇：</b>'
-        '綠框＝買入區（X 0–2、Y 0–4）；點色＝評分：'
+        '綠框＝買入區（X 0–2、Y 0–4）；<b>C／D 已經唔畫</b>（唔喺射程）；點色＝評分：'
         '<b style="color:#22c55e">A+</b> <b style="color:#f97316">A</b> '
         '<b style="color:#3b82f6">B</b> <b style="color:#ef4444">C</b>；'
         '白邊＝今日喺框內；幼橙線＝買入區股票過去 6 日移動方向；'
@@ -497,7 +505,8 @@ def _scatter(rows, hist=None):
         '</div>')
     return ('<div class="card" style="padding:10px 12px 6px">'
             '<div style="font-size:11.5px;opacity:.7;margin:0 0 4px">'
-            f'RS 位置圖（{len(rows)} 隻｜框內 {sum(1 for z in labelled if z[3])} 隻）</div>'
+            f'RS 位置圖（{len(rows)} 隻｜框內 {sum(1 for z in labelled if z[3])} 隻'
+            f'｜已隱藏 C/D {_n_hidden}）</div>'
             + "".join(out) + '</div>')
 
 

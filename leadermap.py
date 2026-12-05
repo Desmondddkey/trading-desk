@@ -179,6 +179,7 @@ def _price_asof():
         return ""
 
 
+
 def build():
     items = collect()
     pa = _price_asof()
@@ -193,6 +194,13 @@ def build():
     dates = [d for d, _, _ in ready]
 
     parts = [f'<style>{CSS}</style><script>{JS}</script>']
+    # 2026-12-05：即時 SVG（RS ≥ 90 池）放最頂；下面保留實驗室 PNG 歷史。
+    try:
+        import leadermap_live as _lml
+        parts.append(_lml.live_map())
+    except Exception as _e_lm:                               # noqa: BLE001
+        parts.append(f'<div class="lm-empty">⚠️ 即時位置圖出唔到：'
+                     f'{_e_lm.__class__.__name__}: {_e_lm}</div>')
     parts.append('<h2>📍 RS Leader 位置圖 '
                  '<small>邊隻領導股有交易機會？</small></h2>')
     parts.append(
