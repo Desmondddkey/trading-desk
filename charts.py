@@ -102,7 +102,7 @@ def adr_pct(ohlc, n=14):
         return None
 
 
-def render_mini(ohlc, n=40, w=58, h=64):
+def render_mini(ohlc, n=40, w=58, h=64, spy=None):
     """畫一支迷你 K 線 SVG。回傳 (svg, adr)。"""
     import numpy as np
     try:
@@ -165,6 +165,22 @@ def render_mini(ohlc, n=40, w=58, h=64):
         hhpx = max(1.0, bot - top)
         out.append(f'<rect x="{x - bw/2:.0f}" y="{top:.0f}" width="{bw:.0f}" '
                    f'height="{hhpx:.0f}" fill="{col}"/>')
+    # NHBP（new high before price）：RS 線創 20 日新高、價格未創新高 → 底部藍點。
+    # 只喺有 SPY 嘅時候畫，否則靜靜略過（唔會用假數據頂）。
+    if spy is not None:
+        try:
+            sp = spy.reindex(full_c.index).ffill()
+            if sp.notna().sum() > len(full_c) * 0.9 and len(full_c) > 25:
+                rs = (full_c / sp).dropna()
+                rh = rs.rolling(21, min_periods=21).max().shift(1)
+                ph = full_c.rolling(21, min_periods=21).max().shift(1)
+                fl = (rs >= rh) & (full_c < ph)
+                for i, ts in enumerate(f.index):
+                    if bool(fl.get(ts, False)):
+                        out.append(f'<circle cx="{X(i):.0f}" cy="{h - 3}" r="1.3" '
+                                   f'fill="#3b82f6"/>')
+        except Exception:                                    # noqa: BLE001
+            pass
     out.append("</svg>")
     return "".join(out), adr_pct(f)
 
@@ -174,12 +190,20 @@ def build_grid(tickers, max_cells=48):
     df = fetch(tickers)
     if df is None:
         return []
+    # SPY 一次，用嚟計 NHBP（RS 線新高）藍點；失敗就照畫圖、唔畫點。
+    spy = None
+    try:
+        dsp = fetch(["SPY"])
+        if dsp is not None and "SPY" in set(dsp.columns.get_level_values(0)):
+            spy = dsp["SPY"]["Close"].dropna()
+    except Exception:                                        # noqa: BLE001
+        spy = None
     grid = []
     for t in tickers:
         if t not in set(df.columns.get_level_values(0)):
             continue
         try:
-            svg, adr = render_mini(df[t])
+            svg, adr = render_mini(df[t], spy=spy)
         except Exception:                                    # noqa: BLE001
             svg, adr = None, None
         grid.append((t, svg, adr))

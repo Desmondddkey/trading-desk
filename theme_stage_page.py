@@ -188,6 +188,12 @@ def _scatter(d) -> str:
     out.append(f'<text x="2" y="{H-PB-3}" font-size="7.5" fill="currentColor" opacity=".5">'
                f'{y0:.0f}%</text>')
 
+    # ① ② ③ = 綜合排名最高三個（1W 超額 + 1M 超額，兩條軸等權）。
+    # 兩軸都係超額，所以排名 = 距離原點喺「強」方向嘅距離，唔會偏袒單一週期。
+    _top3 = sorted(pts, key=lambda p: -(p[2] + p[3]))[:3]
+    _rank = {p[0]: i + 1 for i, p in enumerate(_top3)}
+    _gl = {1: "①", 2: "②", 3: "③"}
+
     placed = []
     for name, n, xv, yv in sorted(pts, key=lambda p: -p[1]):
         cx, cy = X(xv), Y(yv)
@@ -199,7 +205,8 @@ def _scatter(d) -> str:
                    f'1W {xv+b1w:+.1f}%｜1M {yv+b1m:+.1f}%｜{n} 隻</title></circle>')
         # 只標「值得標」嘅點；密集區其餘點靠 tooltip + 下方列表，
         # 全部標會疊成一團（實測 21 個標籤喺原點附近疊死）。
-        if abs(xv) < 10 and abs(yv) < 5:
+        _g = _gl.get(_rank.get(name))
+        if abs(xv) < 10 and abs(yv) < 5 and not _g:
             continue
         lx, ly = cx + r + 2.0, cy + 2.6
         for i in range(5):
@@ -208,8 +215,12 @@ def _scatter(d) -> str:
                 break
             ly = cy + 2.6 + (9.0 if i % 2 == 0 else -9.0) * ((i // 2) + 1)
         placed.append((lx, ly))
+        _disp = (f'{_g} {name}' if _g else name)
+        _wgt = ' font-weight="700"' if _g else ''
+        _op = ".96" if _g else ".82"
         out.append(f'<text x="{lx:.1f}" y="{ly:.1f}" font-size="7.6" fill="currentColor" '
-                   f'opacity=".82" data-thm="{name}" style="cursor:pointer">{name}</text>')
+                   f'opacity="{_op}"{_wgt} data-thm="{name}" '
+                   f'style="cursor:pointer">{_disp}</text>')
     out.append("</svg>")
     return "".join(out)
 
@@ -289,7 +300,8 @@ def perf_html() -> str:
                f'<b>剛轉強</b>（最早，1W 先動、1M 未）｜左上 <b>轉弱</b>（1M 仲好但 1W 已跌）｜'
                f'左下 弱。泡泡大細 = 成員數。超額 = 減全池中位數'
                f'（1W {bench1w:+.1f}%／1M {bench1m:+.1f}%）。'
-               f'<br>只標偏離大市最多嘅主題；其餘點撳落去或睇下表。</p>'
+               f'<br><b>① ② ③</b> = 綜合排名頭三（1W 超額 + 1M 超額，兩軸等權）。'
+               f'只標偏離大市最多嘅主題；其餘點撳落去或睇下表。</p>'
                f'<div id="thp-detail" style="display:none;margin-top:8px"></div></div>'
                if scatter else '')
             + f'<script type="application/json" id="thp-data">{data_json}</script>'
