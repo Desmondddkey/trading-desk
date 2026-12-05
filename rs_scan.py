@@ -299,7 +299,7 @@ COLS = [
 
 
 # ── X/Y 散點圖（Desmond 2026-10-24：「加 X/Y 散點圖喺頁頂」）──────────
-SC_W, SC_H = 720, 340
+SC_W, SC_H = 900, 620
 SC_PADL, SC_PADR, SC_PADT, SC_PADB = 46, 14, 14, 30
 SC_XMIN, SC_XMAX = -0.5, 2.5      # X = 距 21EMA（ATR）
 SC_YMIN, SC_YMAX = -1.0, 5.0      # Y = 距 50MA（ATR）= ATRX
@@ -417,19 +417,71 @@ def _scatter(rows, hist=None):
                    'fill-opacity=".95"'
                    + (' stroke="#fff" stroke-width="1.2"' if box else "")
                    + ' style="cursor:pointer"/></a>')
-        if box:
-            labelled.append((cx, cy, r.get("ticker")))
-    used = []
-    for cx, cy, tk in sorted(labelled, key=lambda z: (z[1], z[0])):
-        dy = 0
-        for _cx, _cy in used:                     # 防重疊：撞到就向下推
-            if abs(cx - _cx) < 34 and abs((cy + dy) - _cy) < 11:
-                dy += 12
-        used.append((cx, cy + dy))
+        # 2026-12-05 Desmond：「SHOW 返所有 spot 既名」→ 每一點都標，
+        # 唔再只標框內。擺位用四方位 + 碰撞檢查，寧願放去空白處都唔疊字。
+        labelled.append((cx, cy, r.get("ticker"), box))
+
+    placed = []
+    x_lo, x_hi = SC_PADL + 2, SC_PADL + pw - 2
+    y_lo, y_hi = SC_PADT + 8, SC_PADT + ph - 2
+
+    def _w(tk):
+        return len(str(tk)) * 5.3 + 3
+
+    def _free(x0, y0, x1, y1):
+        if x0 < x_lo or x1 > x_hi or y0 < y_lo or y1 > y_hi:
+            return False
+        for a0, b0, a1, b1 in placed:
+            if not (x1 < a0 - 1 or x0 > a1 + 1 or y1 < b0 - 1 or y0 > b1 + 1):
+                return False
+        return True
+
+    # 框內優先（標籤重要），其餘由左至右
+    for cx, cy, tk, box in sorted(labelled, key=lambda z: (0 if z[3] else 1, z[0], z[1])):
+        w = _w(tk)
+        cand = [
+            (cx + 6, cy - 4 - 8, cx + 6 + w, cy - 4),        # 右上
+            (cx - 6 - w, cy - 4 - 8, cx - 6, cy - 4),        # 左上
+            (cx + 6, cy + 3, cx + 6 + w, cy + 3 + 8),        # 右下
+            (cx - 6 - w, cy + 3, cx - 6, cy + 3 + 8),        # 左下
+            (cx - w / 2, cy - 13, cx + w / 2, cy - 5),       # 上中
+            (cx - w / 2, cy + 7, cx + w / 2, cy + 15),       # 下中
+            (cx + 6, cy - 13, cx + 6 + w, cy - 5),
+            (cx - 6 - w, cy - 13, cx - 6, cy - 5),
+            (cx + 6, cy + 10, cx + 6 + w, cy + 18),
+            (cx - 6 - w, cy + 10, cx - 6, cy + 18),
+            (cx - w / 2, cy - 20, cx + w / 2, cy - 12),
+            (cx - w / 2, cy + 14, cx + w / 2, cy + 22),
+        ]
+        hit = next(((c, x0, y0, x1, y1) for c, (x0, y0, x1, y1) in
+                    enumerate(cand) if _free(x0, y0, x1, y1)), None)
+        lead = False
+        if hit is None:
+            # 密集區：向外搜一圈，搵到位就用幼線連返個點（唔會標到唔知邊個係邊個）
+            for rad_ in (18, 26, 34, 44, 56, 70):
+                for ax, ay in ((-1, -1), (1, -1), (-1, 1), (1, 1),
+                               (0, -1), (0, 1), (-1, 0), (1, 0)):
+                    bx = cx + ax * rad_ + (6 if ax >= 0 else -6 - w)
+                    by = cy + ay * rad_ - 8
+                    if _free(bx, by, bx + w, by + 8):
+                        hit = (99, bx, by, bx + w, by + 8)
+                        lead = rad_ > 30
+                        break
+                if hit:
+                    break
+        if hit is None:
+            continue                    # 真係冇位就唔畫（tooltip 仍然有）
+        _i, x0, y0, x1, y1 = hit
+        placed.append((x0, y0, x1, y1))
+        if lead:
+            out.append(f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{x0:.1f}" '
+                       f'y2="{(y0 + y1) / 2:.1f}" stroke="currentColor" '
+                       'stroke-opacity=".22" stroke-width=".6"/>')
         out.append(f'<a href="https://www.tradingview.com/chart/?symbol={_esc(tk)}" '
                    'target="_blank" rel="noopener">'
-                   f'<text x="{cx + 7:.1f}" y="{cy + dy - 5:.1f}" font-size="10" '
-                   f'font-weight="700" fill="currentColor" opacity=".92" '
+                   f'<text x="{x0:.1f}" y="{y1 - 1.5:.1f}" font-size="9" '
+                   f'font-weight="{700 if box else 600}" fill="currentColor" '
+                   f'opacity="{0.95 if box else 0.8}" '
                    'style="cursor:pointer">'
                    f'{_esc(tk)}</text></a>')
     out.append('</svg>')
@@ -440,12 +492,12 @@ def _scatter(rows, hist=None):
         '<b style="color:#22c55e">A+</b> <b style="color:#f97316">A</b> '
         '<b style="color:#3b82f6">B</b> <b style="color:#ef4444">C</b>；'
         '白邊＝今日喺框內；幼橙線＝買入區股票過去 6 日移動方向；'
-        '紅虛線＝ATRX 4（越過即過度延伸）。'
+        '紅虛線＝ATRX 4（越過即過度延伸）；<b>全部點都標代號</b>（真係冇位嘅少數先用 tooltip）。'
         '<br>最有做功課價值＝<b>框內＋軌跡向上（由左下走入框）</b>。'
         '</div>')
     return ('<div class="card" style="padding:10px 12px 6px">'
             '<div style="font-size:11.5px;opacity:.7;margin:0 0 4px">'
-            f'RS 位置圖（{len(rows)} 隻｜框內 {len(labelled)} 隻）</div>'
+            f'RS 位置圖（{len(rows)} 隻｜框內 {sum(1 for z in labelled if z[3])} 隻）</div>'
             + "".join(out) + '</div>')
 
 
