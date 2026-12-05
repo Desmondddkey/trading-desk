@@ -462,7 +462,7 @@ def build():
                  '</div></section>')
 
     # ── 名單 ──
-    P.append('<section class="nxt-panel" id="panel-list">')
+    P.append('<section class="nxt-panel on" id="panel-list">')
     P.append(_hero_html)
     P.append('<div class="nxt-block"><h3>下一步</h3>'
              f'<p class="nxt-next">配額 {bud.get("quota", "—")}（{bud.get("regime", "—")}）'
