@@ -218,6 +218,92 @@ def _hw_block(hw):
     return "".join(P)
 
 
+_TV_CSS = """<style>
+.tvr-copy{float:right;font:inherit;font-size:11px;font-weight:700;padding:1px 10px;
+  border-radius:999px;border:1px solid #3b82f6;color:#3b82f6;background:transparent;cursor:pointer}
+.tvr-src{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.tvr-row{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:4px 0;
+  border-bottom:1px solid rgba(148,163,184,.1);font-size:13px}
+.tvr-row b{min-width:150px}
+.tvr-n{font-size:11px;opacity:.55;font-variant-numeric:tabular-nums;min-width:46px}
+.tvr-s{text-decoration:none;font-weight:700;font-size:12.5px;color:inherit}
+.tvr-s i{font-style:normal;opacity:.55;font-size:10.5px;margin-left:3px}
+</style>"""
+_TV_JS = """<script>
+function nxtTvCopy(btn){
+  var box = btn.closest('.nxt-block');
+  var ta = box ? box.querySelector('.tvr-src') : null;
+  if(!ta){ return; }
+  ta.removeAttribute('aria-hidden');
+  ta.select(); ta.setSelectionRange(0, ta.value.length);
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch(e) {}
+  if(!ok && navigator.clipboard){ navigator.clipboard.writeText(ta.value); ok = true; }
+  var old = btn.textContent;
+  btn.textContent = ok ? '✓ 已複製' : '長按選取';
+  setTimeout(function(){ btn.textContent = old; }, 1600);
+}
+</script>"""
+
+
+def _tv_block(top_n: int = 10) -> str:
+    """板塊按強度排序 × 每組最強 3 隻 + COPY 到 TradingView。
+
+    Desmond 2026-12-05：「之後再係主題入面揀出最強按順序排列板塊，
+    每個板塊揀三個個股…提供一個按鍵寫住 COPY 可以比我複製去 TRADING VIEW，
+    格式 OKTA,NTSK,」
+    ★ 排序公式同輪動圖 ①②③ 完全一樣：1W 超額 + 1M 超額。
+    """
+    import io as _io
+    import json as _json
+    import os as _os
+    try:
+        d = _json.load(_io.open(_os.path.join(HERE, "data", "theme_perf.json"),
+                               encoding="utf-8"))
+    except (OSError, ValueError):
+        return ('<div class="nxt-block"><h3>板塊最強 3 隻</h3>'
+                '<p class="nxt-note" style="margin:0">⛔ DATA_UNAVAILABLE'
+                '（讀唔到 theme_perf.json）</p></div>')
+    bench = d.get("bench") or {}
+    b1w = float(bench.get("1W") or 0)
+    b1m = float(bench.get("1M") or 0)
+    rows = []
+    for t in d.get("themes") or []:
+        r = t.get("r") or {}
+        if r.get("1W") is None or r.get("1M") is None:
+            continue
+        score = (float(r["1W"]) - b1w) + (float(r["1M"]) - b1m)
+        picks = [m for m in (t.get("top") or []) if m.get("rs") is not None][:3]
+        if not picks:
+            continue
+        rows.append((score, t.get("name") or "—", picks))
+    if not rows:
+        return ('<div class="nxt-block"><h3>板塊最強 3 隻</h3>'
+                '<p class="nxt-note" style="margin:0">今日冇足夠數據。</p></div>')
+    rows.sort(key=lambda z: -z[0])
+    rows = rows[:top_n]
+
+    flat = [m["t"] for _s, _n, ps in rows for m in ps]
+    csv = ("".join(f"{t}," for t in flat))
+    gl = "①②③④⑤⑥⑦⑧⑨⑩"
+    body = []
+    for i, (score, name, ps) in enumerate(rows):
+        g = gl[i] if i < len(gl) else f"{i+1}."
+        cells = "".join(
+            f'<a class="tvr-s" href="https://www.tradingview.com/chart/?symbol={m["t"]}"'
+            f' target="_blank" rel="noopener">{m["t"]}'
+            f'<i>{int(round(float(m["rs"])))}</i>'
+            f'{"★" if m.get("L") else ""}</a>' for m in ps)
+        body.append(f'<div class="tvr-row"><b>{g} {name}</b>'
+                    f'<span class="tvr-n">{score:+.1f}</span>{cells}</div>')
+    return (_TV_CSS + _TV_JS + '<div class="nxt-block"><h3>板塊最強 3 隻'
+            f'<button class="tvr-copy" onclick="nxtTvCopy(this)">COPY</button></h3>'
+            f'<textarea class="tvr-src" readonly aria-hidden="true">{csv}</textarea>'
+            + "".join(body) +
+            '<p class="nxt-note">板塊順序 = 1W 超額 + 1M 超額（同輪動圖 ①②③ 同一條式）；'
+            '每組按 RS 取前三。COPY = 上面 ' + str(len(rows)) + ' 組全部代號，'
+            '貼去 TradingView 觀察清單即可。★ = 該組 True Leader。</p></div>')
+
 def build():
     br, ins, dash, bud, scr, pos = _load()
     rows = scr.get("rows") or []
@@ -265,6 +351,7 @@ def build():
     P.append('<p class="nxt-note">RS≥90、ATRX 0–4、距52高≥−10、TIGHT≥45。'
              '候選數本身就係信息：得 2 隻就唔應該做 6 單。</p></div>')
 
+    P.append(_tv_block())
     P.append('<div class="nxt-block"><h3>下一步</h3>'
              f'<p class="nxt-next">配額 {bud.get("quota", "—")}（{bud.get("regime", "—")}）'
              f'｜已用 {bud.get("used", "—")}｜剩 {bud.get("left", "—")}'
