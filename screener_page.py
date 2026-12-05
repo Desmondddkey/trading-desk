@@ -34,6 +34,7 @@ CSS = """
   font-size:12px;font-variant-numeric:tabular-nums;min-width:64px}
 .scr-f input:focus,.scr-f select:focus{outline:none;border-color:#3b82f6}
 .scr-f.wide input{min-width:130px}
+.scr-btn.on{background:#3b82f6;border-color:#3b82f6;color:#fff}
 .scr-btn{background:rgba(148,163,184,.10);color:inherit;border:1px solid rgba(148,163,184,.30);
   border-radius:4px;padding:5px 9px;font-size:11.5px;cursor:pointer;white-space:nowrap}
 .scr-btn:hover{border-color:#3b82f6}
@@ -84,6 +85,7 @@ JS = r"""
   var rows=[].slice.call(root.querySelectorAll('tbody tr'));
   var $=function(id){return document.getElementById(id)};
   var msg=$('scrCount');
+  var WS=window.WS||{}, wsOn=false;
   function num(id,dflt){var v=parseFloat(($(id).value||'').trim());return isNaN(v)?dflt:v}
   function txt(id){return ($(id).value||'').trim().toLowerCase()}
   function apply(){
@@ -105,6 +107,7 @@ JS = r"""
       if(ok && d52!==null && (d.d52==='' || parseFloat(d.d52)<d52)) ok=false;
       if(ok && dv!==null && (d.dvol==='' || parseFloat(d.dvol)<dv)) ok=false;
       if(ok && avw && d.avw!==avw) ok=false;
+      if(ok && wsOn && !WS[d.t]) ok=false;
       r.style.display=ok?'':'none';
       if(ok) shown++;
     }
@@ -112,8 +115,8 @@ JS = r"""
     shares();
   }
   function shares(){
-    var acct=parseFloat(($('fAcct').value||'200000'));
-    if(isNaN(acct)||acct<=0) acct=200000;
+    var acct=parseFloat(($('fAcct').value||'20000'));
+    if(isNaN(acct)||acct<=0) acct=20000;
     for(var i=0;i<rows.length;i++){
       var r=rows[i], cell=r.querySelector('td.sh');
       if(!cell) continue;
@@ -124,6 +127,10 @@ JS = r"""
     }
   }
   var ids=['fQ','fSector','fRs','fAtrx','fTight','fAtrp','fRvol','fD52','fDvol','fTag','fAvw'];
+  var bw=$('scrWs');
+  if(bw){ bw.addEventListener('click',function(){
+    wsOn=!wsOn; bw.classList.toggle('on',wsOn); apply();
+  });}
   ids.forEach(function(id){
     var el=$(id); if(!el) return;
     el.addEventListener('input',apply); el.addEventListener('change',apply);
@@ -290,10 +297,21 @@ def build(snap=None):
             for x in reversed(days))
         dsel = ('<div class="scr-f"><label for="fDay">日期</label>'
                 '<select id="fDay" onchange="location.href=this.value">' + opts + '</select></div>')
+    import json as _json
+    _ws = {}
+    try:
+        _d = _json.load(io.open(os.path.join(HERE, "data", "weekly_scan.json"),
+                                encoding="utf-8"))
+        _ws = {r["t"]: 1 for r in (_d.get("rows") or [])}
+        _ws_n = len(_ws)
+    except (OSError, ValueError):
+        _ws_n = 0
+    ws_label = f'⭐ Weekly Scan {_ws_n}' 
     body.append(f'<div class="scr-tools">{pbtn}{dsel}'
                 '<div class="scr-f"><label for="fAcct">帳戶淨值</label>'
-                '<input id="fAcct" type="number" step="1000" value="200000" style="min-width:92px"></div>'
+                '<input id="fAcct" type="number" step="1000" value="20000" style="min-width:92px"></div>'
                 '<button class="scr-btn" id="scrWall" title="把現時篩選結果排成圖表牆（最多 60 隻）">📊 Stock Wall</button>'
+                f'<button class="scr-btn" id="scrWs" title="TradingView Weekly Scan 九條條件">{ws_label}</button>'
                 '<span class="scr-count" id="scrCount"></span></div>')
 
     def fld(fid, label, ph="", wide=False, typ="number", step="any"):
@@ -306,7 +324,7 @@ def build(snap=None):
     body.append('<div class="scr-f"><label for="fSector">板塊</label>'
                 f'<select id="fSector"><option value="">全部</option>{sec_opts}</select></div>')
     body.append(fld("fRs", "RS ≥", "0"))
-    body.append(fld("fAtrx", "ATRX ≤", "99"))
+    body.append(fld("fAtrx", "EXT ≤", "99"))
     body.append(fld("fTight", "TIGHT ≥", "0"))
     body.append(fld("fAtrp", "ATR% ≥", "0"))
     body.append(fld("fRvol", "RVOL ≥", "0"))
@@ -324,11 +342,11 @@ def build(snap=None):
     body.append('</div>')
 
     heads = [
+        ("RS", "本池 RS 百分位 0–99（3/6/9/12 個月相對 SPY 加權）"),
         ("代號", "股票代號"), ("行業", "TradingView 行業"),
         ("價", "最後收市價"), ("1D", "一日變動 %"),
         ("1W", "一週 %"), ("1M", "一個月 %"), ("3M", "三個月 %"),
-        ("RS", "本池 RS 百分位 0–99（3/6/9/12 個月相對 SPY 加權）"),
-        ("ATR%", "ATR14 ÷ 價"), ("ATRX", "（價 − 50MA）÷ ATR14；≤4 可入場"),
+        ("ATR%", "ATR14 ÷ 價"), ("EXT", "（價 − 50MA）÷ ATR14；≤4 可入場"),
         ("TIGHT", "100 ×（1 − 10日箱 ÷ ATR50 ÷ 6）；本池中位約 25、≥45 已算收縮（同 tight_scan 同一條公式）"),
         ("距21EMA", "（價 − EMA21）÷ ATR14；0 = 貼住 21EMA"),
         ("距20日高", "（價 ÷ 20日最高 − 1）× 100；0 = 喺突破位"),
@@ -342,6 +360,7 @@ def build(snap=None):
     ]
     th = "".join(f'<th title="{t}">{h}</th>' for h, t in heads)
 
+    rows = sorted(rows, key=lambda r: -(r.get("rs") if r.get("rs") is not None else -1))
     body.append('<div class="scr-wrap"><table class="scr-tbl" data-ownscroll="1"><thead><tr>' + th + '</tr></thead><tbody>')
     for r in rows:
         perf = r.get("perf") or {}
@@ -399,6 +418,9 @@ def build(snap=None):
         '⑥ 744 隻嚟自 TV 掃描（成交額 ≥$30M、ADR ≥4%、無 Biotech），唔係全美股。'
         '</p>')
     body.append('</div>')
+    body.append('<script>window.WS=' +
+                _json.dumps(_ws, ensure_ascii=False, separators=(",", ":")) +
+                ';</script>')
     body.append(f"<script>{JS}</script>")
     return ("Stock Screener", "".join(body))
 
