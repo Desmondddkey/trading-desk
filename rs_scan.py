@@ -267,7 +267,7 @@ def grade_of(r):
     pts = 3 if 0 <= y <= 2 else 2
     x = r.get("x")
     if x is not None:
-        pts += 2 if 0 <= x <= 1 else (1 if 1 < x <= 1.5 else 0)
+        pts += 2 if 0 <= x <= 2 else (1 if 2 < x <= 2.5 else 0)
     d52 = r.get("dist52w")
     if d52 is not None:
         pts += 2 if d52 >= -5 else (1 if d52 >= -12 else 0)
@@ -306,7 +306,7 @@ SC_YMIN, SC_YMAX = -1.0, 5.0      # Y = 距 50MA（ATR）= ATRX
 
 
 def _scatter(rows, hist=None):
-    """SVG 散點：X=距21EMA、Y=距50MA。買入區（X 0-1、Y 0-4）highlight。"""
+    """SVG 散點：X=距21EMA、Y=距50MA。買入區（X 0-2、Y 0-4）highlight。"""
     W, H = SC_W, SC_H
     pw = W - SC_PADL - SC_PADR
     ph = H - SC_PADT - SC_PADB
@@ -321,11 +321,11 @@ def _scatter(rows, hist=None):
            'style="max-width:100%;height:auto;display:block">']
     # 買入區
     out.append(f'<rect x="{px(0):.1f}" y="{py(4):.1f}" '
-               f'width="{(px(1) - px(0)):.1f}" height="{(py(0) - py(4)):.1f}" '
+               f'width="{(px(2) - px(0)):.1f}" height="{(py(0) - py(4)):.1f}" '
                'fill="rgba(34,197,94,.13)" stroke="rgba(34,197,94,.5)" '
                'stroke-dasharray="4 3" rx="3"/>')
-    out.append(f'<text x="{px(0.5):.1f}" y="{py(4) - 5:.1f}" font-size="10" '
-               'fill="#22c55e" text-anchor="middle">買入區 X 0–1 / Y 0–4</text>')
+    out.append(f'<text x="{px(1):.1f}" y="{py(4) - 5:.1f}" font-size="10" '
+               'fill="#22c55e" text-anchor="middle">買入區 X 0–2 / Y 0–4</text>')
     # 格線
     for gx in (0, 0.5, 1.0, 1.5, 2.0):
         out.append(f'<line x1="{px(gx):.1f}" y1="{SC_PADT}" x2="{px(gx):.1f}" '
@@ -436,7 +436,7 @@ def _scatter(rows, hist=None):
     out.append(
         '<div class="rs-xnote">'
         '<b>點睇：</b>'
-        '綠框＝買入區（X 0–1、Y 0–4）；點色＝評分：'
+        '綠框＝買入區（X 0–2、Y 0–4）；點色＝評分：'
         '<b style="color:#22c55e">A+</b> <b style="color:#f97316">A</b> '
         '<b style="color:#3b82f6">B</b> <b style="color:#ef4444">C</b>；'
         '白邊＝今日喺框內；幼橙線＝買入區股票過去 6 日移動方向；'
@@ -568,7 +568,7 @@ def build(snap=None):
                 return False
             if x is None or y is None:
                 return False
-            if not (0 <= float(x) <= 1 and 0 <= float(y) <= 4):
+            if not (0 <= float(x) <= 2 and 0 <= float(y) <= 4):
                 return False
             if off is not None and float(off) < -12:
                 return False
@@ -577,7 +577,9 @@ def build(snap=None):
             return False
 
     for _r in rows:
-        _r["in_buy_box"] = bool(_r.get("in_buy_box")) and _box_ok(_r)
+        # 2026-12-05：綠框擴到 X 0–2（21EMA 2 ATR）後，上游 0–1 嘅標記會漏掉 1–2 嘅股，
+        # 所以直接由 _box_ok 決定（唯一判準）。
+        _r["in_buy_box"] = _box_ok(_r)
     # ★ 2026-10-24 Desmond：全部優先顯示買入區（綠／橙），再按評分分數
     rows = sorted(rows, key=lambda r: (
         0 if r.get("in_buy_box") else 1, -grade_of(r)[1],
