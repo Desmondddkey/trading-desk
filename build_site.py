@@ -1099,7 +1099,7 @@ code,pre{font-size:12px}
 SIDEBAR_LINKS = [
     # 2026-10-19 方案 C：5 個分組；廚房看板獨立最頂；PLAYBOOK 最底
     # ★ 2026-10-24 Desmond：「每日流程放最頂」
-    ("_pinned", "", "今日", "nel.html"),
+    ("_pinned", "", "FOCUS", "nel.html#list"),
     ("_pinned", "", "每日流程", "process.html"),
     ("_pinned", "", "使用手冊", "howto.html"),
 

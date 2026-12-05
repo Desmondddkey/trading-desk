@@ -89,9 +89,9 @@ html[data-theme="light"] .nxt-tabs{background:rgba(246,248,251,.97)}
 
 JS = """
 (function(){
-  var ok={today:1,market:1,theme:1,list:1,tools:1};
+  var ok={market:1,theme:1,list:1,tools:1};
   function show(id){
-    if(!ok[id]) id='today';
+    if(!ok[id] || !document.getElementById('panel-'+id)) id='list';
     document.querySelectorAll('.nxt-panel').forEach(function(p){
       p.classList.toggle('on', p.id==='panel-'+id);});
     document.querySelectorAll('.nxt-tabs a,.nxt-tabs button').forEach(function(b){
@@ -100,9 +100,9 @@ JS = """
   }
   document.querySelectorAll('.nxt-tabs a,.nxt-tabs button').forEach(function(b){
     b.addEventListener('click',function(){show(b.getAttribute('data-tab'));window.scrollTo(0,0);});});
-  show((location.hash||'#today').replace('#',''));
+  show((location.hash||'#list').replace('#',''));
   window.addEventListener('hashchange',function(){
-    show((location.hash||'#today').replace('#',''));});
+    show((location.hash||'#list').replace('#',''));});
 })();
 """
 
