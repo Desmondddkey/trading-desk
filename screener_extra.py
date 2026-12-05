@@ -188,6 +188,28 @@ def _rs_pct(rows):
             r["rs"] = int(round(100 * bisect.bisect_left(vals, w) / max(1, nv - 1)))
 
 
+_IND_RS = {}
+
+
+def _ind_rs_map() -> dict:
+    """行業 → RS（0–100）。讀最新一份 output/industry_rs_*.json。"""
+    global _IND_RS
+    if _IND_RS:
+        return _IND_RS
+    import glob
+    try:
+        fs = sorted(glob.glob(os.path.join(HERE, "output", "industry_rs_*.json")))
+        if fs:
+            d = _jload(fs[-1], {}) or {}
+            for x in d.get("rows") or []:
+                ind = (x.get("industry") or "").strip()
+                if ind and x.get("rs") is not None:
+                    _IND_RS[ind] = float(x["rs"])
+    except Exception:                                        # noqa: BLE001
+        pass
+    return _IND_RS
+
+
 def _tags(r, htf, bb):
     t = []
     rs, d52, tg, rv = r.get("rs"), r.get("d52w"), r.get("tight"), r.get("rvol")
@@ -204,6 +226,15 @@ def _tags(r, htf, bb):
         t.append("收縮")
     if r.get("rsline_newhi"):
         t.append("RS新高")
+    # ── 2026-12-05 Desmond：Inside Bar（今日高低都收窄喺昨日之內）──
+    if r.get("ib"):
+        t.append("IB")
+    if r.get("ib2"):
+        t.append("IB2")
+    # 行業 RS 由 industry_rs 對落（唔係自己再算一套）
+    _irs = _ind_rs_map().get((r.get("industry") or "").strip())
+    if _irs is not None:
+        r["indrs"] = round(_irs, 0)
     # ── IAIN6（2026-11-15，iain @ohiain 六工具蒸餾）──
     # 1) close > 9EMA > 21EMA > 50MA（多頭排列）
     # 2) 距 52 週高 ≥ −3%（貼新高）
@@ -274,6 +305,18 @@ def main():
                         r[k] = v
                     else:
                         r["perf_ohlc"] = v
+        df2 = db.get(t)
+        if df2 is not None and len(df2) >= 3:
+            try:
+                hh = df2["High"].astype(float).dropna()
+                ll = df2["Low"].astype(float).dropna()
+                if len(hh) >= 3 and len(ll) >= 3:
+                    r["ib"] = 1 if (hh.iloc[-1] <= hh.iloc[-2]
+                                    and ll.iloc[-1] >= ll.iloc[-2]) else 0
+                    r["ib2"] = 1 if (hh.iloc[-1] <= hh.iloc[-2] <= hh.iloc[-3]
+                                     and ll.iloc[-1] >= ll.iloc[-2] >= ll.iloc[-3]) else 0
+            except (KeyError, IndexError, ValueError):
+                pass
         r["tags"] = _tags(r, htf, bb)
 
     d["risk"] = {"stop_pct": STOP_PCT, "lod_max_atr": LOD_MAX_ATR}

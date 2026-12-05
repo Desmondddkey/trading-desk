@@ -34,6 +34,7 @@ CSS = """
   font-size:12px;font-variant-numeric:tabular-nums;min-width:64px}
 .scr-f input:focus,.scr-f select:focus{outline:none;border-color:#3b82f6}
 .scr-f.wide input{min-width:130px}
+.scr-ind.hot-ind{color:#22c55e;font-weight:700}
 .scr-btn.on{background:#3b82f6;border-color:#3b82f6;color:#fff}
 .scr-btn{background:rgba(148,163,184,.10);color:inherit;border:1px solid rgba(148,163,184,.30);
   border-radius:4px;padding:5px 9px;font-size:11.5px;cursor:pointer;white-space:nowrap}
@@ -333,7 +334,8 @@ def build(snap=None):
     body.append('<div class="scr-f"><label for="fTag">訊號</label>'
                 '<select id="fTag"><option value="">全部</option>'
                 '<option>領導</option><option>突破</option><option>回調</option>'
-                '<option>收縮</option><option>新高</option><option>RS新高</option></select></div>')
+                '<option>收縮</option><option>新高</option><option>RS新高</option>'
+                '<option>IB</option><option>IB2</option></select></div>')
     body.append('<div class="scr-f"><label for="fAvw">52W AVWAP</label>'
                 '<select id="fAvw"><option value="">全部</option>'
                 '<option>重疊</option><option>在上</option><option>在下</option></select></div>')
@@ -344,6 +346,7 @@ def build(snap=None):
     heads = [
         ("RS", "本池 RS 百分位 0–99（3/6/9/12 個月相對 SPY 加權）"),
         ("代號", "股票代號"), ("行業", "TradingView 行業"),
+        ("板塊RS", "該行業嘅 RS（0–100，同 industry_rs 同一把尺）"),
         ("價", "最後收市價"), ("1D", "一日變動 %"),
         ("1W", "一週 %"), ("1M", "一個月 %"), ("3M", "三個月 %"),
         ("ATR%", "ATR14 ÷ 價"), ("EXT", "（價 − 50MA）÷ ATR14；≤4 可入場"),
