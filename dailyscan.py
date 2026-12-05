@@ -533,6 +533,7 @@ CSS = """
 .ds-sc .nm{font-weight:700;font-size:12.5px;display:flex;align-items:center;gap:7px}
 .ds-sc .n{margin-left:auto;font-size:10.5px;opacity:.6;font-weight:400}
 .ds-tk{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.ds-tk a.dup{color:#22c55e;font-weight:800;border-color:rgba(34,197,94,.6);background:rgba(34,197,94,.10)}
 .ds-tk a{font-size:11.5px;padding:2px 7px;border-radius:6px;
   border:1px solid rgba(128,128,128,.32);text-decoration:none;color:inherit;
   font-family:ui-monospace,monospace}
@@ -787,6 +788,9 @@ def build(day=None):
                      f'<span style="font-size:12.5px;opacity:.7">'
                      f'{len(all_tk)} tickers｜{len(scans)} 個 scan</span></div>')
         parts.append('<div class="ds-l1">')
+        # 2026-12-05 Desmond：同一隻股出現喺多個 scan = 共振 → 綠色 high light
+        from collections import Counter as _Ctr
+        _cnt = _Ctr(t for _v in scans.values() for t in _v)
         ordered = [s for s in SCAN_ORDER if s in scans]
         ordered += [s for s in scans if s not in SCAN_ORDER]
         for sc in ordered:
@@ -801,7 +805,11 @@ def build(day=None):
                          f'<span class="n">{len(tks)}</span></div>'
                          '<div class="ds-tk">')
             for t in tks:
-                parts.append(f'<a href="https://www.tradingview.com/chart/?symbol={_esc(t)}"'
+                _n_sc = _cnt.get(t, 1)
+                _cls = ' class="dup"' if _n_sc >= 2 else ''
+                _tt = (f' title="出現喺 {_n_sc} 個掃描"' if _n_sc >= 2 else '')
+                parts.append(f'<a{_cls}{_tt} '
+                             f'href="https://www.tradingview.com/chart/?symbol={_esc(t)}"'
                              f' target="_blank" rel="noopener" data-sym="{_esc(t)}">'
                              f'{_esc(t)}</a>')
             _d = _sinfo(sc)

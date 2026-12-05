@@ -335,7 +335,7 @@ def build(snap=None):
                 '<select id="fTag"><option value="">全部</option>'
                 '<option>領導</option><option>突破</option><option>回調</option>'
                 '<option>收縮</option><option>新高</option><option>RS新高</option>'
-                '<option>IB</option><option>IB2</option></select></div>')
+                '<option>IB</option><option>IB2</option><option>META</option><option>JLAW</option></select></div>')
     body.append('<div class="scr-f"><label for="fAvw">52W AVWAP</label>'
                 '<select id="fAvw"><option value="">全部</option>'
                 '<option>重疊</option><option>在上</option><option>在下</option></select></div>')

@@ -235,6 +235,32 @@ def _tags(r, htf, bb):
     _irs = _ind_rs_map().get((r.get("industry") or "").strip())
     if _irs is not None:
         r["indrs"] = round(_irs, 0)
+    # ── M.E.T.A.（J Law: Multiple Edge Trading Area，多重優勢進場點）──
+    # 每多一個「獨立」優勢同時指向同一價位，機率越高；J Law 要求 3–5 個。
+    # 呢度用我哋已經計好嘅訊號做 edges，唔另設一套數：
+    #   ① 貼 21EMA（±0.5 ATR）      ② RS ≥90        ③ TIGHT ≥45
+    #   ④ 距 52 高 ≥ −10            ⑤ 突破位 + RVOL  ⑥ Inside Bar
+    #   ⑦ 板塊 RS ≥ 80（行業共振）
+    _e = 0
+    if d21 is not None and -0.5 <= d21 <= 0.5:
+        _e += 1
+    if (rs or 0) >= 90:
+        _e += 1
+    if (tg or 0) >= 45:
+        _e += 1
+    if d52 is not None and d52 >= -10:
+        _e += 1
+    if dp is not None and dp >= -0.3 and (rv or 0) >= 1.5:
+        _e += 1
+    if r.get("ib"):
+        _e += 1
+    if (r.get("indrs") or 0) >= 80:
+        _e += 1
+    r["meta_n"] = _e
+    if _e >= 3:
+        t.append(f"META{_e}")
+        if (r.get("indrs") or 0) >= 80:
+            t.append("JLAW")
     # ── IAIN6（2026-11-15，iain @ohiain 六工具蒸餾）──
     # 1) close > 9EMA > 21EMA > 50MA（多頭排列）
     # 2) 距 52 週高 ≥ −3%（貼新高）
