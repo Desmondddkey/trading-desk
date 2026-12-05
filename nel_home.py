@@ -246,6 +246,9 @@ function nxtTvCopy(btn){
 </script>"""
 
 
+TV_RS_FLOOR = 70.0      # 入 TradingView 清單嘅最低 RS（唔夠就唔列入）
+
+
 def _tv_block(top_n: int = 10) -> str:
     """板塊按強度排序 × 每組最強 3 隻 + COPY 到 TradingView。
 
@@ -273,7 +276,9 @@ def _tv_block(top_n: int = 10) -> str:
         if r.get("1W") is None or r.get("1M") is None:
             continue
         score = (float(r["1W"]) - b1w) + (float(r["1M"]) - b1m)
-        picks = [m for m in (t.get("top") or []) if m.get("rs") is not None][:3]
+        # RS < 70 嘅成員唔入清單：RS 24 / 13 嘅股貼去 TradingView 只會製造噪音。
+        picks = [m for m in (t.get("top") or [])
+                 if m.get("rs") is not None and float(m["rs"]) >= TV_RS_FLOOR][:3]
         if not picks:
             continue
         rows.append((score, t.get("name") or "—", picks))
@@ -301,7 +306,7 @@ def _tv_block(top_n: int = 10) -> str:
             f'<textarea class="tvr-src" readonly aria-hidden="true">{csv}</textarea>'
             + "".join(body) +
             '<p class="nxt-note">板塊順序 = 1W 超額 + 1M 超額（同輪動圖 ①②③ 同一條式）；'
-            '每組按 RS 取前三。COPY = 上面 ' + str(len(rows)) + ' 組全部代號，'
+            '每組按 RS 取前三（RS < ' + str(int(TV_RS_FLOOR)) + ' 唔列入）。COPY = 上面 ' + str(len(rows)) + ' 組全部代號，'
             '貼去 TradingView 觀察清單即可。★ = 該組 True Leader。</p></div>')
 
 def build():
