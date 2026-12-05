@@ -277,8 +277,11 @@ def _tv_block(top_n: int = 10) -> str:
             continue
         score = (float(r["1W"]) - b1w) + (float(r["1M"]) - b1m)
         # RS < 70 嘅成員唔入清單：RS 24 / 13 嘅股貼去 TradingView 只會製造噪音。
+        # 兩層：RS ≥70（唔係射程）＋ EXT 0–4（已延伸嘅唔入清單，同買入區同一把尺）
         picks = [m for m in (t.get("top") or [])
-                 if m.get("rs") is not None and float(m["rs"]) >= TV_RS_FLOOR][:3]
+                 if m.get("rs") is not None and float(m["rs"]) >= TV_RS_FLOOR
+                 and m.get("x") is not None
+                 and 0.0 <= float(m["x"]) <= 4.0][:3]
         if not picks:
             continue
         rows.append((score, t.get("name") or "—", picks))
@@ -306,7 +309,7 @@ def _tv_block(top_n: int = 10) -> str:
             f'<textarea class="tvr-src" readonly aria-hidden="true">{csv}</textarea>'
             + "".join(body) +
             '<p class="nxt-note">板塊順序 = 1W 超額 + 1M 超額（同輪動圖 ①②③ 同一條式）；'
-            '每組按 RS 取前三（RS < ' + str(int(TV_RS_FLOOR)) + ' 唔列入）。COPY = 上面 ' + str(len(rows)) + ' 組全部代號，'
+            '每組按 RS 取前三，並且 RS ≥ ' + str(int(TV_RS_FLOOR)) + '、EXT 0–4（已延伸嘅唔入清單）。COPY = 上面 ' + str(len(rows)) + ' 組全部代號，'
             '貼去 TradingView 觀察清單即可。★ = 該組 True Leader。</p></div>')
 
 def build():
@@ -330,41 +333,24 @@ def build():
     # 保留 46px 頂部留白，否則懸浮選單會壓住第一個卡。
     P.append('<div style="height:54px"></div>')
 
-    # ── 今日 ──
-    P.append('<section class="nxt-panel on" id="panel-today">')
-    P.append(f'<div class="nxt-hero"><p class="nxt-k">今日燈</p>'
+    _hero = [f'<div class="nxt-hero"><p class="nxt-k">今日燈</p>'
              f'<p class="nxt-lamp">{lamp}</p><p class="nxt-dir">{regime}</p>'
              f'<p class="nxt-k">做定唔做</p><p class="nxt-vd">{verdict}</p>'
              f'<p class="nxt-sig">{status}｜關鍵球 {len(ks)} 隻｜配額 剩 {bud.get("left", "—")}</p>'
              f'<p class="nxt-meta">SPY {_f(dash.get("spy_close") or br.get("spy_close"), 2)}'
              f'｜ADL {_f((br.get("adl") or {}).get("value"), 1)}'
-             f'｜站上40MA {_f(br.get("pct40ma"), 1)}%</p>')
+             f'｜站上40MA {_f(br.get("pct40ma"), 1)}%</p>']
     if hw.get("flags") and (hw.get("count") or 0) >= 2:
         _hc = "#ff6b6b" if hw.get("count") >= 3 else "#f5c542"
-        P.append(f'<p class="nxt-sig" style="color:{_hc};font-weight:800;margin-top:10px">'
+        _hero.append(f'<p class="nxt-sig" style="color:{_hc};font-weight:800;margin-top:10px">'
                  f'⚠️ 宏觀逆風 {hw.get("count")}/4（{hw.get("risk")}）'
                  f'｜{hw.get("advice","")}</p>')
-    P.append('</div>')
+    _hero.append('</div>')
 
-    P.append('<div class="nxt-block"><h3>關鍵球（四條全中）</h3>')
-    if ks:
-        P.append('<div class="nxt-pills">' + "".join(
-            f'<a class="nxt-pill hot" href="https://www.tradingview.com/chart/?symbol={r["t"]}"'
-            f' target="_blank" rel="noopener">{r["t"]} RS{int(r["rs"])}</a>' for r in ks) + '</div>')
-    else:
-        P.append('<p class="nxt-note" style="margin:0">今日冇 A+ 候選 —— 等於今日可以唔做。</p>')
-    P.append('<p class="nxt-note">RS≥90、ATRX 0–4、距52高≥−10、TIGHT≥45。'
-             '候選數本身就係信息：得 2 隻就唔應該做 6 單。</p></div>')
 
-    P.append(_tv_block())
-    P.append('<div class="nxt-block"><h3>下一步</h3>'
-             f'<p class="nxt-next">配額 {bud.get("quota", "—")}（{bud.get("regime", "—")}）'
-             f'｜已用 {bud.get("used", "—")}｜剩 {bud.get("left", "—")}'
-             f'｜{"收工" if bud.get("closed") else "可以做（只做 A+）"}</p>'
-             '<p class="nxt-note">連蝕 2 單 → 當日停手；10:30 ET 後一律收工。'
-             '關鍵球 0.5%（≤0.6%）、非關鍵球 0.2% 探路。</p></div>')
-    P.append('</section>')
+    _hero_html = "".join(_hero)
 
+    # ── 今日 ──
     # ── 大市 ──
     P.append('<section class="nxt-panel" id="panel-market">')
     P.append(_bn.block_html())
@@ -477,6 +463,15 @@ def build():
 
     # ── 名單 ──
     P.append('<section class="nxt-panel" id="panel-list">')
+    P.append(_hero_html)
+    P.append('<div class="nxt-block"><h3>下一步</h3>'
+             f'<p class="nxt-next">配額 {bud.get("quota", "—")}（{bud.get("regime", "—")}）'
+             f'｜已用 {bud.get("used", "—")}｜剩 {bud.get("left", "—")}'
+             f'｜{"收工" if bud.get("closed") else "可以做（只做 A+）"}</p>'
+             '<p class="nxt-note">連蝕 2 單 → 當日停手；10:30 ET 後一律收工。'
+             '關鍵球 0.5%（≤0.6%）、非關鍵球 0.2% 探路。</p></div>')
+
+    P.append(_tv_block())
     P.append(f'<div class="nxt-block"><h3>關鍵球 A+｜{len(ks)} 隻</h3>')
     if ks:
         P.append('<div class="nxt-hscroll"><table class="nxt-tbl"><thead><tr>'
@@ -525,9 +520,9 @@ def build():
     P.append('</section>')
 
     P.append('<nav class="nxt-tabs">')
-    for _id, _n in [("today", "今日"), ("market", "大市"), ("theme", "主題"),
-                    ("list", "名單"), ("tools", "工具")]:
-        _on = ' class="on"' if _id == "today" else ""
+    for _id, _n in [("list", "FOCUS"), ("market", "大市"), ("theme", "主題"),
+                    ("tools", "工具")]:
+        _on = ' class="on"' if _id == "list" else ""
         P.append(f'<a href="#{_id}" data-tab="{_id}"{_on}>'
                  f'<span>{_n}</span><span class="nxt-dot"></span></a>')
     P.append('</nav>')
