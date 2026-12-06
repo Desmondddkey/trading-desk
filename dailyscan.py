@@ -27,6 +27,76 @@ import pandas as pd
 import time
 import json
 import os
+
+# ── 迷你 K 線（Stock Wall 款式：藍升／粉紅跌＋EMA10 黃）────────────────────
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_WALL = None
+
+
+def _wall_load():
+    global _WALL
+    if _WALL is None:
+        try:
+            with io.open(os.path.join(_HERE, "data", "wall_series.json"), encoding="utf-8") as f:
+                _WALL = json.load(f).get("tickers", {})
+        except Exception:                                     # noqa: BLE001
+            _WALL = {}
+    return _WALL
+
+
+def _wall_candles(sym, n=30):
+    """解碼 wall_series 嘅差分字串；第一根 base=0，其後 base=前一根收市（仙）。"""
+    o = _wall_load().get((sym or "").upper())
+    if not o or not o.get("k"):
+        return []
+    out, prev = [], None
+    for seg in o["k"].split(";"):
+        try:
+            q = [int(x) for x in seg.split(",")]
+        except Exception:                                     # noqa: BLE001
+            continue
+        b = 0 if prev is None else prev
+        oo, hh, ll, cc = [q[i] + b for i in range(4)]
+        out.append((oo / 100, hh / 100, ll / 100, cc / 100))
+        prev = cc
+    return out[-n:]
+
+
+def _mini_wall(sym, w=56, h=22):
+    bars = _wall_candles(sym)
+    if len(bars) < 5:
+        return ""
+    hi = max(b[1] for b in bars)
+    lo = min(b[2] for b in bars)
+    rng = (hi - lo) or 1
+    bw = max(1.0, (w - 2) / len(bars) * 0.62)
+    step = (w - 2) / len(bars)
+
+    def Y(v):
+        return h - 1 - (v - lo) / rng * (h - 2)
+
+    parts = []
+    for i, (o_, h_, l_, c_) in enumerate(bars):
+        x = 1 + i * step + step / 2
+        col = "#3b82f6" if c_ >= o_ else "#ec4899"
+        parts.append(f'<line x1="{x:.1f}" y1="{Y(h_):.1f}" x2="{x:.1f}" y2="{Y(l_):.1f}" '
+                     f'stroke="{col}" stroke-width="1" opacity=".85"/>')
+        top, bot = Y(max(o_, c_)), Y(min(o_, c_))
+        parts.append(f'<rect x="{x - bw/2:.1f}" y="{top:.1f}" width="{bw:.1f}" '
+                     f'height="{max(1.0, bot - top):.1f}" fill="{col}"/>')
+    # EMA10（黃）：由 30 根收市計
+    closes = [b[3] for b in bars]
+    k = 2 / 11
+    ema = closes[0]
+    pts = []
+    for i, c_ in enumerate(closes):
+        ema = c_ if i == 0 else c_ * k + ema * (1 - k)
+        pts.append(f"{1 + i * step + step/2:.1f},{Y(ema):.1f}")
+    parts.append('<polyline points="' + " ".join(pts) + '" fill="none" stroke="#f5c542" '
+                 'stroke-width="1" opacity=".9"/>')
+    return (f'<svg class="ds-mini" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
+            f'aria-hidden="true">' + "".join(parts) + "</svg>")
+
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -533,6 +603,7 @@ CSS = """
 .ds-sc .nm{font-weight:700;font-size:12.5px;display:flex;align-items:center;gap:7px}
 .ds-sc .n{margin-left:auto;font-size:10.5px;opacity:.6;font-weight:400}
 .ds-tk{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.ds-mini{margin-left:6px;vertical-align:middle;opacity:.95}
 .ds-tk a.dup{color:#22c55e;font-weight:800;border-color:rgba(34,197,94,.6);background:rgba(34,197,94,.10)}
 .ds-tk a{font-size:11.5px;padding:2px 7px;border-radius:6px;
   border:1px solid rgba(128,128,128,.32);text-decoration:none;color:inherit;
@@ -976,7 +1047,8 @@ def build(day=None):
                 f'<a class="ds-syma" '
                 f'href="https://www.tradingview.com/chart/?symbol={_esc(t)}" '
                 f'target="_blank" rel="noopener" data-sym="{_esc(t)}">'
-                f'<b class="{"ds-sym-buy" if inbox else ""}">{_esc(t)}</b></a></span>'
+                f'<b class="{"ds-sym-buy" if inbox else ""}">{_esc(t)}</b></a>'
+                f'{_mini_wall(t)}</span>'
                 f'<div class="dim" style="font-size:10.5px">'
                 + (lambda _i: _esc(_i) + (
                     (' <span title="群組 RS %.3f%s" style="color:#f97316">🔥</span>'
