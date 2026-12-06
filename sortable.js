@@ -83,7 +83,11 @@
         th.dataset.autoSort = '1';
         th.dataset.dir = th.dataset.dir || '';
         th.style.cursor = 'pointer';
-        th.addEventListener('click', function () { SORT(th, i); });
+        // 搬欄之後 i 會過時 → click 時即時計 index（colctl.js 依賴呢點）
+        th.addEventListener('click', function () {
+          var live = Array.prototype.indexOf.call(th.parentNode.children, th);
+          SORT(th, live);
+        });
         if (!th.querySelector('.arr')) {
           var sp = document.createElement('span');
           sp.className = 'arr';

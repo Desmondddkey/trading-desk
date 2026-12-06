@@ -68,6 +68,8 @@ CSS = """
 .ws-chips{display:flex;gap:10px;flex-wrap:wrap}
 .ws-c{text-decoration:none;color:inherit;font-weight:700}
 .ws-c i{font-style:normal;opacity:.55;font-size:10.5px;margin-left:2px}
+.coladd{cursor:pointer;color:#2563eb;font-weight:700;text-align:center}
+th[draggable]{cursor:grab}
 .scr-note{font-size:10.5px;line-height:1.7;opacity:.6;margin:10px 0 0;max-width:900px}
 html[data-theme="light"] .scr-tbl th{background:#f6f8fb!important}
 /* 手機隱藏欄由 build 時按【欄名】計 index（見 _hide_css），唔再寫死位置 */
@@ -401,7 +403,7 @@ def build(snap=None):
     th = "".join(f'<th title="{t}">{h}</th>' for h, t in heads)
 
     rows = sorted(rows, key=lambda r: -(r.get("rs") if r.get("rs") is not None else -1))
-    body.append('<div class="scr-wrap"><table class="scr-tbl" data-ownscroll="1"><thead><tr>' + th + '</tr></thead><tbody>')
+    body.append('<div class="scr-wrap"><table class="scr-tbl" data-colctl="1" data-ownscroll="1"><thead><tr>' + th + '</tr></thead><tbody>')
     for r in rows:
         perf = r.get("perf") or {}
         tags = r.get("tags") or []

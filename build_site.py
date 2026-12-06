@@ -1510,7 +1510,7 @@ def page(active, title, body, payload, extra_head=""):
   if(v){{try{{v=JSON.parse(v);}}catch(e){{}}
     if(v==='dark'||v==='light')document.documentElement.setAttribute('data-theme',v);}}
 }}catch(e){{}}}})();</script>
-<link rel="stylesheet" href="site.css?v={BUILD_TS}"><script src="sortable.js?v={BUILD_TS}"></script>
+<link rel="stylesheet" href="site.css?v={BUILD_TS}"><script src="sortable.js?v={BUILD_TS}"></script><script src="colctl.js?v={BUILD_TS}"></script>
 <style>/* 圖表跟主題（每個頁面自帶，唔靠 site.css 順序） */
 .fig-dark{{display:none}}
 img.fig-light,img.fig-dark{{max-width:100%;height:auto}}
@@ -2958,6 +2958,8 @@ def build():
     log(f"✓ site.css ({len(_css)//1024} KB)")
     # ★ 2026-10-29 全站排序：一份 sortable.js，所有列表共用
     try:
+        shutil.copy(os.path.join(HERE, "colctl.js"),
+                    os.path.join(SITE, "colctl.js"))
         shutil.copy(os.path.join(HERE, "sortable.js"),
                     os.path.join(SITE, "sortable.js"))
         log("✓ sortable.js")
