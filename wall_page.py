@@ -146,7 +146,7 @@ JS = r"""
         var vh=Math.max(0.8, vv/maxV*volH);
         svg.push('<rect x="'+(X(i)-bw/2).toFixed(1)+'" y="'+(volTop+volH-vh).toFixed(1)+
                  '" width="'+bw.toFixed(1)+'" height="'+vh.toFixed(1)+'" fill="'+
-                 (B[i][3]>=B[i][0]?'#16a34a':'#dc2626')+'" opacity="0.35"/>');
+                 (B[i][3]>=B[i][0]?'#3b82f6':'#ec4899')+'" opacity="0.30"/>');
       }
     }
     // ── SMA50（灰線，由 producer 計好）──
