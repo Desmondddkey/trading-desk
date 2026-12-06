@@ -261,6 +261,9 @@ def _yoyo(df, window=3):
     return hit
 
 
+import tsf_presets as _tsf
+
+
 def _tags(r, htf, bb):
     t = []
     rs, d52, tg, rv = r.get("rs"), r.get("d52w"), r.get("tight"), r.get("rvol")
@@ -287,6 +290,8 @@ def _tags(r, htf, bb):
         t.append("PEG")
     if r.get("yoyo"):
         t.append("YOYO")
+    # ── 2026-12-06 Desmond：TSFscreener 18 個 preset（規則見 tsf_presets.py）──
+    t.extend(r.get("_tsf") or [])
     # 行業 RS 由 industry_rs 對落（唔係自己再算一套）
     _irs = _ind_rs_map().get((r.get("industry") or "").strip())
     if _irs is not None:
@@ -444,6 +449,7 @@ def main():
             except (KeyError, IndexError, ValueError):
                 pass
         r["yoyo"] = _yoyo(db.get(r["t"]))
+        r["_tsf"] = _tsf.tags(db.get(r["t"]), r.get("dvol_m"))
         r["tags"] = _tags(r, htf, bb)
 
     d["risk"] = {"stop_pct": STOP_PCT, "lod_max_atr": LOD_MAX_ATR}
@@ -500,6 +506,7 @@ def main():
         for row in hrows:
             row.pop("perf_ohlc", None)
             row["yoyo"] = _yoyo(db.get(row["t"]))
+            row["_tsf"] = _tsf.tags(db.get(row["t"]), row.get("dvol_m"))
             row["tags"] = _tags(row, htf, bb)
         with io.open(os.path.join(HIST, f"{day}.json"), "w", encoding="utf-8") as f:
             json.dump({"as_of": day, "n": len(hrows), "rows": hrows},
