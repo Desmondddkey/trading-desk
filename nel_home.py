@@ -278,7 +278,7 @@ def _tv_block(top_n: int = 10) -> str:
         d = _json.load(_io.open(_os.path.join(HERE, "data", "theme_perf.json"),
                                encoding="utf-8"))
     except (OSError, ValueError):
-        return ('<div class="nxt-block"><h3>板塊最強 3 隻</h3>'
+        return ('<div class="nxt-block"><h3>RS Theme / Leader</h3>'
                 '<p class="nxt-note" style="margin:0">⛔ DATA_UNAVAILABLE'
                 '（讀唔到 theme_perf.json）</p></div>')
     bench = d.get("bench") or {}
@@ -300,7 +300,7 @@ def _tv_block(top_n: int = 10) -> str:
             continue
         rows.append((score, t.get("name") or "—", picks))
     if not rows:
-        return ('<div class="nxt-block"><h3>板塊最強 3 隻</h3>'
+        return ('<div class="nxt-block"><h3>RS Theme / Leader</h3>'
                 '<p class="nxt-note" style="margin:0">今日冇足夠數據。</p></div>')
     rows.sort(key=lambda z: -z[0])
     rows = rows[:top_n]
@@ -320,7 +320,7 @@ def _tv_block(top_n: int = 10) -> str:
                     f'<div class="tvr-hd"><b>{g} {name}</b>'
                     f'<span class="tvr-n">{score:+.1f}</span></div>'
                     f'<div class="tvr-ps">{cells}</div></div>')
-    return (_TV_CSS + _TV_JS + '<div class="nxt-block"><h3>板塊最強 3 隻'
+    return (_TV_CSS + _TV_JS + '<div class="nxt-block"><h3>RS Theme / Leader'
             f'<button class="tvr-copy" onclick="nxtTvCopy(this)">COPY</button></h3>'
             f'<textarea class="tvr-src" readonly aria-hidden="true">{csv}</textarea>'
             + "".join(body) +

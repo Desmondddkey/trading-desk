@@ -23,7 +23,8 @@ CSS = """
 .ws-h b{font-size:13px}
 .ws-h span{opacity:.6;font-size:11px}
 .ws-h i{opacity:.45;font-size:10.5px;font-style:normal;margin-left:auto}
-.ws-row{display:block;padding:5px 0}
+.ws-row{display:block;padding:7px 0;border-top:1px solid rgba(148,163,184,.14)}
+.ws-row:first-of-type{border-top:0}
 .ws-ind{display:block;min-width:0;margin-bottom:3px;opacity:.7;font-size:12px}
 .ws-chips{display:flex;gap:12px;flex-wrap:wrap}
 .ws-c{text-decoration:none;color:inherit;font-weight:700;font-size:12.5px}

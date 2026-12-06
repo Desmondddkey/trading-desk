@@ -57,7 +57,7 @@ JS = r"""
   var grid=document.getElementById('wlGrid');
   if(list.length>60) list=list.slice(0,60);
   // ── preset（同 Stock Screener 一致；預設 All，用返 wall_series 全部池）──
-  var PR={'All':{},'A+ Candidate':{rs:80,ax:4,tg:40,d52:-15},'A+':{rs:90,ax:4,tg:45,d52:-10},
+  var PR={'All':{},'A+ Candidate':{rs:80,ax:4,tg:40,d52:-15},'A+ Setup':{rs:90,ax:4,tg:45,d52:-10},
     '領導':{tag:'領導'},'新高':{tag:'新高'},'RS新高':{tag:'RS新高'},
     '近突破':{ax:4,d52:-2},'回調':{tag:'回調'},'收縮':{rs:70,tg:45,d52:-15},
     'Tight Range':{tg:60},'PEG':{tag:'PEG'},'YOYO Ball':{tag:'YOYO'},'JS Week':{tag:'JS Week'},
@@ -97,9 +97,9 @@ JS = r"""
          return k!=='All' && RS_LEADER.indexOf(k)<0;})).concat(RS_LEADER);
        order.forEach(function(k){
          if(k==='A+ Candidate'){var s1=document.createElement('span');s1.className='wl-gsep';
-           s1.textContent='Setup';bar.appendChild(s1);}
+           s1.textContent='Setup 類';bar.appendChild(s1);}
          if(k==='領導'){var s2=document.createElement('span');s2.className='wl-gsep';
-           s2.textContent='RS Leader';bar.appendChild(s2);}
+           s2.textContent='RS Leader 類';bar.appendChild(s2);}
          var b=document.createElement('button');
          b.className='wl-p'+(k===cur?' on':''); b.textContent=k;
          b.onclick=function(){
