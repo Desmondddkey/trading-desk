@@ -24,7 +24,7 @@ CSS = r"""
 .ap-rail a{width:52px;padding:7px 0;text-align:center;font-size:10px;color:var(--mut);
   text-decoration:none;border-radius:8px;line-height:1.3}
 .ap-rail a:hover{background:#151d28;color:var(--txt)}
-.ap-rail a.on{background:#182231;color:#fff}
+.ap-rail a.on{background:#182231;color:inherit}
 .ap-rail .ic{display:block;font-size:15px;margin-bottom:2px}
 .ap-main{display:flex;flex-direction:column;min-width:0}
 .ap-bar{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);
@@ -44,7 +44,7 @@ CSS = r"""
 .ap-tbl th:first-child,.ap-tbl td:first-child{text-align:left}
 .ap-tbl td{text-align:right;padding:5px 7px;border-bottom:1px solid rgba(30,40,54,.6)}
 .ap-tbl tr:hover td{background:#101720}
-.ap-tk{color:#fff;font-weight:700;text-decoration:none}
+.ap-tk{color:inherit;font-weight:700;text-decoration:none}
 .ap-tag{font-size:10px;padding:1px 5px;border-radius:4px;background:#1b2534;color:#9fb3c8;margin-left:5px}
 .ap-star{cursor:pointer;color:#4b5b70;font-size:13px;user-select:none}
 .ap-star.on{color:#f5c542}
@@ -71,7 +71,7 @@ JS = r"""
   function toggle(t){ var a=wl(); var i=a.indexOf(t); if(i>=0){a.splice(i,1);}else{a.push(t);} save(a); paint(); }
   window.apToggle=function(t){ toggle(t); };
 
-  var data={signals:null, screener:null, wall:null};
+  var data = window.AP_DATA || {signals:null, screener:null};
 
   function chip(n){ return n===null||n===undefined?'—':n; }
 
@@ -96,23 +96,16 @@ JS = r"""
     if(!a.length){ box.innerHTML='<div class="ap-empty">自選清單空 — 喺上面任何一行撳 ★ 加入</div>'; return; }
     var sc={}; (data.screener&&data.screener.rows||[]).forEach(function(r){ sc[r.t]=r; });
     box.innerHTML='<div class="ap-wl">'+a.map(function(t){
-      var r=sc[t]||{}, w=data.wall&&data.wall.tickers&&data.wall.tickers[t];
+      var r=sc[t]||{};
       return '<div class="ap-card"><div class="t">'+t+' <span class="ap-star on" onclick="apToggle(\''+t+'\')">★</span></div>'+
         '<div class="r">RS '+chip(r.rs)+' · EXT '+chip(r.atrx)+' · TIGHT '+chip(r.tight)+'</div>'+
-        '<div class="r">'+(w?(w.s||''):'')+'</div></div>';
+        '</div>';
     }).join('')+'</div>';
   }
 
   function paint(){ renderSignals(); renderWatch(); }
 
-  function load(){
-    fetch('data/signals_today.json?x='+Date.now().toString(36)).then(function(r){return r.ok?r.json():null})
-      .then(function(j){ data.signals=j; paint(); }).catch(function(){});
-    fetch('data/screener.json?x='+Date.now().toString(36)).then(function(r){return r.ok?r.json():null})
-      .then(function(j){ data.screener=j; paint(); }).catch(function(){});
-    fetch('data/wall_series.json?x='+Date.now().toString(36)).then(function(r){return r.ok?r.json():null})
-      .then(function(j){ data.wall=j; paint(); }).catch(function(){});
-  }
+  function load(){ paint(); }
 
   var s=document.getElementById('apQ');
   if(s){ s.addEventListener('input', function(){
@@ -167,5 +160,19 @@ def build():
              "研究紀錄・只供人手覆核</span></div><div id='apSig'></div></div>")
     h.append("<div class='ap-sec'><div class='ap-h'>自選清單</div><div id='apWl'></div></div>")
     h.append("</div></div></div>")
+    sig = None
+    try:
+        sig = json.load(io.open(os.path.join(HERE, "data", "signals_today.json"), encoding="utf-8"))
+    except Exception:                                          # noqa: BLE001
+        sig = None
+    slim = {"rows": []}
+    try:
+        sc = json.load(io.open(os.path.join(HERE, "data", "screener.json"), encoding="utf-8"))
+        slim = {"rows": [{"t": r.get("t"), "rs": r.get("rs"), "atrx": r.get("atrx"),
+                          "tight": r.get("tight")} for r in (sc.get("rows") or [])]}
+    except Exception:                                          # noqa: BLE001
+        slim = {"rows": []}
+    h.append("<script>window.AP_DATA=" + json.dumps({"signals": sig, "screener": slim},
+                                                    ensure_ascii=False, separators=(",", ":")) + ";</script>")
     h.append(JS)
     return ("App", "".join(h))

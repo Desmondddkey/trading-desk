@@ -33,7 +33,7 @@ CSS = """
 .wl-f{display:flex;gap:8px;flex-wrap:wrap;font-size:10px;opacity:.62;margin-top:2px;
   font-variant-numeric:tabular-nums}
 .wl-empty{font-size:12px;opacity:.7;padding:20px 0}
-.wl-fw{opacity:1;color:#fff;margin:2px 0 1px;font-size:10.5px}
+.wl-fw{opacity:1;color:inherit;margin:2px 0 1px;font-size:10.5px}
 .wl-fw b{font-weight:700}
 .wl-card.aplus{border-color:rgba(148,163,184,.42);box-shadow:none}
 .wl-grade{font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:999px;
