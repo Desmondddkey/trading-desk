@@ -60,6 +60,14 @@ CSS = """
 .scr-tag.b{color:#3b82f6;border-color:rgba(59,130,246,.55)}
 .scr-tag.o{color:#f97316;border-color:rgba(249,115,22,.55)}
 .scr-up{color:#22c55e}.scr-dn{color:#ef4444}
+.scr-ws{border:1px solid rgba(148,163,184,.25);border-radius:8px;padding:8px 10px;margin:8px 0 12px;font-size:12px}
+.ws-h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.ws-h span{opacity:.6;font-size:11px}.ws-h i{opacity:.45;font-size:10.5px;font-style:normal;margin-left:auto}
+.ws-row{display:flex;gap:8px;padding:2px 0;align-items:baseline}
+.ws-ind{min-width:190px;opacity:.7}
+.ws-chips{display:flex;gap:10px;flex-wrap:wrap}
+.ws-c{text-decoration:none;color:inherit;font-weight:700}
+.ws-c i{font-style:normal;opacity:.55;font-size:10.5px;margin-left:2px}
 .scr-note{font-size:10.5px;line-height:1.7;opacity:.6;margin:10px 0 0;max-width:900px}
 html[data-theme="light"] .scr-tbl th{background:#f6f8fb!important}
 /* 手機隱藏欄由 build 時按【欄名】計 index（見 _hide_css），唔再寫死位置 */
@@ -250,6 +258,39 @@ def _hist_days():
     return [os.path.basename(f)[:10] for f in fs][-8:]
 
 
+def _ws_block() -> str:
+    """Jeff Sun 每週最強 19 隻（成交額 ≥$100M、1W 最強、按行業分組）。
+
+    呢個清單嚟自【全美股】，唔係下面 540 隻池，所以一定要獨立顯示 ——
+    用 filter 只會見到交集（通常 5 隻左右）。
+    """
+    import json as _j
+    try:
+        d = _j.load(io.open(os.path.join(HERE, "data", "weekly_scan.json"),
+                            encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    if d.get("status") != "OK" or not d.get("rows"):
+        return ""
+    rows = d["rows"]
+    by = {}
+    for r in rows:
+        by.setdefault(r.get("industry") or "—", []).append(r)
+    parts = ['<div class="scr-ws"><div class="ws-h">'
+             f'<b>Weekly Scan</b><span>{d.get("rule") or ""}</span>'
+             f'<i>{d.get("n", len(rows))} 隻｜{len(by)} 個行業｜'
+             f'{str(d.get("generated") or "")[:16]}</i></div>']
+    for ind, arr in by.items():
+        chips = "".join(
+            f'<a class="ws-c" href="https://www.tradingview.com/chart/?symbol={r["t"]}"'
+            f' target="_blank" rel="noopener">{r["t"]}'
+            f'<i>{r["w1"]:+.0f}%</i></a>' for r in arr)
+        parts.append(f'<div class="ws-row"><span class="ws-ind">{ind}</span>'
+                     f'<span class="ws-chips">{chips}</span></div>')
+    parts.append('</div>')
+    return "".join(parts)
+
+
 def build(snap=None):
     d = _load(snap or SRC, {})
     rows = d.get("rows") or []
@@ -299,6 +340,7 @@ def build(snap=None):
     except (OSError, ValueError):
         _ws_n = 0
     ws_label = f'⭐ Weekly Scan {_ws_n}' 
+    body.append(_ws_block())
     body.append(f'<div class="scr-tools">{pbtn}{dsel}'
                 '<div class="scr-f"><label for="fAcct">帳戶淨值</label>'
                 '<input id="fAcct" type="number" step="1000" value="20000" style="min-width:92px"></div>'

@@ -1,18 +1,18 @@
 # -*- coding: utf-8 -*-
-"""weekly_scan.py — TradingView「Weekly Scan」條件（Desmond 2026-12-05 截圖）
+"""weekly_scan.py — Jeff Sun 每週「最強 19 隻」（Desmond 2026-12-06 選項 3）
 
-九條條件，逐條都寫明係邊個來源、有冇 replicate 到：
-  ①  價格 ≥ 52 週最低 × 1.70      ← TV price_52_week_low ✅
-  ②  市值 ≥ 300M USD               ← TV market_cap_basic ✅
-  ③  EPS diluted growth 季度 YoY > 25%  ← TV API 冇呢個欄位（回傳全空）→ yfinance 補
-  ④  60 日平均成交量 > 500K         ← TV average_volume_60d_calc ✅
-  ⑤  價格 > SMA(50)                ← TV SMA50 ✅
-  ⑥  Volatility 1M > 3%            ← TV Volatility.M ✅
-  ⑦  營收季度 YoY > 25%             ← TV API 冇 → yfinance 補
-  ⑧  Float ≤ 150M                  ← TV float_shares_outstanding ✅
-  ⑨  Market = US                   ← set_markets('america') + NASDAQ/NYSE/AMEX ✅
+Jeff Sun 帖文原文（jfsrev）：
+    "This week's 19 strongest moving stocks with over $100M in dollar volume,
+     grouped by industry to build your relative strength watchlist."
 
-★ Missing ≠ Zero：③⑦ 一定要真係計到；計唔到就標 unverified，唔可以當 pass。
+定義三條（唔再係 TV filter chips 嗰套）：
+  ① 成交額（30 日平均：均量 × 收市）≥ $100M
+  ② 本週（1W）升幅最大，取前 19 隻
+  ③ 按行業分組顯示
+
+★ 全美股（NASDAQ/NYSE/AMEX），唔係我哋自己 540 隻池 —— 呢個就係
+  上一次同 Jeff 名單對唔上嘅原因（ACN、ANT 根本唔喺我池）。
+舊版（TV 九條 filter chips）留喺 weekly_scan_tvchips.py.bak。
 """
 from __future__ import annotations
 
@@ -20,17 +20,14 @@ import io
 import json
 import os
 import sys
+from collections import OrderedDict
 from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "data", "weekly_scan.json")
 
-MIN_MCAP = 300e6
-MIN_AVGVOL = 500_000
-MIN_VOL1M = 3.0
-MAX_FLOAT = 150e6
-LOW52_MULT = 1.70
-GROWTH_MIN = 25.0
+DOLLAR_VOL_MIN = 100e6      # $100M
+TOP_N = 19
 
 
 def log(*a):
@@ -45,99 +42,54 @@ def _num(v):
     return f if f == f else None
 
 
-def tv_stage() -> list[dict]:
-    """由 TradingView 拉欄位，套 6 條數值條件（③⑦ 留待 yfinance）。"""
+def scan() -> list[dict]:
     from tradingview_screener import Query, col
-    cols = ["name", "close", "sector", "industry", "market_cap_basic",
-            "price_52_week_low", "average_volume_60d_calc", "SMA50",
-            "Volatility.M", "float_shares_outstanding"]
-    q = (Query().set_markets("america")
-         .select(*cols)
+    cols = ["name", "close", "sector", "industry",
+            "average_volume_30d_calc", "Perf.W", "market_cap_basic"]
+    q = (Query().set_markets("america").select(*cols)
          .where(col("type") == "stock",
                 col("exchange").isin(["NASDAQ", "NYSE", "AMEX"]),
                 col("close") > 3)
-         .order_by("market_cap_basic", ascending=False)
-         .limit(12000))
+         .order_by("Perf.W", ascending=False)
+         .limit(6000))
     _, df = q.get_scanner_data()
-    out = []
+    rows = []
     for _, r in df.iterrows():
         px = _num(r.get("close"))
-        low52 = _num(r.get("price_52_week_low"))
-        mcap = _num(r.get("market_cap_basic"))
-        av = _num(r.get("average_volume_60d_calc"))
-        sma50 = _num(r.get("SMA50"))
-        v1m = _num(r.get("Volatility.M"))
-        flt = _num(r.get("float_shares_outstanding"))
-        if None in (px, low52, mcap, av, sma50, v1m, flt) or low52 <= 0:
+        av = _num(r.get("average_volume_30d_calc"))
+        w1 = _num(r.get("Perf.W"))
+        if px is None or av is None or w1 is None or av <= 0:
             continue
-        if px < low52 * LOW52_MULT:
+        dvol = px * av
+        if dvol < DOLLAR_VOL_MIN:
             continue
-        if mcap < MIN_MCAP or av < MIN_AVGVOL or v1m <= MIN_VOL1M:
-            continue
-        if px <= sma50 or flt > MAX_FLOAT:
-            continue
-        tk = str(r.get("ticker") or "").split(":")[-1]
-        out.append({"t": tk, "close": round(px, 2),
-                    "sector": r.get("sector"), "industry": r.get("industry"),
-                    "mcap_m": round(mcap / 1e6, 0),
-                    "low52": round(low52, 2),
-                    "off_low_pct": round((px / low52 - 1) * 100, 1),
-                    "avgvol60_m": round(av / 1e6, 2),
-                    "vol1m": round(v1m, 2),
-                    "float_m": round(flt / 1e6, 1)})
-    return out
+        rows.append({"t": str(r.get("ticker") or "").split(":")[-1],
+                     "close": round(px, 2),
+                     "sector": r.get("sector"),
+                     "industry": r.get("industry") or "—",
+                     "w1": round(w1, 1),
+                     "dvol_m": round(dvol / 1e6, 0),
+                     "mcap_b": round((_num(r.get("market_cap_basic")) or 0) / 1e9, 1)})
+    rows.sort(key=lambda x: -x["w1"])
+    return rows[:TOP_N]
 
 
-def _one(r: dict) -> dict:
-    import yfinance as yf
-    try:
-        info = yf.Ticker(r["t"]).info or {}
-    except Exception:                                        # noqa: BLE001
-        info = {}
-    return info
-
-
-def fundamentals(rows: list[dict]) -> list[dict]:
-    """③ EPS 季度 YoY、⑦ 營收季度 YoY，用 yfinance 補（並行，~1 分鐘）。"""
-    from concurrent.futures import ThreadPoolExecutor
-    keep = []
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        infos = list(ex.map(_one, rows))
-    for r, info in zip(rows, infos):
-        t = r["t"]
-        rev = _num(info.get("revenueGrowth"))
-        eps = _num(info.get("earningsQuarterlyGrowth"))
-        r["rev_yoy"] = None if rev is None else round(rev * 100, 1)
-        r["eps_yoy"] = None if eps is None else round(eps * 100, 1)
-        # 兩個都要真係有數，先算過關（唔可以當缺失 = 0 或者 = pass）
-        if r["rev_yoy"] is None or r["eps_yoy"] is None:
-            r["unverified"] = 1
-            continue
-        if r["rev_yoy"] > GROWTH_MIN and r["eps_yoy"] > GROWTH_MIN:
-            keep.append(r)
-        log(f"  {t} rev {r['rev_yoy']}% eps {r['eps_yoy']}%")
-    return keep
-
-
-def main(argv=None):
-    argv = argv or sys.argv[1:]
-    no_fund = "--no-fund" in argv
-    rows = tv_stage()
-    log(f"TV 六條 → {len(rows)} 隻")
-    if not no_fund and rows:
-        rows = fundamentals(rows)
-        log(f"加埋基本面 → {len(rows)} 隻")
-    payload = {"status": "OK", "generated": datetime.now().strftime("%Y-%m-%d %H:%M"),
-               "n": len(rows),
-               "rules": {"mcap_min": MIN_MCAP, "avgvol60_min": MIN_AVGVOL,
-                         "vol1m_min": MIN_VOL1M, "float_max": MAX_FLOAT,
-                         "low52_mult": LOW52_MULT, "growth_min_pct": GROWTH_MIN},
-               "fund_source": "skipped" if no_fund else "yfinance",
-               "rows": sorted(rows, key=lambda r: -(r.get("mcap_m") or 0))}
+def main() -> int:
+    rows = scan()
+    groups: "OrderedDict[str, list]" = OrderedDict()
+    for r in rows:
+        groups.setdefault(r["industry"], []).append(r)
+    payload = {"status": "OK",
+               "generated": datetime.now().strftime("%Y-%m-%d %H:%M"),
+               "rule": "Jeff Sun：成交額 ≥ $100M（30 日均量 × 價），本週 1W 最強，前 19 隻，按行業分組",
+               "dollar_vol_min": DOLLAR_VOL_MIN, "top_n": TOP_N,
+               "n": len(rows), "rows": rows,
+               "groups": [{"industry": k, "n": len(v),
+                           "t": [x["t"] for x in v]} for k, v in groups.items()]}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     io.open(OUT, "w", encoding="utf-8").write(
         json.dumps(payload, ensure_ascii=False, indent=1))
-    log(f"✓ {OUT}（{len(rows)} 隻）")
+    log(f"✓ {len(rows)} 隻｜{len(groups)} 個行業")
     return 0
 
 
