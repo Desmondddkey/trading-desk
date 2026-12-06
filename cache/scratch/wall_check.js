@@ -1,0 +1,224 @@
+
+(function(){
+  var q=new URLSearchParams(location.search);
+  var list=(q.get('t')||'').split(',').map(function(s){return s.trim().toUpperCase()}).filter(Boolean);
+  var root=document.getElementById('wlRoot');
+  var head=document.getElementById('wlMeta');
+  var grid=document.getElementById('wlGrid');
+  // preset：同 Stock Screener 一致（數值門檻＋tag），預設 All
+  var PR={
+    'All':{},
+    'A+ 候選':{rs:80,ax:4,tg:40,d52:-15},
+    '關鍵球':{rs:90,ax:4,tg:45,d52:-10},
+    '領導':{tag:'領導'}, '新高':{tag:'新高'}, 'RS新高':{tag:'RS新高'},
+    '近突破':{ax:4,d52:-2}, '回調':{tag:'回調'},
+    '收縮':{rs:70,tg:45,d52:-15}, 'Tight Range':{tg:60},
+    'PEG':{tag:'PEG'}, 'YOYO Ball':{tag:'YOYO'}, 'JS Week':{tag:'JS Week'},
+    'Weekly Scan':{tag:'__ws'},
+    'Launchpad':{tag:'Launchpad'}, 'Launchpad Reclaim':{tag:'Launchpad Reclaim'},
+    'Launchpad Shakeout':{tag:'Launchpad Shakeout'},
+    'TSF Uptrend':{tag:'TSF Uptrend'}, 'Jona Momentum':{tag:'Jona Momentum'},
+    'TSF Liquid Leaders':{tag:'TSF Liquid Leaders'},
+    'EMA21 Pullback':{tag:'EMA21 Pullback'}, 'EMA8 Pullback':{tag:'EMA8 Pullback'},
+    'Base Builder':{tag:'Base Builder'}, 'High Tight Flag':{tag:'High Tight Flag'},
+    'TSF Tightness':{tag:'TSF Tightness'}, '52w High Breakout':{tag:'52w High Breakout'},
+    'Daily Gappers':{tag:'Daily Gappers'}, 'Daily Strength':{tag:'Daily Strength'},
+    '6-Day Velocity':{tag:'6-Day Velocity'},
+    'HVE Watchlist':{tag:'HVE Watchlist'}, 'HV Watchlist':{tag:'HV Watchlist'}
+  };
+  var RS_LEADER=['領導','新高','RS新高','TSF Uptrend','Jona Momentum','TSF Liquid Leaders',
+                 '52w High Breakout','Base Builder','High Tight Flag'];
+  var ORDER=['All'].concat(Object.keys(PR).filter(function(k){return k!=='All'&&RS_LEADER.indexOf(k)<0;}))
+                        .concat(RS_LEADER);
+  var cur=q.get('p')||'All';
+  if(cur==='全部') cur='All';
+  var ver=q.get('v')||'';
+  fetch('wall_series.json'+(ver?('?v='+ver):''),{cache:'no-store'})
+   .then(function(r){return r.json()})
+   .then(function(d){
+     var T=d.tickers||{}, bars=d.bars||45, out=[];
+     // ── preset bar ──
+     var bar=document.getElementById('wlP');
+     var mk=function(k,label){
+       var b=document.createElement('button');
+       b.className='wl-p'+(k===cur?' on':''); b.dataset.p=k; b.textContent=label||k;
+       b.onclick=function(){
+         cur=k;
+         bar.querySelectorAll('.wl-p').forEach(function(x){x.classList.toggle('on',x===b);});
+         render();
+       };
+       return b;
+     };
+     bar.appendChild(mk('All'));
+     ORDER.forEach(function(k){
+       if(k==='All') return;
+       if(RS_LEADER.indexOf(k)===0) return;
+       if(k==='領導'){
+         var sp=document.createElement('span'); sp.className='wl-gsep'; sp.textContent='RS Leader';
+         bar.appendChild(sp);
+       }
+       if(k==='A+ 候選'){
+         var sp2=document.createElement('span'); sp2.className='wl-gsep'; sp2.textContent='Setup';
+         bar.appendChild(sp2);
+       }
+       bar.appendChild(mk(k));
+     });
+     function ok(o,k){
+       var p=PR[k]||{};
+       if(p.tag){ if((o.tags||[]).indexOf(p.tag)<0) return false; }
+       if(p.rs!=null && !((o.rs||0)>=p.rs)) return false;
+       if(p.ax!=null && !(o.ax!=null && o.ax>=0 && o.ax<=p.ax)) return false;
+       if(p.tg!=null && !((o.tg||0)>=p.tg)) return false;
+       if(p.d52!=null && !(o.d52!=null && o.d52>=p.d52)) return false;
+       return true;
+     }
+     function render(){
+     var EMA=[10,20];
+     // 等級（同 budget_gate 嘅 A+ 條件一致；門檻寫喺畫面，讀者可以自己覆核）
+     function grade(o){
+       if(!o) return 9;
+       var rs=o.rs, ax=o.ax, d52=o.d52, tg=o.tg;
+       if(rs>=90 && ax!==null && ax>=0 && ax<=4 && d52>=-10 && tg>=45) return 0;
+       if(rs>=80 && ax!==null && ax>=0 && ax<=4 && (d52===null||d52>=-15)) return 1;
+       if(rs>=70 && ax!==null && ax<=5) return 2;
+       return 3;
+     }
+     var nAPlus=0;
+     list.forEach(function(tk){ if(grade(T[tk])===0) nAPlus++; });
+     list.sort(function(a,b){
+       var ga=grade(T[a]), gb=grade(T[b]);
+       if(ga!==gb) return ga-gb;
+       return ((T[b]&&T[b].rs)||0)-((T[a]&&T[a].rs)||0);
+     });
+     list.forEach(function(tk){
+       var o=T[tk];
+       if(!o){ out.push('<div class="wl-card"><div class="wl-h"><a class="wl-tk" href="https://www.tradingview.com/chart/?symbol='+tk+'" target="_blank" rel="noopener">'+tk+'</a></div><div class="wl-sub">冇圖表數據</div></div>'); return; }
+       out.push(card(tk,o,bars,EMA,grade(o)));
+     });
+     grid.innerHTML=out.join('');
+     head.textContent=list.length+' 隻（A+ '+nAPlus+'）｜按 A+ → A → B → C 排｜圖表截至 '+(d.as_of||'—');
+   })
+   .catch(function(e){
+     grid.innerHTML='<div class="wl-empty">圖表包讀唔到（wall_series.json）：'+e+'</div>';
+   });
+
+  function dec(s){
+    var arr=[], prev=null;
+    s.split(';').forEach(function(b){
+      var p=b.split(',').map(Number);
+      if(p.length<4||p.some(isNaN)) return;
+      var base = prev===null ? 0 : prev;
+      var o=p[0]+base,h=p[1]+base,l=p[2]+base,c=p[3]+base;
+      arr.push([o/100,h/100,l/100,c/100, (p.length>4?p[4]:0)]); prev=c;
+    });
+    return arr;
+  }
+  function ema(vals,span){
+    if(!vals.length) return [];
+    var k=2/(span+1), out=[], seed=0, n=Math.min(span,vals.length);
+    for(var i=0;i<n;i++) seed+=vals[i];
+    seed/=n; out[n-1]=seed;
+    for(var i=n;i<vals.length;i++) out[i]=vals[i]*k+out[i-1]*(1-k);
+    for(var i=0;i<n-1;i++) out[i]=null;
+    return out;
+  }
+  function card(tk,o,bars,spans,g){
+    var B=dec(o.k||'');
+    if(B.length<5){return '<div class="wl-card"><div class="wl-h"><a class="wl-tk" href="https://www.tradingview.com/chart/?symbol='+tk+'" target="_blank" rel="noopener">'+tk+'</a></div><div class="wl-sub">K 線唔夠</div></div>';}
+    var W=340,H=152,PL=3,PR=30,PT=4,PB=4;
+    var PH=92, volTop=PT+PH+6, volH=24, dotY=volTop+volH+8;
+    var lo=Infinity,hi=-Infinity;
+    B.forEach(function(b){lo=Math.min(lo,b[2]);hi=Math.max(hi,b[1]);});
+    var closes=B.map(function(b){return b[3];});
+    var es=spans.map(function(n){return ema(closes,n)});
+    es.forEach(function(e){e.forEach(function(v){if(v!==null){lo=Math.min(lo,v);hi=Math.max(hi,v);}})});
+    if(o.s50){
+      o.s50.split(',').slice(-B.length).forEach(function(v){
+        var f=parseFloat(v);
+        if(!isNaN(f)&&isFinite(f)){lo=Math.min(lo,f);hi=Math.max(hi,f);}
+      });
+    }
+    var pad=(hi-lo)*0.06; lo-=pad; hi+=pad;
+    var pw=W-PL-PR, ph=PH;
+    function X(i){return PL+(i+0.5)*pw/B.length;}
+    function Y(v){return PT+(hi-v)/(hi-lo)*ph;}
+    var bw=Math.max(1.6,pw/B.length*0.62);
+    var svg=['<svg class="wl-chart" viewBox="0 0 '+W+' '+H+'" width="100%" height="'+H+'" preserveAspectRatio="none">'];
+    for(var i=0;i<B.length;i++){
+      var b=B[i], up=b[3]>=b[0], col=up?'#3b82f6':'#ec4899';
+      var x=X(i);
+      svg.push('<line x1="'+x.toFixed(1)+'" y1="'+Y(b[1]).toFixed(1)+'" x2="'+x.toFixed(1)+'" y2="'+Y(b[2]).toFixed(1)+'" stroke="'+col+'" stroke-width="0.8" opacity="0.75"/>');
+      var y1=Y(Math.max(b[0],b[3])), y2=Y(Math.min(b[0],b[3]));
+      svg.push('<rect x="'+(x-bw/2).toFixed(1)+'" y="'+y1.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(0.8,(y2-y1)).toFixed(1)+'" fill="'+col+'" opacity="0.85"/>');
+    }
+    // ── 成交量（底部）──
+    var maxV=0; B.forEach(function(b){ if((b[4]||0)>maxV) maxV=b[4]||0; });
+    if(maxV>0){
+      for(var i=0;i<B.length;i++){
+        var vv=B[i][4]||0; if(!vv) continue;
+        var vh=Math.max(0.8, vv/maxV*volH);
+        svg.push('<rect x="'+(X(i)-bw/2).toFixed(1)+'" y="'+(volTop+volH-vh).toFixed(1)+
+                 '" width="'+bw.toFixed(1)+'" height="'+vh.toFixed(1)+'" fill="'+
+                 (B[i][3]>=B[i][0]?'#3b82f6':'#ec4899')+'" opacity="0.30"/>');
+      }
+    }
+    // ── SMA50（灰線，由 producer 計好）──
+    if(o.s50){
+      var s50v=o.s50.split(',').slice(-B.length), d50='', st50=false;
+      for(var i=0;i<s50v.length && i<B.length;i++){
+        if(!s50v[i]) continue;
+        var yv=Y(parseFloat(s50v[i]));
+        if(yv<PT||yv>PT+PH) continue;
+        d50+=(st50?'L':'M')+X(i).toFixed(1)+' '+yv.toFixed(1)+' '; st50=true;
+      }
+      if(d50) svg.push('<path d="'+d50+'" fill="none" stroke="#94a3b8" stroke-width="1.3" opacity="0.95"/>');
+    }
+    // ── EXT > 6：圖頂橙色點（2026-12-05 Desmond）──
+    if(o.x6){
+      for(var i=0;i<o.x6.length && i<B.length;i++){
+        if(o.x6.charAt(i)!=='1') continue;
+        var cy=Math.max(PT+2, Y(B[i][1])-3.5);
+        svg.push('<circle cx="'+X(i).toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="1.9" fill="#f97316"/>');
+      }
+    }
+    // ── NHBP 藍點（成交量下面一行）──
+    if(o.nb){
+      for(var i=0;i<o.nb.length && i<B.length;i++){
+        if(o.nb.charAt(i)!=='1') continue;
+        svg.push('<circle cx="'+X(i).toFixed(1)+'" cy="'+dotY+'" r="1.6" fill="#3b82f6"/>');
+      }
+    }
+    var COLS=['#f5c542','#a78bfa'];
+    es.forEach(function(e,k){
+      var d='', started=false;
+      e.forEach(function(v,i){
+        if(v===null) return;
+        d+=(started?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)+' ';
+        started=true;
+      });
+      if(d) svg.push('<path d="'+d+'" fill="none" stroke="'+COLS[k]+'" stroke-width="1.05" opacity="'+(k===1?0.95:0.75)+'"/>');
+    });
+    // 右邊價位（高／中／低）
+    [[hi,''], [ (hi+lo)/2,''], [lo,'']].forEach(function(p){
+      svg.push('<text x="'+(W-PR+3)+'" y="'+(Y(p[0])+3).toFixed(1)+'" font-size="8" fill="currentColor" opacity="0.45">'+(p[0]<10?p[0].toFixed(2):p[0].toFixed(1))+'</text>');
+    });
+    svg.push('</svg>');
+    var chg=o.chg===null||o.chg===undefined?'—':((o.chg>0?'+':'')+o.chg.toFixed(1)+'%');
+    var cls=(o.chg>0)?'wl-up':(o.chg<0?'wl-dn':'');
+    var n=function(v,d){return (v===null||v===undefined)?'—':Number(v).toFixed(d)};
+    var gname=['A+','A','B','C'][g]||'';
+      var badge=(g<=1)?('<span class="wl-grade wl-g'+g+'">'+gname+'</span>'):'';
+      var extv=n(o.ax,2);
+      var extcls=(o.ax!==null&&o.ax!==undefined&&o.ax>4)?'wl-hot':'wl-ok';
+      return '<div class="wl-card'+(g===0?' aplus':'')+'">'
+      +'<div class="wl-h"><a class="wl-tk" href="https://www.tradingview.com/chart/?symbol='+tk+'" target="_blank" rel="noopener">'+tk+'</a>'
+      +'<span class="wl-nm">'+(o.n||'')+'</span>'+badge+'</div>'
+      +'<div class="wl-sub">'+(o.s||'')+(o.i?(' · '+o.i):'')+'</div>'
+      +'<div class="wl-num">收 '+n(o.c,2)+' <span class="'+cls+'">('+chg+')</span> · ATR% '+n(o.atr,1)+' · ADR% '+n(o.adr,1)+'</div>'
+      +svg.join('')
+      +'<div class="wl-f"><span class="'+(o.rs!==null&&o.rs>=70?'wl-rs70':'')+'">RS '+n(o.rs,0)+'</span>'
+      +'<span class="'+extcls+'">EXT '+extv+'</span>'
+      +'<span>TIGHT '+n(o.tg,0)+'</span><span class="'+(o.d52!==null&&o.d52<0?'wl-d52neg':'')+'">距52高 '+n(o.d52,1)+'%</span></div>'
+      +'</div>';
+  }
+})();

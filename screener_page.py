@@ -175,9 +175,9 @@ JS = r"""
   });}
   var PRESETS={
     'All':       {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:''},
-    'A+ 候選':   {fRs:'80',fAtrx:'4',fTight:'40',fD52:'-15',fDvol:'30',fTag:''},
+    'A+ Candidate': {fRs:'80',fAtrx:'4',fTight:'40',fD52:'-15',fDvol:'30',fTag:''},
     'Weekly Scan':{fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'',ws:1},
-    '關鍵球':    {fRs:'90',fAtrx:'4',fTight:'45',fD52:'-10',fDvol:'',fTag:''},
+    'A+':        {fRs:'90',fAtrx:'4',fTight:'45',fD52:'-10',fDvol:'',fTag:''},
     '領導':      {fRs:'90',fAtrx:'',fTight:'',fD52:'-10',fDvol:'',fTag:'領導'},
     '近突破':    {fRs:'',fAtrx:'4',fTight:'',fD52:'-2',fDvol:'30',fTag:''},
     '回調':      {fRs:'75',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'回調'},
@@ -376,7 +376,7 @@ def build(snap=None):
     d = _load(snap or SRC, {})
     rows = d.get("rows") or []
     if not rows:
-        return ("Stock Screener",
+        return ("Scan",
                 "<p>DATA_UNAVAILABLE — 未跑 screener_cache.py（data/screener.json）</p>")
 
     _avw = _load(os.path.join(HERE, "data", "avwap52.json"), {}) or {}
@@ -392,12 +392,12 @@ def build(snap=None):
 
     body.append('<div class="card" id="scrRoot">')
     body.append(
-        '<div class="scr-head"><h2>STOCK SCREENER</h2>'
+        '<div class="scr-head"><h2>SCAN</h2>'
         f'<span class="scr-meta">{len(rows)} 隻｜價格截至 {d.get("as_of") or "—"}'
         f'｜掃描 {str(d.get("scan_generated") or "")[:10] or "—"}'
         f'｜RS = 本池百分位（基準 SPY）</span></div>')
 
-    presets = ["All", "Weekly Scan", "A+ 候選", "關鍵球", "AVWAP52 重疊", "iain 6", "領導", "近突破", "回調", "收縮", "Tight Range", "PEG", "YOYO Ball", "JS Week"] + ['Launchpad', 'Launchpad Reclaim', 'Launchpad Shakeout', 'TSF Uptrend', 'Jona Momentum', 'TSF Liquid Leaders', 'EMA21 Pullback', 'EMA8 Pullback', 'Base Builder', 'High Tight Flag', 'TSF Tightness', '52w High Breakout', 'Daily Gappers', 'Daily Strength', '6-Day Velocity', 'HVE Watchlist', 'HV Watchlist'] + ["新高", "RS新高"]
+    presets = ["All", "Weekly Scan", "A+ Candidate", "A+", "AVWAP52 重疊", "iain 6", "領導", "近突破", "回調", "收縮", "Tight Range", "PEG", "YOYO Ball", "JS Week"] + ['Launchpad', 'Launchpad Reclaim', 'Launchpad Shakeout', 'TSF Uptrend', 'Jona Momentum', 'TSF Liquid Leaders', 'EMA21 Pullback', 'EMA8 Pullback', 'Base Builder', 'High Tight Flag', 'TSF Tightness', '52w High Breakout', 'Daily Gappers', 'Daily Strength', '6-Day Velocity', 'HVE Watchlist', 'HV Watchlist'] + ["新高", "RS新高"]
     RS_LEADER = ["領導", "新高", "RS新高", "TSF Uptrend", "Jona Momentum",
                  "TSF Liquid Leaders", "52w High Breakout", "Base Builder", "High Tight Flag"]
     SETUP = [p for p in presets if p not in RS_LEADER and p != "All"]
@@ -552,7 +552,7 @@ def build(snap=None):
                 _json.dumps(_ws, ensure_ascii=False, separators=(",", ":")) +
                 ';</script>')
     body.append(f"<script>{JS}</script>")
-    return ("Stock Screener", "".join(body))
+    return ("Scan", "".join(body))
 
 
 if __name__ == "__main__":

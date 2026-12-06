@@ -1135,7 +1135,7 @@ SIDEBAR_LINKS = [
     #   RS Before Price > 1CM 回調 (RS Pullback) > 最強 1 週 (Weekly MM)
     ("_grp", "選股"),
     # ★ 2026-11-12 Desmond：「抽出有用嘅，塞落同一頁做 STOCK SCREENER」
-    ("_link", None, "Stock Screener", "screener.html"),
+    ("_link", None, "Scan", "screener.html"),
     ("_link", None, "Top Movers", "movers.html"),
     ("_link", None, "Daily Scan", "dailyscan.html"),
     ("_link", None, "Setup Alert", "alerts.html"),
