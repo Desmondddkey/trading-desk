@@ -74,6 +74,12 @@ html[data-theme="light"] .nxt-top{background:rgba(246,248,251,.95)}
   grid-template-columns:repeat(4,minmax(0,1fr));
   background:rgba(8,13,26,.97);backdrop-filter:blur(12px);
   border-top:1px solid rgba(148,163,184,.25)}
+@media(min-width:768px){
+  .nxt{max-width:1024px;padding:0 8px 96px}
+  .nxt-tabs{max-width:1024px}
+  .nxt-tabs a,.nxt-tabs button{font-size:14px;min-height:60px;gap:4px}
+  .nxt-block h3{font-size:15.5px}
+}
 @media(max-width:420px){.nxt-vd{font-size:24px}.nxt-lamp{font-size:38px}
   .nxt-tabs a,.nxt-tabs button{font-size:12px}}
 html[data-theme="light"] .nxt-tabs{background:rgba(246,248,251,.97)}
@@ -474,6 +480,11 @@ def build():
              '<p class="nxt-note">連蝕 2 單 → 當日停手；10:30 ET 後一律收工。'
              '關鍵球 0.5%（≤0.6%）、非關鍵球 0.2% 探路。</p></div>')
 
+    try:
+        import weekly_block as _wb
+        P.append(_wb.block())
+    except Exception:                                         # noqa: BLE001
+        pass
     P.append(_tv_block())
     P.append(f'<div class="nxt-block"><h3>關鍵球 A+｜{len(ks)} 隻</h3>')
     if ks:

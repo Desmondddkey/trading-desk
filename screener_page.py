@@ -316,7 +316,7 @@ def build(snap=None):
         f'｜掃描 {str(d.get("scan_generated") or "")[:10] or "—"}'
         f'｜RS = 本池百分位（基準 SPY）</span></div>')
 
-    presets = ["全部", "A+ 候選", "Weekly Scan", "關鍵球", "AVWAP52 重疊", "iain 6", "領導", "近突破", "回調", "收縮", "新高", "RS新高"]
+    presets = ["Weekly Scan", "全部", "A+ 候選", "關鍵球", "AVWAP52 重疊", "iain 6", "領導", "近突破", "回調", "收縮", "新高", "RS新高"]
     pbtn = "".join(
         f'<button class="scr-btn{" on" if p == "全部" else ""}" data-p="{p}">{p}</button>'
         for p in presets)
@@ -340,7 +340,6 @@ def build(snap=None):
     except (OSError, ValueError):
         _ws_n = 0
     ws_label = f'⭐ Weekly Scan {_ws_n}' 
-    body.append(_ws_block())
     body.append(f'<div class="scr-tools">{pbtn}{dsel}'
                 '<div class="scr-f"><label for="fAcct">帳戶淨值</label>'
                 '<input id="fAcct" type="number" step="1000" value="20000" style="min-width:92px"></div>'
