@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""fatpitch_page.py — 肥球掃描頁（J Law 式單一事件錯價）
+"""fatpitch_page.py — A+ 機會掃描頁（J Law 式單一事件錯價）
 
 顯示：① 系統性風險閘門 ② 今日掃描全部標的（含唔合格原因）
      ③ 回測統計（誠實標示未證實）
@@ -39,7 +39,7 @@ def render_html() -> str:
     passed = [r for r in rows if r.get("pass")]
 
     P = []
-    P.append('<h2>🎯 肥球掃描 <small>J Law：等一個賠率明顯站在我這邊的機會</small></h2>')
+    P.append('<h2>🎯 A+ 機會掃描 <small>Jeff Sun：只做 A+，唔做次一級機會</small></h2>')
 
     # ① 閘門
     gtxt = "✅ 可以搵肥球" if gate else "🛑 系統性風險 → 今日唔做"

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""wave_page.py — 肥波總覽（大市 → 板塊 → RS → setup 漏斗 + 每日／每週可視化）"""
+"""wave_page.py — 大市 → 行業 → 個股（大市 → 板塊 → RS → setup 漏斗 + 每日／每週可視化）"""
 from __future__ import annotations
 
 import html as _h
@@ -50,7 +50,7 @@ def _spark(vals, w=260, h=46):
 
 def render_html() -> str:
     L = _load_ledger()
-    P = ['<h2>🌊 肥波總覽 <small>大市 → 板塊 → RS → 設置</small></h2>']
+    P = ['<h2>🌊 大市 → 行業 → 個股 <small>大市 → 板塊 → RS → 設置</small></h2>']
     if not L:
         return "".join(P) + '<div class="dim">DATA_UNAVAILABLE：wave_ledger.jsonl 未有資料</div>'
     last = L[-1]

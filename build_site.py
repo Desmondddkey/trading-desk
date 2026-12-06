@@ -1143,7 +1143,6 @@ SIDEBAR_LINKS = [
     ("_link", None, "Daily Scan", "dailyscan.html"),
     ("_link", None, "Setup Alert", "alerts.html"),
     ("_link", None, "RS Leader", "leaders.html"),
-    ("_link", None, "PEG 清單", "peg.html"),
     ("_link", None, "RS 新高領先股", "rsnewhigh.html"),
     ("_link", None, "RS Before Price", "rsbeforeprice.html"),
     ("_link", None, "RS Pullback", "cm.html"),
@@ -1151,8 +1150,8 @@ SIDEBAR_LINKS = [
     # ── 其餘（維持原本相對次序）──
     ("_link", None, "RS Daily Scan", "rsscan.html"),
     # ★ 2026-11-12：沙灘球／GTO／HTF 已併入 Stock Screener 嘅 tag，導航收起（檔案保留）
-    ("_link", None, "肥球掃描（J Law）", "fatpitch.html"),
-    ("_link", None, "肥波總覽", "wave.html"),
+    ("_link", None, "A+ 機會掃描（Jeff Sun）", "fatpitch.html"),
+    ("_link", None, "大市 → 行業 → 個股", "wave.html"),
     ("_link", None, "Tight Range", "tightscan.html"),
     ("_link", None, "The Plan", "setups.html"),
     ("_link", None, "財報日曆", "earningscal.html"),

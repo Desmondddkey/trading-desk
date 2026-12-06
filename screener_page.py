@@ -163,6 +163,9 @@ JS = r"""
     '近突破':    {fRs:'',fAtrx:'4',fTight:'',fD52:'-2',fDvol:'30',fTag:''},
     '回調':      {fRs:'75',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'回調'},
     '收縮':      {fRs:'70',fAtrx:'',fTight:'45',fD52:'-15',fDvol:'',fTag:''},
+    'Tight Range':{fRs:'',fAtrx:'',fTight:'60',fD52:'',fDvol:'',fTag:''},
+    'PEG':       {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'PEG'},
+    'YOYO Ball': {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'YOYO'},
     '新高':      {fRs:'',fAtrx:'',fTight:'',fD52:'-1',fDvol:'',fTag:'新高'},
     'RS新高':    {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'RS新高'},
     'iain 6':    {fRs:'80',fAtrx:'10',fTight:'',fD52:'-3',fDvol:'50',fTag:'IAIN6'},
@@ -326,7 +329,7 @@ def build(snap=None):
         f'｜掃描 {str(d.get("scan_generated") or "")[:10] or "—"}'
         f'｜RS = 本池百分位（基準 SPY）</span></div>')
 
-    presets = ["Weekly Scan", "全部", "A+ 候選", "關鍵球", "AVWAP52 重疊", "iain 6", "領導", "近突破", "回調", "收縮", "新高", "RS新高"]
+    presets = ["Weekly Scan", "全部", "A+ 候選", "關鍵球", "AVWAP52 重疊", "iain 6", "領導", "近突破", "回調", "收縮", "Tight Range", "PEG", "YOYO Ball", "新高", "RS新高"]
     pbtn = "".join(
         f'<button class="scr-btn{" on" if p == "全部" else ""}" data-p="{p}">{p}</button>'
         for p in presets)
@@ -378,7 +381,7 @@ def build(snap=None):
                 '<select id="fTag"><option value="">全部</option>'
                 '<option>領導</option><option>突破</option><option>回調</option>'
                 '<option>收縮</option><option>新高</option><option>RS新高</option>'
-                '<option>IB</option><option>IB2</option><option>META</option><option>JLAW</option></select></div>')
+                '<option>IB</option><option>IB2</option><option>PEG</option><option>YOYO</option><option>META</option><option>JLAW</option></select></div>')
     body.append('<div class="scr-f"><label for="fAvw">52W AVWAP</label>'
                 '<select id="fAvw"><option value="">全部</option>'
                 '<option>重疊</option><option>在上</option><option>在下</option></select></div>')

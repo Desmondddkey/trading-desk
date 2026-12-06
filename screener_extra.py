@@ -210,6 +210,57 @@ def _ind_rs_map() -> dict:
     return _IND_RS
 
 
+
+def _peg_members():
+    """PEG 清單（peg_page 同一份季度凍結名單，唔另設一套）。"""
+    try:
+        with io.open(os.path.join(DATA, "peg_quarter.json"), encoding="utf-8") as f:
+            return set(json.load(f).get("members") or [])
+    except (OSError, ValueError):
+        return set()
+
+
+
+# ── YOYO Ball（2026-12-06 Desmond：加 setup 入 Scanner）──
+# 規則同 trading-os/yoyo_ball.py 一模一樣（MACD 6/20/9 柱轉向 + 9/21EMA 交叉
+# + 之前 20 日曾經過熱 2 ATR + RVOL ≥ 1.5），唔另設一套數。
+YOYO_FAST, YOYO_SLOW, YOYO_SIG, YOYO_EXT, YOYO_RVOL = 6, 20, 9, 2.0, 1.5
+
+
+def _yoyo(df, window=3):
+    """回傳 True = 最近 window 根日線出現過 YOYO 多頭訊號。"""
+    if df is None or len(df) < 80:
+        return False
+    c = df["Close"].astype(float)
+    if "Volume" not in df.columns:
+        return False
+    e9 = c.ewm(span=9, adjust=False).mean()
+    e21 = c.ewm(span=21, adjust=False).mean()
+    dif = c.ewm(span=YOYO_FAST, adjust=False).mean() - c.ewm(span=YOYO_SLOW, adjust=False).mean()
+    hist = dif - dif.ewm(span=YOYO_SIG, adjust=False).mean()
+    tr = (df["High"] - df["Low"]).astype(float)
+    atr = tr.rolling(14).mean()
+    ext = (c - e21) / atr.replace(0, float("nan"))
+    vol = df["Volume"].astype(float)
+    rv = vol / vol.rolling(50).mean()
+    hit = False
+    for k in range(1, window + 1):
+        i = len(c) - k
+        if i < 40:
+            break
+        if not (hist.iloc[i - 1] < 0 <= hist.iloc[i]):
+            continue
+        if not (e9.iloc[i] > e21.iloc[i]):
+            continue
+        if float(ext.iloc[max(0, i - 20):i].min()) > -YOYO_EXT:
+            continue
+        if float(rv.iloc[i] or 0) < YOYO_RVOL:
+            continue
+        hit = True
+        break
+    return hit
+
+
 def _tags(r, htf, bb):
     t = []
     rs, d52, tg, rv = r.get("rs"), r.get("d52w"), r.get("tight"), r.get("rvol")
@@ -231,6 +282,11 @@ def _tags(r, htf, bb):
         t.append("IB")
     if r.get("ib2"):
         t.append("IB2")
+    # ── 2026-12-06 Desmond：PEG 清單併入 Scanner（同一個 tag，preset 直接篩）──
+    if r.get("t") in _peg_members():
+        t.append("PEG")
+    if r.get("yoyo"):
+        t.append("YOYO")
     # 行業 RS 由 industry_rs 對落（唔係自己再算一套）
     _irs = _ind_rs_map().get((r.get("industry") or "").strip())
     if _irs is not None:
@@ -387,6 +443,7 @@ def main():
                                      and ll.iloc[-1] >= ll.iloc[-2] >= ll.iloc[-3]) else 0
             except (KeyError, IndexError, ValueError):
                 pass
+        r["yoyo"] = _yoyo(db.get(r["t"]))
         r["tags"] = _tags(r, htf, bb)
 
     d["risk"] = {"stop_pct": STOP_PCT, "lod_max_atr": LOD_MAX_ATR}
@@ -442,6 +499,7 @@ def main():
         _rs_pct(hrows)
         for row in hrows:
             row.pop("perf_ohlc", None)
+            row["yoyo"] = _yoyo(db.get(row["t"]))
             row["tags"] = _tags(row, htf, bb)
         with io.open(os.path.join(HIST, f"{day}.json"), "w", encoding="utf-8") as f:
             json.dump({"as_of": day, "n": len(hrows), "rows": hrows},
