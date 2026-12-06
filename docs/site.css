@@ -502,8 +502,12 @@ html[data-theme="light"] small,html[data-theme="light"] .crumb{color:#6B6A63}
   height:auto;display:block;border-radius:8px;background:#fff;padding:8px;
   border:1px solid var(--hair)}
 code,pre{font-size:12px}
+@media(max-width:900px){
+  /* ☰ 浮喺左上角，內容要讓開，否則頁標題第一行被遮 */
+  .wrap{padding-top:54px}
+}
 @media(max-width:700px){
-  .wrap{padding:12px 10px 40px}
+  .wrap{padding:54px 10px 40px}
   .card>.body{padding:0}
   .card>h2{padding:9px 11px;font-size:12.5px}
   h3{font-size:13.5px;margin:14px 0 6px}
