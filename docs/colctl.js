@@ -126,8 +126,41 @@
     });
   }
 
+  function makeBar(tbl) {
+    var bar = document.createElement('div');
+    bar.className = 'colctl-bar';
+    bar.style.cssText = 'display:flex;gap:6px;align-items:center;margin:0 0 6px;font-size:11px';
+    var tip = document.createElement('span');
+    tip.textContent = '欄位：按住欄頭拖動可移動；右鍵改欄；＋還原隱藏欄';
+    tip.style.cssText = 'opacity:.55;margin-right:auto';
+    function mk(label, fn) {
+      var b = document.createElement('button');
+      b.textContent = label;
+      b.style.cssText = 'appearance:none;background:rgba(148,163,184,.12);border:1px solid '
+        + 'rgba(148,163,184,.3);border-radius:6px;padding:2px 9px;font-size:11px;'
+        + 'color:inherit;cursor:pointer;font-family:inherit';
+      b.onclick = fn;
+      return b;
+    }
+    var save = mk('SAVE 排位', function () {
+      persistOrder(tbl);
+      var st = load(tbl); save(tbl, st);
+      save.textContent = '✓ 已存';
+      setTimeout(function () { save.textContent = 'SAVE 排位'; }, 1400);
+    });
+    var reset = mk('↺ 還原', function () {
+      try { localStorage.removeItem(STORE + (tbl.dataset.colctl || 't')); } catch (e) {}
+      location.reload();
+    });
+    bar.appendChild(tip);
+    bar.appendChild(save);
+    bar.appendChild(reset);
+    tbl.parentNode.insertBefore(bar, tbl);
+  }
+
   function init(tbl) {
     ensureAddBtn(tbl);
+    makeBar(tbl);
     var row = tbl.tHead.rows[0];
     var ths = [].slice.call(row.children).filter(function (th) { return !th.classList.contains('coladd'); });
     ths.forEach(function (th) {

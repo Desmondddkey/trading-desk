@@ -41,6 +41,11 @@ CSS = """
 .wl-rs70{color:#22c55e;font-weight:700}
 .wl-d52neg{color:#ef4444}
 .wl-legend{font-size:10.5px;opacity:.55}
+.wl-presets{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 12px}
+.wl-p{appearance:none;background:rgba(148,163,184,.10);border:1px solid rgba(148,163,184,.30);
+  border-radius:6px;padding:3px 8px;font-size:11.5px;color:inherit;cursor:pointer;font-family:inherit}
+.wl-p.on{background:rgba(220,38,38,.14);border-color:#dc2626;font-weight:700}
+.wl-gsep{font-size:11px;opacity:.55;margin:0 4px 0 8px;align-self:center}
 """
 
 JS = r"""
@@ -50,16 +55,74 @@ JS = r"""
   var root=document.getElementById('wlRoot');
   var head=document.getElementById('wlMeta');
   var grid=document.getElementById('wlGrid');
-  if(!list.length){
-    grid.innerHTML='<div class="wl-empty">未收到股票。返去 <a href="screener.html">Stock Screener</a> 揀完再撳「📊 Stock Wall」。</div>';
-    return;
-  }
-  if(list.length>60) list=list.slice(0,60);
+  // preset：同 Stock Screener 一致（數值門檻＋tag），預設 All
+  var PR={
+    'All':{},
+    'A+ 候選':{rs:80,ax:4,tg:40,d52:-15},
+    '關鍵球':{rs:90,ax:4,tg:45,d52:-10},
+    '領導':{tag:'領導'}, '新高':{tag:'新高'}, 'RS新高':{tag:'RS新高'},
+    '近突破':{ax:4,d52:-2}, '回調':{tag:'回調'},
+    '收縮':{rs:70,tg:45,d52:-15}, 'Tight Range':{tg:60},
+    'PEG':{tag:'PEG'}, 'YOYO Ball':{tag:'YOYO'}, 'JS Week':{tag:'JS Week'},
+    'Weekly Scan':{tag:'__ws'},
+    'Launchpad':{tag:'Launchpad'}, 'Launchpad Reclaim':{tag:'Launchpad Reclaim'},
+    'Launchpad Shakeout':{tag:'Launchpad Shakeout'},
+    'TSF Uptrend':{tag:'TSF Uptrend'}, 'Jona Momentum':{tag:'Jona Momentum'},
+    'TSF Liquid Leaders':{tag:'TSF Liquid Leaders'},
+    'EMA21 Pullback':{tag:'EMA21 Pullback'}, 'EMA8 Pullback':{tag:'EMA8 Pullback'},
+    'Base Builder':{tag:'Base Builder'}, 'High Tight Flag':{tag:'High Tight Flag'},
+    'TSF Tightness':{tag:'TSF Tightness'}, '52w High Breakout':{tag:'52w High Breakout'},
+    'Daily Gappers':{tag:'Daily Gappers'}, 'Daily Strength':{tag:'Daily Strength'},
+    '6-Day Velocity':{tag:'6-Day Velocity'},
+    'HVE Watchlist':{tag:'HVE Watchlist'}, 'HV Watchlist':{tag:'HV Watchlist'}
+  };
+  var RS_LEADER=['領導','新高','RS新高','TSF Uptrend','Jona Momentum','TSF Liquid Leaders',
+                 '52w High Breakout','Base Builder','High Tight Flag'];
+  var ORDER=['All'].concat(Object.keys(PR).filter(function(k){return k!=='All'&&RS_LEADER.indexOf(k)<0;}))
+                        .concat(RS_LEADER);
+  var cur=q.get('p')||'All';
+  if(cur==='全部') cur='All';
   var ver=q.get('v')||'';
   fetch('wall_series.json'+(ver?('?v='+ver):''),{cache:'no-store'})
    .then(function(r){return r.json()})
    .then(function(d){
      var T=d.tickers||{}, bars=d.bars||45, out=[];
+     // ── preset bar ──
+     var bar=document.getElementById('wlP');
+     var mk=function(k,label){
+       var b=document.createElement('button');
+       b.className='wl-p'+(k===cur?' on':''); b.dataset.p=k; b.textContent=label||k;
+       b.onclick=function(){
+         cur=k;
+         bar.querySelectorAll('.wl-p').forEach(function(x){x.classList.toggle('on',x===b);});
+         render();
+       };
+       return b;
+     };
+     bar.appendChild(mk('All'));
+     ORDER.forEach(function(k){
+       if(k==='All') return;
+       if(RS_LEADER.indexOf(k)===0) return;
+       if(k==='領導'){
+         var sp=document.createElement('span'); sp.className='wl-gsep'; sp.textContent='RS Leader';
+         bar.appendChild(sp);
+       }
+       if(k==='A+ 候選'){
+         var sp2=document.createElement('span'); sp2.className='wl-gsep'; sp2.textContent='Setup';
+         bar.appendChild(sp2);
+       }
+       bar.appendChild(mk(k));
+     });
+     function ok(o,k){
+       var p=PR[k]||{};
+       if(p.tag){ if((o.tags||[]).indexOf(p.tag)<0) return false; }
+       if(p.rs!=null && !((o.rs||0)>=p.rs)) return false;
+       if(p.ax!=null && !(o.ax!=null && o.ax>=0 && o.ax<=p.ax)) return false;
+       if(p.tg!=null && !((o.tg||0)>=p.tg)) return false;
+       if(p.d52!=null && !(o.d52!=null && o.d52>=p.d52)) return false;
+       return true;
+     }
+     function render(){
      var EMA=[10,20];
      // 等級（同 budget_gate 嘅 A+ 條件一致；門檻寫喺畫面，讀者可以自己覆核）
      function grade(o){
@@ -221,6 +284,7 @@ def build():
         '<span class="wl-legend">EXT ≤4 綠＝未過熱（綠唔等於好，負數＝跌穿 50MA）／'
         '&gt;4 紅＝過熱</span>'
         '<a class="wl-back" href="screener.html">← 返 Stock Screener</a></div>',
+        '<div class="wl-presets" id="wlP"></div>',
         '<div class="wl-grid" id="wlGrid"></div>',
         '</div>',
         f"<script>{JS}</script>",

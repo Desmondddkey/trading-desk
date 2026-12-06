@@ -470,6 +470,7 @@ def main():
             "chg": r.get("chg1d"), "atr": r.get("atr_pct"), "adr": r.get("adr"),
             "rs": r.get("rs"), "ax": r.get("atrx"), "tg": r.get("tight"),
             "d52": r.get("d52w"), "p": r.get("pivot"), "st": r.get("stop"),
+            "tags": r.get("tags") or [],
             "k": _enc(df),
             "s50": _wx[0], "nb": _wx[1], "x6": _wx[2],
         }

@@ -73,6 +73,8 @@ th[draggable]{cursor:grab}
 .scr-gsep{font-size:11px;opacity:.55;margin:0 4px 0 8px;align-self:center}
 .scr-tbl.num td.scr-tags .scr-tag{display:none}
 .scr-tbl.num td.scr-tags::before{content:attr(data-n);font-weight:800}
+.scr-up{color:#16a34a}
+.scr-dn{color:#dc2626}
 .scr-note{font-size:10.5px;line-height:1.7;opacity:.6;margin:10px 0 0;max-width:900px}
 html[data-theme="light"] .scr-tbl th{background:#f6f8fb!important}
 /* 手機隱藏欄由 build 時按【欄名】計 index（見 _hide_css），唔再寫死位置 */
@@ -260,6 +262,37 @@ def _n(v, d=1, plus=False):
     return (f"{f:+.{d}f}" if plus else f"{f:.{d}f}")
 
 
+def _ext_cls(v):
+    """EXT：>7.5 紅（過熱），≤4 綠（可入場範圍），其餘中性。"""
+    if v is None:
+        return ""
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return ""
+    if f != f:
+        return ""
+    if f > 7.5:
+        return "scr-dn"
+    if f <= 4:
+        return "scr-up"
+    return ""
+
+
+def _pct(v, d=1):
+    """回傳 (數值字串, class)：正數綠色、負數紅色，唔顯示 +，加 %。"""
+    if v is None or v == "":
+        return "—", ""
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return "—", ""
+    if f != f:
+        return "—", ""
+    cls = "scr-up" if f > 0 else ("scr-dn" if f < 0 else "")
+    return f"{f:.{d}f}%", cls
+
+
 def _cls(v):
     if v is None:
         return ""
@@ -397,7 +430,7 @@ def build(snap=None):
                 '<div class="scr-f"><label for="fAcct">帳戶淨值</label>'
                 '<input id="fAcct" type="number" step="1000" value="30000" style="min-width:92px"></div>'
                 '<button class="scr-btn" id="scrHide" title="收起／展開上面嘅篩選條件">Hide ▴</button>'
-                '<button class="scr-btn" id="scrNum" title="訊號由文字轉做數字（越多 = 疊加優勢越多）">訊號 #</button>'
+                '<button class="scr-btn" id="scrNum" title="預設顯示 EDGE 數字；撳一下轉文字標籤" class="scr-btn on">EDGE</button>'
                 '<button class="scr-btn" id="scrWall" title="圖表牆：把現時篩選結果排成圖表（最多 60 隻）"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" style="vertical-align:-2px"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg></button>'
                 '<span class="scr-count" id="scrCount"></span></div>')
 
@@ -444,7 +477,7 @@ def build(snap=None):
         ("距52高", "（價 ÷ 52週最高 − 1）× 100"),
         ("止蝕", "3% 係上限；10 日低點更緊（距入場 <0.60 ATR）就用 LOD — 同 daily_plan.stop_plan 同一條規則"),
         ("股數", "min(帳戶 × 0.5% ÷ (價 − 止蝕), 帳戶 × 33% ÷ 價)；帳戶喺頁頂可改"),
-        ("訊號", "領導 RS≥90 且距52高≥−10｜新高 距52高≥−0.5｜突破 距20日高≥−0.3 且 RVOL≥1.5｜回調 距21EMA ±0.5 且 RS≥75 且喺50MA上｜收縮 TIGHT≥70 且距52高≥−12｜RS新高 RS line 距自己52週高≤0.5%"),
+        ("EDGE", "訊號數量＝幾個獨立優勢疊加（越多理論上勝率越高）。撳「EDGE」鍵切換文字標籤。領導 RS≥90 且距52高≥−10｜新高 距52高≥−0.5｜突破 距20日高≥−0.3 且 RVOL≥1.5｜回調 距21EMA ±0.5 且 RS≥75 且喺50MA上｜收縮 TIGHT≥70 且距52高≥−12｜RS新高 RS line 距自己52週高≤0.5%"),
         ("AVWAP52", "由 52 週最高價當日 anchor 起計嘅成交量加權平均價；距線以 ATR 表示。重疊＝|距| ≤0.5 ATR（可執行入場區）、在上＝已重奪、在下＝未收復（The Setup Factory）"),
     ]
     SM_HIDE = {"1D", "1W", "1M", "3M"}
@@ -457,7 +490,7 @@ def build(snap=None):
     th = "".join(f'<th title="{t}">{h}</th>' for h, t in heads)
 
     rows = sorted(rows, key=lambda r: -(r.get("rs") if r.get("rs") is not None else -1))
-    body.append('<div class="scr-wrap"><table class="scr-tbl" data-colctl="1" data-ownscroll="1"><thead><tr>' + th + '</tr></thead><tbody>')
+    body.append('<div class="scr-wrap"><table class="scr-tbl num" data-colctl="1" data-ownscroll="1"><thead><tr>' + th + '</tr></thead><tbody>')
     for r in rows:
         perf = r.get("perf") or {}
         tags = r.get("tags") or []
@@ -482,12 +515,12 @@ def build(snap=None):
             f' target="_blank" rel="noopener" data-sym="{r["t"]}">{r["t"]}</a></td>'
             f'<td class="scr-ind{(r.get("indrs") or -1) >= 80 and " hot-ind" or ""}"'
             f' data-txt="{ind}">{ind_s}</td>'
-            f'<td>{_n(r.get("atrx"), 2)}</td>'
+            f'<td class="{_ext_cls(r.get("atrx"))}">{_n(r.get("atrx"), 2)}</td>'
             f'<td>{_n(r.get("rvol"), 1)}×</td>'
-            f'<td class="{_cls(r.get("chg1d"))}">{_n(r.get("chg1d"), 1, True)}</td>'
-            f'<td class="{_cls(perf.get("1w"))}">{_n(perf.get("1w"), 1, True)}</td>'
-            f'<td class="{_cls(perf.get("1m"))}">{_n(perf.get("1m"), 1, True)}</td>'
-            f'<td class="{_cls(perf.get("3m"))}">{_n(perf.get("3m"), 1, True)}</td>'
+            f'<td class="{_pct(r.get("chg1d"))[1]}">{_pct(r.get("chg1d"))[0]}</td>'
+            f'<td class="{_pct(perf.get("1w"))[1]}">{_pct(perf.get("1w"))[0]}</td>'
+            f'<td class="{_pct(perf.get("1m"))[1]}">{_pct(perf.get("1m"))[0]}</td>'
+            f'<td class="{_pct(perf.get("3m"))[1]}">{_pct(perf.get("3m"))[0]}</td>'
             f'<td>{_n(r.get("atr_pct"), 1)}</td>'
             f'<td>{_tight_cell(r.get("tight"))}</td>'
             f'<td>{_n(r.get("d21"), 2)}</td>'
