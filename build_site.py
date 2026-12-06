@@ -2442,10 +2442,8 @@ def build():
 
     # ── ★ 2026-11-16 PEG 清單（iain：每季最強名單，等 9/21EMA 回調）──
     try:
-        import peg_page as _pg
-        _pgt, _pgb = _pg.build()
-        pages["peg"] = (_pgt, _pgb, base)
-        log(f"✓ peg.html ({len(_pgb)//1024} KB)")
+        # 2026-12-06 Desmond：PEG 已併入 Stock Screener 嘅 PEG preset → 停產
+        pass
     except Exception as _e_pg:                              # noqa: BLE001
         log(f"⚠ PEG 清單失敗：{type(_e_pg).__name__}: {_e_pg}")
 
@@ -2658,10 +2656,8 @@ def build():
 
     # ── RS Leader 位置圖（Desmond 2026-10-19：加日期選取器）──
     try:
-        import leadermap as _lm
-        _title, _body = _lm.build()
-        pages["leadermap"] = (_title, _body, base)
-        log(f"✓ leadermap.html ({len(_body)//1024} KB)")
+        # 2026-12-06 Desmond：RS Leader 位置圖已移除
+        pass
     except Exception as _e7:                                 # noqa: BLE001
         log(f"⚠ RS Leader 位置圖失敗：{type(_e7).__name__}: {_e7}")
 
