@@ -119,7 +119,8 @@ def build():
         body.append(
             f'<tr><td class="mv-v">{i}</td>'
             f'<td><span class="mv-tk">{r["t"]}</span> {etf}'
-            f'<span class="mv-nm">{r.get("name","")}</span></td>'
+            f'<span class="mv-nm">{r.get("name","")}</span>'
+            f'<span class="mv-ind">{r.get("industry") or r.get("sector") or "—"}</span></td>'
             f'<td class="mv-v mv-up">+{_n(r.get("chg"),2)}%</td>'
             f'<td class="mv-v">${r.get("dvol_m",0)}M</td>'
             f'<td class="mv-v" data-l="RS">{_n(r.get("rs"),0)}</td>'

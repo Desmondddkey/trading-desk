@@ -166,6 +166,7 @@ JS = r"""
     'Tight Range':{fRs:'',fAtrx:'',fTight:'60',fD52:'',fDvol:'',fTag:''},
     'PEG':       {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'PEG'},
     'YOYO Ball': {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'YOYO'},
+    'JS Week':   {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'JS Week'},
     'Launchpad': {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'Launchpad'},
     'Launchpad Reclaim': {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'Launchpad Reclaim'},
     'Launchpad Shakeout': {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'Launchpad Shakeout'},
@@ -346,7 +347,7 @@ def build(snap=None):
         f'｜掃描 {str(d.get("scan_generated") or "")[:10] or "—"}'
         f'｜RS = 本池百分位（基準 SPY）</span></div>')
 
-    presets = ["Weekly Scan", "全部", "A+ 候選", "關鍵球", "AVWAP52 重疊", "iain 6", "領導", "近突破", "回調", "收縮", "Tight Range", "PEG", "YOYO Ball"] + ['Launchpad', 'Launchpad Reclaim', 'Launchpad Shakeout', 'TSF Uptrend', 'Jona Momentum', 'TSF Liquid Leaders', 'EMA21 Pullback', 'EMA8 Pullback', 'Base Builder', 'High Tight Flag', 'TSF Tightness', '52w High Breakout', 'Daily Gappers', 'Daily Strength', '6-Day Velocity', 'HVE Watchlist', 'HV Watchlist'] + ["新高", "RS新高"]
+    presets = ["Weekly Scan", "全部", "A+ 候選", "關鍵球", "AVWAP52 重疊", "iain 6", "領導", "近突破", "回調", "收縮", "Tight Range", "PEG", "YOYO Ball", "JS Week"] + ['Launchpad', 'Launchpad Reclaim', 'Launchpad Shakeout', 'TSF Uptrend', 'Jona Momentum', 'TSF Liquid Leaders', 'EMA21 Pullback', 'EMA8 Pullback', 'Base Builder', 'High Tight Flag', 'TSF Tightness', '52w High Breakout', 'Daily Gappers', 'Daily Strength', '6-Day Velocity', 'HVE Watchlist', 'HV Watchlist'] + ["新高", "RS新高"]
     pbtn = "".join(
         f'<button class="scr-btn{" on" if p == "全部" else ""}" data-p="{p}">{p}</button>'
         for p in presets)
@@ -398,7 +399,7 @@ def build(snap=None):
                 '<select id="fTag"><option value="">全部</option>'
                 '<option>領導</option><option>突破</option><option>回調</option>'
                 '<option>收縮</option><option>新高</option><option>RS新高</option>'
-                '<option>IB</option><option>IB2</option><option>PEG</option><option>YOYO</option><option>Launchpad</option><option>Launchpad Reclaim</option><option>Launchpad Shakeout</option><option>TSF Uptrend</option><option>Jona Momentum</option><option>TSF Liquid Leaders</option><option>EMA21 Pullback</option><option>EMA8 Pullback</option><option>Base Builder</option><option>High Tight Flag</option><option>TSF Tightness</option><option>52w High Breakout</option><option>Daily Gappers</option><option>Daily Strength</option><option>6-Day Velocity</option><option>HVE Watchlist</option><option>HV Watchlist</option><option>META</option><option>JLAW</option></select></div>')
+                '<option>IB</option><option>IB2</option><option>PEG</option><option>YOYO</option><option>JS Week</option><option>Launchpad</option><option>Launchpad Reclaim</option><option>Launchpad Shakeout</option><option>TSF Uptrend</option><option>Jona Momentum</option><option>TSF Liquid Leaders</option><option>EMA21 Pullback</option><option>EMA8 Pullback</option><option>Base Builder</option><option>High Tight Flag</option><option>TSF Tightness</option><option>52w High Breakout</option><option>Daily Gappers</option><option>Daily Strength</option><option>6-Day Velocity</option><option>HVE Watchlist</option><option>HV Watchlist</option><option>META</option><option>JLAW</option></select></div>')
     body.append('<div class="scr-f"><label for="fAvw">52W AVWAP</label>'
                 '<select id="fAvw"><option value="">全部</option>'
                 '<option>重疊</option><option>在上</option><option>在下</option></select></div>')

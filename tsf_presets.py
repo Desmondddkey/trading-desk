@@ -137,6 +137,16 @@ def tags(df: pd.DataFrame, dvol_m: float | None = None) -> list[str]:
         if len(c) > 6 and (px / float(c.iloc[-6]) - 1) * 100 >= 20:
             t.append("6-Day Velocity")
 
+        # ── 17 JS Week（Desmond 2026-12-06，來自 finviz 篩選）
+        #   ta_sma20_pa + ta_sma50_pa + ta_sma200_pa：價高過 20／50／200 SMA
+        #   tad_0_sma:10 + abv 1：價高過 SMA10 至少 1%
+        if len(c) >= 210:
+            s20v = float(_sma(c, 20).iloc[-1])
+            s200v = float(_sma(c, 200).iloc[-1])
+            if (px > s20v and px > s50v and px > s200v
+                    and s10v > 0 and px >= s10v * 1.01):
+                t.append("JS Week")
+
         # ── 16 HVE / HV Watchlist：成交量係歷史最高（HVE）或 250 日最高（HV）──
         if len(v.dropna()) > 30:
             last2 = v.iloc[-2:]
