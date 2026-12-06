@@ -70,6 +70,9 @@ CSS = """
 .ws-c i{font-style:normal;opacity:.55;font-size:10.5px;margin-left:2px}
 .coladd{cursor:pointer;color:#2563eb;font-weight:700;text-align:center}
 th[draggable]{cursor:grab}
+.scr-gsep{font-size:11px;opacity:.55;margin:0 4px 0 8px;align-self:center}
+.scr-tbl.num td.scr-tags .scr-tag{display:none}
+.scr-tbl.num td.scr-tags::before{content:attr(data-n);font-weight:800}
 .scr-note{font-size:10.5px;line-height:1.7;opacity:.6;margin:10px 0 0;max-width:900px}
 html[data-theme="light"] .scr-tbl th{background:#f6f8fb!important}
 /* 手機隱藏欄由 build 時按【欄名】計 index（見 _hide_css），唔再寫死位置 */
@@ -119,8 +122,8 @@ JS = r"""
     shares();
   }
   function shares(){
-    var acct=parseFloat(($('fAcct').value||'20000'));
-    if(isNaN(acct)||acct<=0) acct=20000;
+    var acct=parseFloat(($('fAcct').value||'30000'));
+    if(isNaN(acct)||acct<=0) acct=30000;
     for(var i=0;i<rows.length;i++){
       var r=rows[i], cell=r.querySelector('td.sh');
       if(!cell) continue;
@@ -145,17 +148,29 @@ JS = r"""
       else{filt.setAttribute('hidden','');hideBtn.textContent='Hide ▴';}
     });
   }
+  var numBtn=$('scrNum');
+  if(numBtn){
+    numBtn.addEventListener('click',function(){
+      var t=document.querySelector('table.scr-tbl');
+      if(!t) return;
+      var on=t.classList.toggle('num');
+      numBtn.classList.toggle('on',on);
+    });
+  }
   var wallBtn=$('scrWall');
   if(wallBtn){wallBtn.addEventListener('click',function(){
     var list=[];
     for(var i=0;i<rows.length;i++){ if(rows[i].style.display!=='none') list.push(rows[i].dataset.t); }
     if(!list.length) return;
+    var cur=document.querySelector('.scr-presets .scr-btn.on, [data-p].on');
+    var pname=cur?cur.dataset.p:'';
     var url='screenwall.html?t='+encodeURIComponent(list.slice(0,60).join(','))
+            +'&p='+encodeURIComponent(pname)
             +'&v='+Date.now().toString(36);
     window.open(url,'_blank');
   });}
   var PRESETS={
-    '全部':      {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:''},
+    'All':       {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:''},
     'A+ 候選':   {fRs:'80',fAtrx:'4',fTight:'40',fD52:'-15',fDvol:'30',fTag:''},
     'Weekly Scan':{fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'',ws:1},
     '關鍵球':    {fRs:'90',fAtrx:'4',fTight:'45',fD52:'-10',fDvol:'',fTag:''},
@@ -347,10 +362,17 @@ def build(snap=None):
         f'｜掃描 {str(d.get("scan_generated") or "")[:10] or "—"}'
         f'｜RS = 本池百分位（基準 SPY）</span></div>')
 
-    presets = ["Weekly Scan", "全部", "A+ 候選", "關鍵球", "AVWAP52 重疊", "iain 6", "領導", "近突破", "回調", "收縮", "Tight Range", "PEG", "YOYO Ball", "JS Week"] + ['Launchpad', 'Launchpad Reclaim', 'Launchpad Shakeout', 'TSF Uptrend', 'Jona Momentum', 'TSF Liquid Leaders', 'EMA21 Pullback', 'EMA8 Pullback', 'Base Builder', 'High Tight Flag', 'TSF Tightness', '52w High Breakout', 'Daily Gappers', 'Daily Strength', '6-Day Velocity', 'HVE Watchlist', 'HV Watchlist'] + ["新高", "RS新高"]
-    pbtn = "".join(
-        f'<button class="scr-btn{" on" if p == "全部" else ""}" data-p="{p}">{p}</button>'
-        for p in presets)
+    presets = ["All", "Weekly Scan", "A+ 候選", "關鍵球", "AVWAP52 重疊", "iain 6", "領導", "近突破", "回調", "收縮", "Tight Range", "PEG", "YOYO Ball", "JS Week"] + ['Launchpad', 'Launchpad Reclaim', 'Launchpad Shakeout', 'TSF Uptrend', 'Jona Momentum', 'TSF Liquid Leaders', 'EMA21 Pullback', 'EMA8 Pullback', 'Base Builder', 'High Tight Flag', 'TSF Tightness', '52w High Breakout', 'Daily Gappers', 'Daily Strength', '6-Day Velocity', 'HVE Watchlist', 'HV Watchlist'] + ["新高", "RS新高"]
+    RS_LEADER = ["領導", "新高", "RS新高", "TSF Uptrend", "Jona Momentum",
+                 "TSF Liquid Leaders", "52w High Breakout", "Base Builder", "High Tight Flag"]
+    SETUP = [p for p in presets if p not in RS_LEADER and p != "All"]
+    _b = lambda p, on=False: (f'<button class="scr-btn{" on" if on else ""}"'
+                              f' data-p="{p}">{p}</button>')
+    pbtn = (_b("All", True)
+            + '<span class="scr-gsep">Setup</span>'
+            + "".join(_b(p) for p in SETUP)
+            + '<span class="scr-gsep">RS Leader</span>'
+            + "".join(_b(p) for p in RS_LEADER))
     days = _hist_days()
     cur = (d.get("as_of") or "")[:10]
     dsel = ""
@@ -373,9 +395,10 @@ def build(snap=None):
     ws_label = f'⭐ Weekly Scan {_ws_n}' 
     body.append(f'<div class="scr-tools">{pbtn}{dsel}'
                 '<div class="scr-f"><label for="fAcct">帳戶淨值</label>'
-                '<input id="fAcct" type="number" step="1000" value="20000" style="min-width:92px"></div>'
-                '<button class="scr-btn" id="scrWall" title="圖表牆：把現時篩選結果排成圖表（最多 60 隻）"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" style="vertical-align:-2px"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg></button>'
+                '<input id="fAcct" type="number" step="1000" value="30000" style="min-width:92px"></div>'
                 '<button class="scr-btn" id="scrHide" title="收起／展開上面嘅篩選條件">Hide ▴</button>'
+                '<button class="scr-btn" id="scrNum" title="訊號由文字轉做數字（越多 = 疊加優勢越多）">訊號 #</button>'
+                '<button class="scr-btn" id="scrWall" title="圖表牆：把現時篩選結果排成圖表（最多 60 隻）"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" style="vertical-align:-2px"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg></button>'
                 '<span class="scr-count" id="scrCount"></span></div>')
 
     def fld(fid, label, ph="", wide=False, typ="number", step="any"):
@@ -410,21 +433,21 @@ def build(snap=None):
     heads = [
         ("RS", "本池 RS 百分位 0–99（3/6/9/12 個月相對 SPY 加權）"),
         ("代號", "股票代號"), ("行業", "TradingView 行業"),
-        ("板塊RS", "該行業嘅 RS（0–100，同 industry_rs 同一把尺）"),
-        ("價", "最後收市價"), ("1D", "一日變動 %"),
+        ("EXT", "（價 − 50MA）÷ ATR14；≤4 可入場；>4 過熱"),
+        ("RVOL", "成交額相對 50 日平均（TradingView）"),
+        ("1D", "一日變動 %"),
         ("1W", "一週 %"), ("1M", "一個月 %"), ("3M", "三個月 %"),
-        ("ATR%", "ATR14 ÷ 價"), ("EXT", "（價 − 50MA）÷ ATR14；≤4 可入場"),
+        ("ATR%", "ATR14 ÷ 價"),
         ("TIGHT", "100 ×（1 − 10日箱 ÷ ATR50 ÷ 6）；本池中位約 25、≥45 已算收縮（同 tight_scan 同一條公式）"),
         ("距21EMA", "（價 − EMA21）÷ ATR14；0 = 貼住 21EMA"),
         ("距20日高", "（價 ÷ 20日最高 − 1）× 100；0 = 喺突破位"),
         ("距52高", "（價 ÷ 52週最高 − 1）× 100"),
-        ("RVOL", "成交額相對 50 日平均（TradingView）"),
         ("止蝕", "3% 係上限；10 日低點更緊（距入場 <0.60 ATR）就用 LOD — 同 daily_plan.stop_plan 同一條規則"),
         ("股數", "min(帳戶 × 0.5% ÷ (價 − 止蝕), 帳戶 × 33% ÷ 價)；帳戶喺頁頂可改"),
         ("訊號", "領導 RS≥90 且距52高≥−10｜新高 距52高≥−0.5｜突破 距20日高≥−0.3 且 RVOL≥1.5｜回調 距21EMA ±0.5 且 RS≥75 且喺50MA上｜收縮 TIGHT≥70 且距52高≥−12｜RS新高 RS line 距自己52週高≤0.5%"),
         ("AVWAP52", "由 52 週最高價當日 anchor 起計嘅成交量加權平均價；距線以 ATR 表示。重疊＝|距| ≤0.5 ATR（可執行入場區）、在上＝已重奪、在下＝未收復（The Setup Factory）"),
     ]
-    SM_HIDE = {"行業", "板塊RS", "價", "1D", "1W", "1M", "3M", "RVOL"}
+    SM_HIDE = {"1D", "1W", "1M", "3M"}
     _hide_idx = [i + 1 for i, (h, _t) in enumerate(heads) if h in SM_HIDE]
     _hide_css = ("@media (max-width:900px){"
                  + ",".join(f".scr-tbl th:nth-child({i}),.scr-tbl td:nth-child({i})"
@@ -459,22 +482,20 @@ def build(snap=None):
             f' target="_blank" rel="noopener" data-sym="{r["t"]}">{r["t"]}</a></td>'
             f'<td class="scr-ind{(r.get("indrs") or -1) >= 80 and " hot-ind" or ""}"'
             f' data-txt="{ind}">{ind_s}</td>'
-            f'<td>{_n(r.get("indrs"), 0)}</td>'
-            f'<td>{_n(r.get("close"), 2)}</td>'
+            f'<td>{_n(r.get("atrx"), 2)}</td>'
+            f'<td>{_n(r.get("rvol"), 1)}×</td>'
             f'<td class="{_cls(r.get("chg1d"))}">{_n(r.get("chg1d"), 1, True)}</td>'
             f'<td class="{_cls(perf.get("1w"))}">{_n(perf.get("1w"), 1, True)}</td>'
             f'<td class="{_cls(perf.get("1m"))}">{_n(perf.get("1m"), 1, True)}</td>'
             f'<td class="{_cls(perf.get("3m"))}">{_n(perf.get("3m"), 1, True)}</td>'
             f'<td>{_n(r.get("atr_pct"), 1)}</td>'
-            f'<td>{_n(r.get("atrx"), 2)}</td>'
             f'<td>{_tight_cell(r.get("tight"))}</td>'
             f'<td>{_n(r.get("d21"), 2)}</td>'
             f'<td>{_n(r.get("dist_pivot"), 1)}</td>'
             f'<td>{_n(d52, 1)}</td>'
-            f'<td>{_n(r.get("rvol"), 1)}×</td>'
             f'<td>{_n(r.get("stop"), 2)} <span style="opacity:.45;font-size:9.5px">{r.get("stop_kind") or ""}</span></td>'
             f'<td class="sh">—</td>'
-            f'<td>{tg}</td>'
+            f'<td class="scr-tags" data-n="{len(tags)}">{tg}</td>'
             f'<td data-v="{(r.get("_avw") or {}).get("d_atr") if (r.get("_avw") or {}).get("d_atr") is not None else ""}">{_avw_cell(r.get("_avw"))}</td></tr>')
     body.append('</tbody></table></div>')
 
