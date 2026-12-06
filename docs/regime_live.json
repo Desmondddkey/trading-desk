@@ -7,14 +7,14 @@
  "pos_pct": 50,
  "diff": "CHOP",
  "opp": "觀察：等待 breadth 或結構確認",
- "delta": 0,
+ "delta": null,
  "mmtw": 47.15,
  "mmtw_rising": false,
  "oversold": false,
  "mmfi": 39.69,
  "mmfi_n": 5087,
  "mmfi_asof": "2026-12-07",
- "delta_txt": "較昨日持平",
+ "delta_txt": "昨日資料建立中",
  "rows": [
   {
    "n": 1,
@@ -66,5 +66,5 @@
    "d": "12 月 +1.0%｜季節順風"
   }
  ],
- "updated": "00:00"
+ "updated": "00:20"
 }

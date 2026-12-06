@@ -33,7 +33,9 @@ CSS = """
 .wl-f{display:flex;gap:8px;flex-wrap:wrap;font-size:10px;opacity:.62;margin-top:2px;
   font-variant-numeric:tabular-nums}
 .wl-empty{font-size:12px;opacity:.7;padding:20px 0}
-.wl-card.aplus{border-color:#22c55e;box-shadow:0 0 0 1px rgba(34,197,94,.45)}
+.wl-fw{opacity:1;color:#fff;margin:2px 0 1px;font-size:10.5px}
+.wl-fw b{font-weight:700}
+.wl-card.aplus{border-color:rgba(148,163,184,.42);box-shadow:none}
 .wl-grade{font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:999px;
   border:1px solid currentColor;letter-spacing:.03em}
 .wl-g0{color:#22c55e}.wl-g1{color:#f5c542}
@@ -286,11 +288,11 @@ JS = r"""
          return h;
        })()+'</div>'
       +'<div class="wl-sub">'+(o.s||'')+(o.i?(' · '+o.i):'')+'</div>'
+      +'<div class="wl-f wl-fw"><span>RS <b>'+n(o.rs,0)+'</b></span>'
+      +'<span>EXT <b>'+extv+'</b></span>'
+      +'<span>TIGHT '+n(o.tg,0)+'</span><span>距52高 '+n(o.d52,1)+'%</span></div>'
       +'<div class="wl-num">收 '+n(o.c,2)+' <span class="'+cls+'">('+chg+')</span> · ATR% '+n(o.atr,1)+' · ADR% '+n(o.adr,1)+'</div>'
       +svg.join('')
-      +'<div class="wl-f"><span>RS <b class="'+(o.rs!==null&&o.rs>=70?'wl-rs70':'')+'" style="font-weight:700">'+n(o.rs,0)+'</b></span>'
-      +'<span>EXT <b class="'+extcls+'" style="font-weight:700">'+extv+'</b></span>'
-      +'<span>TIGHT '+n(o.tg,0)+'</span><span class="'+(o.d52!==null&&o.d52<0?'wl-d52neg':'')+'">距52高 '+n(o.d52,1)+'%</span></div>'
       +'</div>';
   }
 })();
