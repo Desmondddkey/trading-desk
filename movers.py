@@ -52,7 +52,7 @@ def _etf(name: str) -> bool:
 
 def top_movers() -> list[dict]:
     from tradingview_screener import Query, col
-    cols = ["name", "description", "close", "change", "average_volume_30d_calc", "type", "sector"]
+    cols = ["name", "description", "close", "change", "average_volume_30d_calc", "type", "sector", "industry"]
     q = (Query().set_markets("america").select(*cols)
          .where(col("type").isin(["stock", "fund"]), col("close") > MIN_PRICE)
          .order_by("change", ascending=False).limit(400))
@@ -71,10 +71,45 @@ def top_movers() -> list[dict]:
                     "name": name, "px": round(px, 2), "chg": round(chg, 2),
                     "dvol_m": round(dvol / 1e6),
                     "etf": bool(r.get("type") == "fund") or _etf(name),
-                    "sector": r.get("sector")})
+                    "sector": r.get("sector"),
+                    "industry": r.get("industry")})
         if len(out) >= TOP_N:
             break
     return out
+
+
+ZHCACHE = os.path.join(HERE, "data", "news_zh_cache.json")
+
+
+def _zh(text: str) -> str:
+    """英文標題 → 繁中（Google 免費端點），帶本地 cache 避免重複翻譯。"""
+    if not text:
+        return ""
+    try:
+        cache = json.load(io.open(ZHCACHE, encoding="utf-8"))
+    except (OSError, ValueError):
+        cache = {}
+    key = text[:120]
+    if key in cache:
+        return cache[key]
+    try:
+        import urllib.parse
+        url = ("https://translate.googleapis.com/translate_a/single"
+               "?client=gtx&sl=en&tl=zh-TW&dt=t&q=" + urllib.parse.quote(text))
+        raw = urllib.request.urlopen(urllib.request.Request(url, headers=UA),
+                                     timeout=12).read()
+        data = json.loads(raw)
+        zh = "".join(seg[0] for seg in (data[0] or [])).strip()
+    except Exception:                                          # noqa: BLE001
+        return ""
+    if zh:
+        cache[key] = zh
+        try:
+            io.open(ZHCACHE, "w", encoding="utf-8").write(
+                json.dumps(cache, ensure_ascii=False))
+        except OSError:
+            pass
+    return zh
 
 
 def news(t: str) -> list[dict]:
@@ -92,6 +127,7 @@ def news(t: str) -> list[dict]:
         if not title:
             continue
         items.append({"title": title[:220],
+                      "title_zh": _zh(title)[:220],
                       "link": (it.findtext("link") or "").strip(),
                       "at": (it.findtext("pubDate") or "").strip()[:22]})
     return items
@@ -109,6 +145,7 @@ def main() -> int:
         m["ext"] = r.get("atrx")
         m["d52"] = r.get("d52w")
         m["in_pool"] = bool(r)
+        m["industry"] = m.get("industry") or r.get("industry") or m.get("sector") or "—"
         m["news"] = news(m["t"])
         # A+ 同 Scanner 同一條式
         m["aplus"] = bool(

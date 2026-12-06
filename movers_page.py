@@ -26,9 +26,10 @@ CSS = """
 .mv-up{color:#16a34a;font-weight:700}
 .mv-tk{font-weight:800}
 .mv-nm{opacity:.55;font-size:11.5px;display:block}
+.mv-ind{opacity:.45;font-size:11px;display:block;margin-top:1px}
 .mv-etf{font-size:10.5px;padding:1px 5px;border-radius:99px;background:rgba(239,68,68,.18);color:#ef4444}
-.mv-ap{color:#16a34a;font-weight:800}
-.mv-no{opacity:.45}
+.mv-ap{color:inherit;font-weight:800}
+.mv-no{opacity:1;color:inherit}
 .mv-cat{max-width:520px;line-height:1.5}
 .mv-cat b{font-weight:600}
 .mv-cat .src{opacity:.5;font-size:11px}
@@ -100,7 +101,7 @@ def build():
             'RS／EXT／距52高 用 Scanner 同一把尺；<b>A+</b> = RS≥90、EXT 0–4、距52高 ≥−10、TIGHT ≥45。'
             '「升得多」唔等於「係 leader」——睇 A+ 一欄。</p>',
             '<div class="hscroll"><table class="mv-tbl"><thead><tr>'
-            '<th>#</th><th>代號</th><th>1D%</th><th>成交額</th><th>RS</th>'
+            '<th>#</th><th>代號／行業</th><th>1D%</th><th>成交額</th><th>RS</th>'
             '<th>EXT</th><th>距52高</th><th>判定</th><th>Catalyst</th>'
             '</tr></thead><tbody>']
     for i, r in enumerate(rows, 1):
@@ -110,7 +111,7 @@ def build():
         if news:
             items = "".join(
                 f'<li><a href="{n.get("link","")}" target="_blank" rel="noopener">'
-                f'{n.get("title","")}</a> <span class="src">{n.get("at","")}</span></li>'
+                f'{n.get("title_zh") or n.get("title","")}</a> <span class="src">{n.get("at","")}</span></li>'
                 for n in news)
             cat = f"<ul>{items}</ul>"
         else:
