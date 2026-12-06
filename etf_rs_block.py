@@ -22,6 +22,9 @@ CSS = """
   border-radius:6px;padding:2px 7px;font-size:11px;color:inherit;cursor:pointer;font-family:inherit}
 .ers-p button.on{background:rgba(37,99,235,.16);border-color:#2563eb;font-weight:700}
 .ers-t{width:100%;border-collapse:collapse;font-size:12px}
+.ers-row{cursor:pointer}
+.ers-row:hover td{background:rgba(148,163,184,.10)}
+.ers-tk{color:inherit;text-decoration:none;font-weight:600}
 .ers-t td{padding:3px 0;border-bottom:1px solid rgba(148,163,184,.10)}
 .ers-t td:first-child{font-weight:700}
 .ers-t td:last-child{text-align:left;font-variant-numeric:tabular-nums;font-weight:700}
@@ -63,7 +66,10 @@ def block() -> str:
             .sort(function(x,y){{return y[P]-x[P];}}).slice(0,10);
     document.getElementById('ersBody').innerHTML=a.map(function(x){{
       var v=x[P], c=v>=0?'ers-up':'ers-dn', s=(v>=0?'+':'')+v.toFixed(2)+'%';
-      return '<tr><td>'+x.t+'</td><td class="'+c+'">'+s+'</td></tr>';
+      var u='https://www.tradingview.com/chart/?symbol='+encodeURIComponent(x.t);
+      return '<tr class="ers-row" onclick="window.open(''+u+'','_blank','noopener')">'
+        +'<td><a class="ers-tk" href="'+u+'" target="_blank" rel="noopener">'+x.t+'</a></td>'
+        +'<td class="'+c+'">'+s+'</td></tr>';
     }}).join('');
   }}
   var box=document.getElementById('ersP');
