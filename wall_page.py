@@ -38,6 +38,8 @@ CSS = """
   border:1px solid currentColor;letter-spacing:.03em}
 .wl-g0{color:#22c55e}.wl-g1{color:#f5c542}
 .wl-ok{color:#22c55e}.wl-hot{color:#ef4444}
+.wl-stg{font-size:10px;padding:1px 4px;border-radius:4px;margin-left:4px;
+  background:rgba(148,163,184,.16);opacity:.85}
 .wl-rs70{color:#22c55e;font-weight:700}
 .wl-d52neg{color:#ef4444}
 .wl-legend{font-size:10.5px;opacity:.55}
@@ -120,6 +122,15 @@ JS = r"""
        return 3;
      }
      var nAPlus=0;
+     // ── 排序：A+ → A → B → C，同級再按 RS 高→低，RS 同分按 EXT 細→大 ──
+     keep.sort(function(a,b){
+       var oa=T[a]||{}, ob=T[b]||{};
+       var ga=grade(oa), gb=grade(ob);
+       if(ga!==gb) return ga-gb;
+       var ra=oa.rs||0, rb=ob.rs||0;
+       if(ra!==rb) return rb-ra;
+       return (oa.ax||0)-(ob.ax||0);
+     });
      keep.forEach(function(tk){ if(grade(T[tk])===0) nAPlus++; });
      list.sort(function(a,b){
        var ga=grade(T[a]), gb=grade(T[b]);
@@ -253,12 +264,13 @@ JS = r"""
       var extcls=(o.ax!==null&&o.ax!==undefined&&o.ax>4)?'wl-hot':'wl-ok';
       return '<div class="wl-card'+(g===0?' aplus':'')+'">'
       +'<div class="wl-h"><a class="wl-tk" href="https://www.tradingview.com/chart/?symbol='+tk+'" target="_blank" rel="noopener">'+tk+'</a>'
-      +'<span class="wl-nm">'+(o.n||'')+'</span>'+badge+'</div>'
+      +'<span class="wl-nm">'+(o.n||'')+'</span>'+badge
+      +(o.stg?('<span class="wl-stg">'+o.stg+'</span>'):'')+'</div>'
       +'<div class="wl-sub">'+(o.s||'')+(o.i?(' · '+o.i):'')+'</div>'
       +'<div class="wl-num">收 '+n(o.c,2)+' <span class="'+cls+'">('+chg+')</span> · ATR% '+n(o.atr,1)+' · ADR% '+n(o.adr,1)+'</div>'
       +svg.join('')
       +'<div class="wl-f"><span class="'+(o.rs!==null&&o.rs>=70?'wl-rs70':'')+'">RS '+n(o.rs,0)+'</span>'
-      +'<span class="'+extcls+'">EXT '+extv+'</span>'
+      +'<span>EXT <b class="'+extcls+'" style="font-weight:700">'+extv+'</b></span>'
       +'<span>TIGHT '+n(o.tg,0)+'</span><span class="'+(o.d52!==null&&o.d52<0?'wl-d52neg':'')+'">距52高 '+n(o.d52,1)+'%</span></div>'
       +'</div>';
   }

@@ -227,6 +227,34 @@ def _peg_members():
 YOYO_FAST, YOYO_SLOW, YOYO_SIG, YOYO_EXT, YOYO_RVOL = 6, 20, 9, 2.0, 1.5
 
 
+
+def _stage(df):
+    """S1–S4（同 stage_theme.py 同一條式）：MA150 + ATR 斜率，dist<-2ATR 當下跌。"""
+    try:
+        if df is None or len(df) < 170:
+            return None
+        c = df["Close"].astype(float)
+        h = df["High"].astype(float)
+        l = df["Low"].astype(float)
+        ma = c.rolling(150).mean()
+        atr = (h - l).rolling(14).mean()
+        a = float(atr.iloc[-1])
+        if not (a > 0) or ma.iloc[-1] != ma.iloc[-1]:
+            return None
+        s20 = (float(ma.iloc[-1]) - float(ma.iloc[-21])) / a
+        s60 = (float(ma.iloc[-1]) - float(ma.iloc[-61])) / a
+        trend = 0.6 * s20 + 0.4 * s60
+        px = float(c.iloc[-1])
+        dist = (px - float(ma.iloc[-1])) / a
+        up = trend > 0.4
+        dn = trend < -0.4
+        if px > float(ma.iloc[-1]):
+            return "S2" if up else "S3"
+        return "S4" if (dn or dist < -2) else "S1"
+    except Exception:                                        # noqa: BLE001
+        return None
+
+
 def _yoyo(df, window=3):
     """回傳 True = 最近 window 根日線出現過 YOYO 多頭訊號。"""
     if df is None or len(df) < 80:
@@ -473,6 +501,7 @@ def main():
             "rs": r.get("rs"), "ax": r.get("atrx"), "tg": r.get("tight"),
             "d52": r.get("d52w"), "p": r.get("pivot"), "st": r.get("stop"),
             "tags": r.get("tags") or [],
+            "stg": _stage(db.get(r["t"])),
             "k": _enc(df),
             "s50": _wx[0], "nb": _wx[1], "x6": _wx[2],
         }
