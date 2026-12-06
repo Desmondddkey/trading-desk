@@ -17,6 +17,8 @@ from nel import (_load, _key_shots, _sector_agg, _zh_sector,      # noqa: E402
                  _f, _cls, _j)
 import theme_stage_page as _tsp                                 # noqa: E402
 import breadth_panel as _bn                                     # noqa: E402
+import index_cards as _ix                                       # noqa: E402
+import momentum_block as _mb                                    # noqa: E402
 
 HW = os.path.join(HERE, "data", "headwinds.json")
 CR = os.path.join(HERE, "data", "correction_risk.json")
@@ -367,7 +369,9 @@ def build():
     # ── 今日 ──
     # ── 大市 ──
     P.append('<section class="nxt-panel" id="panel-market">')
+    P.append(_ix.block())
     P.append(_bn.block_html())
+    P.append(_mb.block())
     P.append(_cr_block(cr))
     P.append(_hw_block(hw))
     P.append(_thrust_block(th20))

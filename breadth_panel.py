@@ -49,7 +49,10 @@ def block_html() -> str:
                 '<p class="nxt-note" style="margin:0">— 未取得數據（唔會當 0）。</p></div>')
 
     rows = []
+    MOVED = {"open", "vol", "mv4"}   # 已由 Momentum Breadth 區塊顯示
     for it in d["items"]:
+        if it.get("key") in MOVED:
+            continue
         pct = it.get("pct")
         if pct is None:
             rows.append(f'<div class="bn-row"><div class="bn-h"><span>{it["label"]}</span>'
