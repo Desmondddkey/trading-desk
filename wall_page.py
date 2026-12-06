@@ -169,9 +169,14 @@ JS = r"""
     var es=spans.map(function(n){return ema(closes,n)});
     es.forEach(function(e){e.forEach(function(v){if(v!==null){lo=Math.min(lo,v);hi=Math.max(hi,v);}})});
     if(o.s50){
+      // 只納入「同 K 線同一量級」嘅 SMA50 值；數據入面偶爾有壞值（例如 11.47 應為 111.47），
+      // 一個壞值就會把 Y 軸拉到負數，所以用價位 ±25% 做關卡。
+      var lo0=lo, hi0=hi;
       o.s50.split(',').slice(-B.length).forEach(function(v){
         var f=parseFloat(v);
-        if(!isNaN(f)&&isFinite(f)){lo=Math.min(lo,f);hi=Math.max(hi,f);}
+        if(isNaN(f)||!isFinite(f)) return;
+        if(f < lo0*0.75 || f > hi0*1.25) return;
+        lo=Math.min(lo,f); hi=Math.max(hi,f);
       });
     }
     var pad=(hi-lo)*0.06; lo-=pad; hi+=pad;
