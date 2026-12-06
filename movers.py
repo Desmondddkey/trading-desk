@@ -29,7 +29,7 @@ TOP_N = 25
 MIN_DVOL = 20e6
 MIN_PRICE = 3.0
 UA = {"User-Agent": "Mozilla/5.0"}
-NEWS_N = 3
+NEWS_N = 2
 CACHE_MIN = 30
 
 

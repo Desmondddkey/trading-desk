@@ -46,6 +46,24 @@ def _load():
         return {}
 
 
+def _verdict(r):
+    """一句講清楚點解唔係 A+（唔用 — 咁含糊）。"""
+    if r.get("aplus"):
+        return '<span class="mv-ap">A+</span>'
+    if r.get("etf"):
+        return '<span class="mv-no">ETF</span>'
+    rs, ext, d52 = r.get("rs"), r.get("ext"), r.get("d52")
+    if rs is None:
+        return '<span class="mv-no">唔喺池</span>'
+    if d52 is not None and d52 < -30:
+        return '<span class="mv-no">距高位遠</span>'
+    if ext is not None and ext > 4:
+        return '<span class="mv-no">過熱</span>'
+    if rs < 90:
+        return f'<span class="mv-no">RS 未夠</span>'
+    return '<span class="mv-no">未收縮</span>'
+
+
 def _n(v, d=1):
     return "—" if v is None else f"{v:.{d}f}"
 
@@ -68,7 +86,7 @@ def build():
             '</tr></thead><tbody>']
     for i, r in enumerate(rows, 1):
         etf = '<span class="mv-etf">ETF</span>' if r.get("etf") else ""
-        ap = '<span class="mv-ap">A+</span>' if r.get("aplus") else '<span class="mv-no">—</span>'
+        ap = _verdict(r)
         news = r.get("news") or []
         if news:
             items = "".join(
