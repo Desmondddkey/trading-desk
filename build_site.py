@@ -1149,7 +1149,6 @@ SIDEBAR_LINKS = [
     ("_link", None, "RS Pullback", "cm.html"),
     ("_link", None, "Weekly MM", "week.html"),
     # ── 其餘（維持原本相對次序）──
-    ("_link", None, "RS Leader 位置圖", "leadermap.html"),
     ("_link", None, "RS Daily Scan", "rsscan.html"),
     # ★ 2026-11-12：沙灘球／GTO／HTF 已併入 Stock Screener 嘅 tag，導航收起（檔案保留）
     ("_link", None, "肥球掃描（J Law）", "fatpitch.html"),
@@ -1564,6 +1563,25 @@ window.addEventListener('load',HSCROLL);</script>
 <script>{THEME_LANG_JS}</script>
 <script>{SIDEBAR_JS}</script>
 <script>{tvhover.TVHOVER_JS}</script>
+<style>
+/* ══ 全站字體統一 v1（Desmond 2026-12-06：大市／FOCUS 字體風格要一致）══
+   規則：一個 family、四級字、三個 weight。
+   11.5 = 註腳／計數｜12 = 內文／標籤｜13 = 重點值／小標｜20 = 區塊大數
+   400 內文｜600 標籤｜700 值｜800 標題
+   ★ 放喺 body 最後，所以同特異度下一定贏頁面自己嘅 CSS。 */
+.nxt-panel, .nxt-block, .ws-card, .ix-wrap, .mb-card, .bn-card {{
+  font-family: "Segoe UI", "PingFang HK", "Microsoft JhengHei", system-ui, sans-serif;
+  font-size: 12px; line-height: 1.55;
+}}
+.nxt-block h3 {{ font-size: 13px !important; font-weight: 800; letter-spacing: .2px; }}
+.ix-t, .ws-ind, .bn-h, .tvr-hd b, .thi-row b {{ font-size: 12px; font-weight: 600; }}
+.ix-p {{ font-size: 20px; font-weight: 800; }}
+.ix-d, .mb-pct, .bn-p {{ font-size: 12px; font-weight: 700; }}
+.ws-c, .ws-chips, .mb-top span:first-child {{ font-size: 12px; }}
+.ws-c {{ font-weight: 700; }}
+.ws-c i, .mb-foot, .bn-n, .nxt-note, .nxt-hint {{ font-size: 11.5px; }}
+.mb-foot, .bn-n {{ opacity: .6; font-weight: 400; }}
+</style>
 </body></html>"""
 
 

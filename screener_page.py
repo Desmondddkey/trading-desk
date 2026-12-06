@@ -137,6 +137,14 @@ JS = r"""
   });
   var acctEl=$('fAcct');
   if(acctEl){acctEl.addEventListener('input',shares);acctEl.addEventListener('change',shares);}
+  var hideBtn=$('scrHide'), filt=$('scrFilters');
+  if(hideBtn&&filt){
+    hideBtn.addEventListener('click',function(){
+      var open=filt.hasAttribute('hidden');
+      if(open){filt.removeAttribute('hidden');hideBtn.textContent='Hide ▾';}
+      else{filt.setAttribute('hidden','');hideBtn.textContent='Hide ▴';}
+    });
+  }
   var wallBtn=$('scrWall');
   if(wallBtn){wallBtn.addEventListener('click',function(){
     var list=[];
@@ -345,7 +353,8 @@ def build(snap=None):
     body.append(f'<div class="scr-tools">{pbtn}{dsel}'
                 '<div class="scr-f"><label for="fAcct">帳戶淨值</label>'
                 '<input id="fAcct" type="number" step="1000" value="20000" style="min-width:92px"></div>'
-                '<button class="scr-btn" id="scrWall" title="把現時篩選結果排成圖表牆（最多 60 隻）">📊 Stock Wall</button>'
+                '<button class="scr-btn" id="scrWall" title="圖表牆：把現時篩選結果排成圖表（最多 60 隻）"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" style="vertical-align:-2px"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg></button>'
+                '<button class="scr-btn" id="scrHide" title="收起／展開上面嘅篩選條件">Hide ▴</button>'
                 '<span class="scr-count" id="scrCount"></span></div>')
 
     def fld(fid, label, ph="", wide=False, typ="number", step="any"):
@@ -353,6 +362,7 @@ def build(snap=None):
         return (f'<div class="{cls}"><label for="{fid}">{label}</label>'
                 f'<input id="{fid}" type="{typ}" step="{step}" placeholder="{ph}"></div>')
 
+    body.append('<div id="scrFilters" hidden>')
     body.append('<div class="scr-tools">')
     body.append(fld("fQ", "搜尋 代號／行業", "NVDA / Semi", wide=True, typ="text"))
     body.append('<div class="scr-f"><label for="fSector">板塊</label>'
@@ -374,7 +384,7 @@ def build(snap=None):
                 '<option>重疊</option><option>在上</option><option>在下</option></select></div>')
     body.append('<button class="scr-btn" id="scrReset">重設</button>')
     body.append('<button class="scr-btn" id="scrCsv">下載 CSV</button>')
-    body.append('</div>')
+    body.append('</div></div>')
 
     heads = [
         ("RS", "本池 RS 百分位 0–99（3/6/9/12 個月相對 SPY 加權）"),
