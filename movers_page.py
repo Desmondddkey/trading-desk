@@ -49,6 +49,10 @@ CSS = """
   .mv-tbl td[data-l]:not([data-l="Catalyst"])::before{content:attr(data-l) " ";
     opacity:.5;font-size:11px}
   .mv-tbl td.mv-cat{margin-top:4px;max-width:none;width:auto}
+  /* 一定要夾死寬度：卡片 overflow hidden + 全部子元素 max-width 100% */
+  .mv-tbl tr{overflow:hidden}
+  .mv-cat, .mv-cat ul, .mv-cat li, .mv-cat a{max-width:100%;white-space:normal;
+    overflow-wrap:anywhere;word-break:break-word}
   .mv-cat ul{padding-left:15px}
 }
 """
