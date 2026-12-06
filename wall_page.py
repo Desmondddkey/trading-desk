@@ -275,7 +275,7 @@ JS = r"""
       var extcls=(o.ax!==null&&o.ax!==undefined&&o.ax>4)?'wl-hot':'wl-ok';
       return '<div class="wl-card'+(g===0?' aplus':'')+'">'
       +'<div class="wl-h"><a class="wl-tk" href="https://www.tradingview.com/chart/?symbol='+tk+'" target="_blank" rel="noopener">'+tk+'</a>'
-      +'<span class="wl-nm">'+(o.n||'')+'</span>'+badge
+      +badge
       +(function(){
          var MAP={'HVE Watchlist':'HVE','High Tight Flag':'HTF','EMA21 Pullback':'EMA X',
            'EMA8 Pullback':'W-EMA8','52w High Breakout':'BO','Base Builder':'BASE',
@@ -291,7 +291,7 @@ JS = r"""
       +'<div class="wl-f wl-fw"><span>RS <b>'+n(o.rs,0)+'</b></span>'
       +'<span>EXT <b>'+extv+'</b></span>'
       +'<span>TIGHT '+n(o.tg,0)+'</span><span>距52高 '+n(o.d52,1)+'%</span></div>'
-      +'<div class="wl-num">收 '+n(o.c,2)+' <span class="'+cls+'">('+chg+')</span> · ATR% '+n(o.atr,1)+' · ADR% '+n(o.adr,1)+'</div>'
+      +'<div class="wl-num">收 '+n(o.c,2)+' <span class="'+cls+'">('+chg+')</span> · ATR% '+n(o.atr,1)+'</div>'
       +svg.join('')
       +'</div>';
   }
