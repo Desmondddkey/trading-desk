@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\rain0\trading-os-web\signals.py", line 173, in <module>
+    main()
+  File "C:\Users\rain0\trading-os-web\signals.py", line 152, in main
+    for s in evaluate(f, meta[t]):
+             ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rain0\trading-os-web\signals.py", line 96, in evaluate
+    if int(mins.iloc[i]) >= 30 and float(px.iloc[i]) > h30:
+           ^^^^^^^^^
+AttributeError: 'Index' object has no attribute 'iloc'

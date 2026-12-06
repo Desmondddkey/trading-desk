@@ -1109,6 +1109,7 @@ SIDEBAR_LINKS = [
 
     ("_grp", "市場"),
     ("_link", None, "MARKET REGIME", "regime_mri.html"),
+    ("_link", None, "App", "app.html"),
     ("_link", None, "Setup Edge", "setupedge.html"),
     ("_link", None, "環境熱力圖", "regimeheat.html"),
     ("_link", None, "市場簡報", "briefing.html"),
@@ -2482,6 +2483,9 @@ def build():
 
     # ── ★ 2026-11-13 環境熱力圖（2D regime + Setup×環境）──
     try:
+        import app as _app
+        _at, _ab = _app.build()
+        pages["app"] = (_at, _ab, base)
         import setup_edge_page as _se
         _set, _seb = _se.build()
         pages["setupedge"] = (_set, _seb, base)
