@@ -18,6 +18,7 @@ from __future__ import annotations
 import io
 import json
 import os
+import html as H
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "data", "screener.json")
@@ -70,6 +71,9 @@ CSS = """
 .ws-c i{font-style:normal;opacity:.55;font-size:10.5px;margin-left:2px}
 .coladd{cursor:pointer;color:#2563eb;font-weight:700;text-align:center}
 th[draggable]{cursor:grab}
+.scr-gnote{font-size:11.5px;opacity:.6;margin:8px 0 6px;line-height:1.5}
+.scr-nm{display:block;font-size:10.5px;opacity:.5}
+.scr-up{color:#22c55e}
 .scr-sel{appearance:none;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.3);
   border-radius:6px;padding:3px 8px;font-size:11.5px;color:inherit;font-family:inherit}
 .scr-gsep{font-size:11px;opacity:.55;margin:0 4px 0 8px;align-self:center}
@@ -188,6 +192,7 @@ JS = r"""
     'All':       {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:''},
     'A+ Candidate': {fRs:'80',fAtrx:'4',fTight:'40',fD52:'-15',fDvol:'30',fTag:''},
     'Weekly Scan':{fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'',ws:1},
+    'Gainers 250':{gain:1},
     'A+ Setup':  {fRs:'90',fAtrx:'4',fTight:'45',fD52:'-10',fDvol:'',fTag:''},
     'M.E.T.A':   {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'META'},
     '領導':      {fRs:'90',fAtrx:'',fTight:'',fD52:'-10',fDvol:'',fTag:'領導'},
@@ -227,6 +232,10 @@ JS = r"""
       var p=PRESETS[b.dataset.p]||{};
       Object.keys(p).forEach(function(k){ var e=$(k); if(e) e.value=p[k]; });
       wsOn = !!p.ws;                     // 單選：只有 Weekly Scan 會開
+      var _gw=document.getElementById('gainWrap');
+      var _tw=document.querySelector('.scr-wrap');
+      if(_gw){ _gw.style.display = p.gain ? '' : 'none'; }
+      if(_tw){ _tw.style.display = p.gain ? 'none' : ''; }
       btns.forEach(function(x){x.classList.remove('on')});
       b.classList.add('on');
       apply();
@@ -412,7 +421,7 @@ def build(snap=None):
     presets = ["All", "Weekly Scan", "A+ Candidate", "A+ Setup", "M.E.T.A", "AVWAP52 重疊", "iain 6", "領導", "近突破", "回調", "收縮", "Tight Range", "PEG", "YOYO Ball", "JS Week"] + ['Launchpad', 'Launchpad Reclaim', 'Launchpad Shakeout', 'TSF Uptrend', 'Jona Momentum', 'TSF Liquid Leaders', 'EMA21 Pullback', 'EMA8 Pullback', 'Base Builder', 'High Tight Flag', 'TSF Tightness', '52w High Breakout', 'Daily Gappers', 'Daily Strength', '6-Day Velocity', 'HVE Watchlist', 'HV Watchlist'] + ["新高", "RS新高"]
     RS_LEADER = ["領導", "新高", "RS新高", "TSF Uptrend", "Jona Momentum",
                  "TSF Liquid Leaders", "52w High Breakout", "Base Builder", "High Tight Flag"]
-    SETUP = [p for p in presets if p not in RS_LEADER and p != "All"]
+    SETUP = ["Gainers 250"] + [p for p in presets if p not in RS_LEADER and p != "All"]
     _b = lambda p, on=False: (f'<button class="scr-btn{" on" if on else ""}"'
                               f' data-p="{p}">{p}</button>')
     def _sel(sid, label, items):
@@ -548,6 +557,37 @@ def build(snap=None):
             f'<td class="scr-tags" data-n="{len(tags)}">{tg}</td>'
             f'<td data-v="{(r.get("_avw") or {}).get("d_atr") if (r.get("_avw") or {}).get("d_atr") is not None else ""}">{_avw_cell(r.get("_avw"))}</td></tr>')
     body.append('</tbody></table></div>')
+
+    # ── Gainers 250（每日 update；唔喺池嘅欄位顯示 —，唔填 0）─────────────
+    try:
+        _g = json.load(io.open(os.path.join(HERE, "data", "gainers250.json"), encoding="utf-8"))
+    except Exception:                                          # noqa: BLE001
+        _g = {}
+    _gr = _g.get("rows") or []
+    body.append('<div id="gainWrap" style="display:none">')
+    body.append(f'<div class="scr-gnote">Top 250 美股升幅｜{H.escape(str(_g.get("generated","")))[:16]}'
+                f'｜{len(_gr)} 隻｜{H.escape(_g.get("basis","") )}</div>')
+    body.append('<div class="scr-wrap"><table class="scr-tbl num" data-ownscroll="1"><thead><tr>'
+                '<th>#</th><th>代號</th><th>1D%</th><th>價</th><th>成交額$M</th>'
+                '<th>行業</th><th>RS</th><th>EXT</th><th>TIGHT</th><th>距52高</th></tr></thead><tbody>')
+    for _i, _r in enumerate(_gr, 1):
+        _def = lambda v, d=2: ("—" if v is None else (f"{v:.{d}f}"))
+        body.append(
+            '<tr>'
+            f'<td>{_i}</td>'
+            f'<td class="l"><a class="scr-sym" href="https://www.tradingview.com/chart/?symbol={H.escape(_r["t"])}" target="_blank" rel="noopener">{H.escape(_r["t"])}</a>'
+            f'<span class="scr-nm">{H.escape(_r.get("name") or "")}</span></td>'
+            f'<td class="scr-up">{_r["chg"]:+.2f}%</td>'
+            f'<td>{_r["px"]:.2f}</td>'
+            f'<td>{_r["dvol_m"]}</td>'
+            f'<td class="l scr-ind">{H.escape(_r.get("industry") or "—")}</td>'
+            f'<td>{_def(_r.get("rs"), 0)}</td>'
+            f'<td>{_def(_r.get("ax"))}</td>'
+            f'<td>{_def(_r.get("tg"), 0)}</td>'
+            f'<td>{_def(_r.get("d52"), 1)}</td>'
+            '</tr>')
+    body.append('</tbody></table></div></div>')
+
 
     body.append(
         '<p class="scr-note">'
