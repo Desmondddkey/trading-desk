@@ -67,10 +67,18 @@ def block() -> str:
     document.getElementById('ersBody').innerHTML=a.map(function(x){{
       var v=x[P], c=v>=0?'ers-up':'ers-dn', s=(v>=0?'+':'')+v.toFixed(2)+'%';
       var u='https://www.tradingview.com/chart/?symbol='+encodeURIComponent(x.t);
-      return '<tr class="ers-row" onclick="window.open(''+u+'','_blank','noopener')">'
+      return '<tr class="ers-row" data-u="'+u+'">'
         +'<td><a class="ers-tk" href="'+u+'" target="_blank" rel="noopener">'+x.t+'</a></td>'
         +'<td class="'+c+'">'+s+'</td></tr>';
     }}).join('');
+  }}
+  var body=document.getElementById('ersBody');
+  if(body && !body.dataset.bound){{
+    body.dataset.bound='1';
+    body.addEventListener('click', function(e){{
+      var tr=e.target.closest('tr.ers-row');
+      if(tr && tr.dataset.u) window.open(tr.dataset.u,'_blank','noopener');
+    }});
   }}
   var box=document.getElementById('ersP');
   box.addEventListener('click',function(e){{
