@@ -23,17 +23,13 @@ CSS = """
 .ws-h b{font-size:13px}
 .ws-h span{opacity:.6;font-size:11px}
 .ws-h i{opacity:.45;font-size:10.5px;font-style:normal;margin-left:auto}
-.ws-row{display:flex;gap:10px;padding:3px 0;align-items:baseline;flex-wrap:wrap}
-.ws-ind{min-width:150px;opacity:.7;font-size:12px}
+.ws-row{display:block;padding:5px 0}
+.ws-ind{display:block;min-width:0;margin-bottom:3px;opacity:.7;font-size:12px}
 .ws-chips{display:flex;gap:12px;flex-wrap:wrap}
 .ws-c{text-decoration:none;color:inherit;font-weight:700;font-size:12.5px}
 .ws-c i{font-style:normal;opacity:.55;font-size:10.5px;margin-left:2px}
 /* 手機：行業名自己一行，股票落下一行（唔准行業名同第一隻股黐埋） */
-@media(max-width:700px){
-  .ws-row{display:block;padding:5px 0}
-  .ws-ind{display:block;min-width:0;margin-bottom:3px}
-  .ws-chips{gap:10px 14px}
-}
+.ws-chips{gap:10px 14px}
 """
 
 
@@ -51,7 +47,7 @@ def block() -> str:
         by.setdefault(r.get("industry") or "—", []).append(r)
     parts = [f"<style>{CSS}</style>",
              '<div class="ws-card"><div class="ws-h">'
-             f'<b>Weekly Scan</b><span>{d.get("rule") or ""}</span>'
+             f'<b>Weekly Scan</b>'
              f'<i>{d.get("n", len(rows))} 隻｜{len(by)} 個行業｜'
              f'{str(d.get("generated") or "")[:16]}</i></div>']
     for ind, arr in by.items():
