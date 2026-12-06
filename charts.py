@@ -25,8 +25,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
 CACHE = os.path.join(DATA, "charts_ohlc.pkl")
 
-UP = "#4ade80"
-DN = "#f87171"
+UP = "#3b82f6"   # Stock Wall 款式：升 = 藍
+DN = "#ec4899"   # 跌 = 粉紅
 GRID = "#24365a"
 
 

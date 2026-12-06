@@ -39,7 +39,7 @@ CSS = """
 .wl-g0{color:#22c55e}.wl-g1{color:#f5c542}
 .wl-ok{color:#22c55e}.wl-hot{color:#ef4444}
 .wl-stg{font-size:10px;padding:1px 4px;border-radius:4px;margin-left:4px;
-  background:rgba(148,163,184,.16);opacity:.85}
+  background:rgba(148,163,184,.16);opacity:.85;white-space:nowrap}
 .wl-rs70{color:#22c55e;font-weight:700}
 .wl-d52neg{color:#ef4444}
 .wl-legend{font-size:10.5px;opacity:.55}
