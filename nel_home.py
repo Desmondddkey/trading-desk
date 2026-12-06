@@ -80,6 +80,11 @@ html[data-theme="light"] .nxt-top{background:rgba(246,248,251,.95)}
   .nxt-tabs a,.nxt-tabs button{font-size:14px;min-height:60px;gap:4px}
   .nxt-block h3{font-size:15.5px}
 }
+/* 桌面／iPad 橫向：側欄佔 236px，fixed 底 bar 要讓開，否則 FOCUS 被遮 */
+@media(min-width:901px){
+  .nxt-tabs{left:236px;right:0;margin:0;max-width:none}
+  body.sb-collapsed .nxt-tabs{left:62px}
+}
 @media(max-width:420px){.nxt-vd{font-size:24px}.nxt-lamp{font-size:38px}
   .nxt-tabs a,.nxt-tabs button{font-size:12px}}
 html[data-theme="light"] .nxt-tabs{background:rgba(246,248,251,.97)}
