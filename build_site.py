@@ -1585,6 +1585,10 @@ window.addEventListener('load',HSCROLL);</script>
 .nxt-kv .k {{ font-weight: 600; opacity: .68; }}
 .nxt-kv .v {{ font-weight: 700; }}
 .thi-s2, .thi-bar {{ font-size: 11.5px; }}
+/* 板塊最強 3 隻（tvr）／其他殘留 13、12.5 全部收返落尺度 */
+.tvr-row, .tvr-hd, .tvr-ps, .tvr-s, .nxt-meta {{ font-size: 12px; }}
+.tvr-s {{ font-weight: 700; }}
+.tvr-hd b {{ font-weight: 800; }}
 </style>
 </body></html>"""
 

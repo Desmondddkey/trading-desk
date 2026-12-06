@@ -349,9 +349,10 @@ def build():
     # 保留 46px 頂部留白，否則懸浮選單會壓住第一個卡。
     P.append('<div style="height:54px"></div>')
 
-    _hero = [f'<div class="nxt-hero"><p class="nxt-k">今日燈</p>'
+    # 2026-12-06 Desmond：刪「今日燈」「做定唔做」兩個小標，只留燈／CHOP／可以做幾多
+    _hero = [f'<div class="nxt-hero">'
              f'<p class="nxt-lamp">{lamp}</p><p class="nxt-dir">{regime}</p>'
-             f'<p class="nxt-k">做定唔做</p><p class="nxt-vd">{verdict}</p>'
+             f'<p class="nxt-vd">{verdict}</p>'
              f'<p class="nxt-sig">{status}｜關鍵球 {len(ks)} 隻｜配額 剩 {bud.get("left", "—")}</p>'
              f'<p class="nxt-meta">SPY {_f(dash.get("spy_close") or br.get("spy_close"), 2)}'
              f'｜ADL {_f((br.get("adl") or {}).get("value"), 1)}'
