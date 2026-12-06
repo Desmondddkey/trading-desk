@@ -288,7 +288,7 @@ def perf_html() -> str:
         name_to_top["IND:" + g["name"]] = g.get("members") or []
     data_json = json.dumps(name_to_top, ensure_ascii=False, separators=(",", ":"))
     scatter = _scatter(d)
-    return ('<div class="nxt-block" id="thp-wrap"><h3>主題表現（成員回報中位數）</h3>'
+    return (_ers() + '<div class="nxt-block" id="thp-wrap"><h3>主題表現（成員回報中位數）</h3>'
             f'<div class="thp-pills">{"".join(pills)}</div>'
             f'{"".join(lists)}'
             f'<p class="nxt-note">{d.get("as_of", "—")}｜{len(themes)} 個主題'
@@ -313,11 +313,19 @@ def perf_html() -> str:
             + js)
 
 
+def _ers() -> str:
+    try:
+        import etf_rs_block as _ers
+        return _ers.block()
+    except Exception:                                        # noqa: BLE001
+        return ""
+
+
 def panel_html() -> str:
     d = _j(SRC)
     head = ('<div class="nxt-block"><h3>主題 · 四階段 S1–S4</h3>')
     if d.get("status") != "OK" or not d.get("rows"):
-        return ('<section class="nxt-panel" id="panel-theme">'
+        return ('<section class="nxt-panel" id="panel-theme">' + _ers() +
                 '<div class="nxt-block"><h3>主題 · 四階段 S1–S4</h3>'
                 '<p class="nxt-note" style="margin:0">— 未取得數據（唔會當 0）。</p></div></section>')
 
