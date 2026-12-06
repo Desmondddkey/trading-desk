@@ -48,6 +48,8 @@ CSS = """
   border-radius:6px;padding:3px 8px;font-size:11.5px;color:inherit;cursor:pointer;font-family:inherit}
 .wl-p.on{background:rgba(220,38,38,.14);border-color:#dc2626;font-weight:700}
 .wl-gsep{font-size:11px;opacity:.55;margin:0 4px 0 8px;align-self:center}
+.wl-sel{appearance:none;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.3);
+  border-radius:6px;padding:3px 8px;font-size:11.5px;color:inherit;font-family:inherit}
 """
 
 JS = r"""
@@ -60,6 +62,7 @@ JS = r"""
   if(list.length>60) list=list.slice(0,60);
   // ── preset（同 Stock Screener 一致；預設 All，用返 wall_series 全部池）──
   var PR={'All':{},'A+ Candidate':{rs:80,ax:4,tg:40,d52:-15},'A+ Setup':{rs:90,ax:4,tg:45,d52:-10},
+    'M.E.T.A':{tag:'META'},
     '領導':{tag:'領導'},'新高':{tag:'新高'},'RS新高':{tag:'RS新高'},
     '近突破':{ax:4,d52:-2},'回調':{tag:'回調'},'收縮':{rs:70,tg:45,d52:-15},
     'Tight Range':{tg:60},'PEG':{tag:'PEG'},'YOYO Ball':{tag:'YOYO'},'JS Week':{tag:'JS Week'},
@@ -95,20 +98,26 @@ JS = r"""
      var bar=document.getElementById('wlP');
      if(bar && !bar.dataset.done){
        bar.dataset.done='1';
-       var order=['All'].concat(Object.keys(PR).filter(function(k){
-         return k!=='All' && RS_LEADER.indexOf(k)<0;})).concat(RS_LEADER);
-       order.forEach(function(k){
-         if(k==='A+ Candidate'){var s1=document.createElement('span');s1.className='wl-gsep';
-           s1.textContent='Setup 類';bar.appendChild(s1);}
-         if(k==='領導'){var s2=document.createElement('span');s2.className='wl-gsep';
-           s2.textContent='RS Leader 類';bar.appendChild(s2);}
-         var b=document.createElement('button');
-         b.className='wl-p'+(k===cur?' on':''); b.textContent=k;
-         b.onclick=function(){
-           var qs='?p='+encodeURIComponent(k)+(list.length?('&t='+encodeURIComponent(list.join(','))):'');
-           location.search=qs;
-         };
-         bar.appendChild(b);
+       function go(k){
+         location.search='?p='+encodeURIComponent(k)
+           +(list.length?('&t='+encodeURIComponent(list.join(','))):'');
+       }
+       var all=document.createElement('button');
+       all.className='wl-p'+(cur==='All'?' on':''); all.textContent='All';
+       all.onclick=function(){go('All');}; bar.appendChild(all);
+       var setupKeys=Object.keys(PR).filter(function(k){return k!=='All'&&RS_LEADER.indexOf(k)<0;});
+       [['Setup 類',setupKeys],['RS Leader 類',RS_LEADER]].forEach(function(pair){
+         var sel=document.createElement('select');
+         sel.className='wl-sel';
+         var o0=document.createElement('option'); o0.value=''; o0.textContent=pair[0]+' ▾';
+         sel.appendChild(o0);
+         pair[1].forEach(function(k){
+           var op=document.createElement('option'); op.value=k; op.textContent=k;
+           if(k===cur) op.selected=true;
+           sel.appendChild(op);
+         });
+         sel.onchange=function(){ if(sel.value) go(sel.value); };
+         bar.appendChild(sel);
        });
      }
      var EMA=[10,20];
@@ -265,7 +274,17 @@ JS = r"""
       return '<div class="wl-card'+(g===0?' aplus':'')+'">'
       +'<div class="wl-h"><a class="wl-tk" href="https://www.tradingview.com/chart/?symbol='+tk+'" target="_blank" rel="noopener">'+tk+'</a>'
       +'<span class="wl-nm">'+(o.n||'')+'</span>'+badge
-      +(o.stg?('<span class="wl-stg">'+o.stg+'</span>'):'')+'</div>'
+      +(function(){
+         var MAP={'HVE Watchlist':'HVE','High Tight Flag':'HTF','EMA21 Pullback':'EMA X',
+           'EMA8 Pullback':'W-EMA8','52w High Breakout':'BO','Base Builder':'BASE',
+           'TSF Tightness':'TIGHT','Launchpad':'LP','Launchpad Reclaim':'LP-R',
+           'Launchpad Shakeout':'WP','Daily Gappers':'GAP'};
+         var tg=(o.tags||[]).map(function(t){return MAP[t];}).filter(Boolean).slice(0,2);
+         var h='';
+         tg.forEach(function(x){h+='<span class="wl-stg">'+x+'</span>';});
+         if((o.tags||[]).length){h+='<span class="wl-stg" title="疊加優勢數量">EDGE '+(o.tags||[]).length+'</span>';}
+         return h;
+       })()+'</div>'
       +'<div class="wl-sub">'+(o.s||'')+(o.i?(' · '+o.i):'')+'</div>'
       +'<div class="wl-num">收 '+n(o.c,2)+' <span class="'+cls+'">('+chg+')</span> · ATR% '+n(o.atr,1)+' · ADR% '+n(o.adr,1)+'</div>'
       +svg.join('')

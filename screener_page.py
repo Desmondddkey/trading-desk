@@ -70,6 +70,8 @@ CSS = """
 .ws-c i{font-style:normal;opacity:.55;font-size:10.5px;margin-left:2px}
 .coladd{cursor:pointer;color:#2563eb;font-weight:700;text-align:center}
 th[draggable]{cursor:grab}
+.scr-sel{appearance:none;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.3);
+  border-radius:6px;padding:3px 8px;font-size:11.5px;color:inherit;font-family:inherit}
 .scr-gsep{font-size:11px;opacity:.55;margin:0 4px 0 8px;align-self:center}
 .scr-tbl.num td.scr-tags .scr-tag{display:none}
 .scr-tbl.num td.scr-tags::before{content:attr(data-n);font-weight:800}
@@ -152,6 +154,15 @@ JS = r"""
       else{filt.setAttribute('hidden','');hideBtn.textContent='Hide ▴';}
     });
   }
+  ['scrSelSetup','scrSelRS'].forEach(function(id){
+    var el=$(id); if(!el) return;
+    el.addEventListener('change', function(){
+      if(!el.value) return;
+      var b=document.querySelector('[data-p="'+el.value.replace(/"/g,'')+'"]');
+      if(b) b.click();
+      el.value='';
+    });
+  });
   var numBtn=$('scrNum');
   if(numBtn){
     numBtn.addEventListener('click',function(){
@@ -178,6 +189,7 @@ JS = r"""
     'A+ Candidate': {fRs:'80',fAtrx:'4',fTight:'40',fD52:'-15',fDvol:'30',fTag:''},
     'Weekly Scan':{fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'',ws:1},
     'A+ Setup':  {fRs:'90',fAtrx:'4',fTight:'45',fD52:'-10',fDvol:'',fTag:''},
+    'M.E.T.A':   {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'META'},
     '領導':      {fRs:'90',fAtrx:'',fTight:'',fD52:'-10',fDvol:'',fTag:'領導'},
     '近突破':    {fRs:'',fAtrx:'4',fTight:'',fD52:'-2',fDvol:'30',fTag:''},
     '回調':      {fRs:'75',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'回調'},
@@ -397,17 +409,20 @@ def build(snap=None):
         f'｜掃描 {str(d.get("scan_generated") or "")[:10] or "—"}'
         f'｜RS = 本池百分位（基準 SPY）</span></div>')
 
-    presets = ["All", "Weekly Scan", "A+ Candidate", "A+ Setup", "AVWAP52 重疊", "iain 6", "領導", "近突破", "回調", "收縮", "Tight Range", "PEG", "YOYO Ball", "JS Week"] + ['Launchpad', 'Launchpad Reclaim', 'Launchpad Shakeout', 'TSF Uptrend', 'Jona Momentum', 'TSF Liquid Leaders', 'EMA21 Pullback', 'EMA8 Pullback', 'Base Builder', 'High Tight Flag', 'TSF Tightness', '52w High Breakout', 'Daily Gappers', 'Daily Strength', '6-Day Velocity', 'HVE Watchlist', 'HV Watchlist'] + ["新高", "RS新高"]
+    presets = ["All", "Weekly Scan", "A+ Candidate", "A+ Setup", "M.E.T.A", "AVWAP52 重疊", "iain 6", "領導", "近突破", "回調", "收縮", "Tight Range", "PEG", "YOYO Ball", "JS Week"] + ['Launchpad', 'Launchpad Reclaim', 'Launchpad Shakeout', 'TSF Uptrend', 'Jona Momentum', 'TSF Liquid Leaders', 'EMA21 Pullback', 'EMA8 Pullback', 'Base Builder', 'High Tight Flag', 'TSF Tightness', '52w High Breakout', 'Daily Gappers', 'Daily Strength', '6-Day Velocity', 'HVE Watchlist', 'HV Watchlist'] + ["新高", "RS新高"]
     RS_LEADER = ["領導", "新高", "RS新高", "TSF Uptrend", "Jona Momentum",
                  "TSF Liquid Leaders", "52w High Breakout", "Base Builder", "High Tight Flag"]
     SETUP = [p for p in presets if p not in RS_LEADER and p != "All"]
     _b = lambda p, on=False: (f'<button class="scr-btn{" on" if on else ""}"'
                               f' data-p="{p}">{p}</button>')
-    pbtn = (_b("All", True)
-            + '<span class="scr-gsep">Setup 類</span>'
-            + "".join(_b(p) for p in SETUP)
-            + '<span class="scr-gsep">RS Leader 類</span>'
-            + "".join(_b(p) for p in RS_LEADER))
+    def _sel(sid, label, items):
+        opts = "".join(f'<option value="{p}">{p}</option>' for p in items)
+        return (f'<select id="{sid}" class="scr-sel"><option value="">{label} ▾</option>'
+                f'{opts}</select>')
+    pbtn = (_b("All", True) + _b("Weekly Scan")
+            + _sel("scrSelSetup", "Setup 類", SETUP)
+            + _sel("scrSelRS", "RS Leader 類", RS_LEADER)
+            + '<span style="display:none">' + "".join(_b(p) for p in SETUP + RS_LEADER) + '</span>')
     days = _hist_days()
     cur = (d.get("as_of") or "")[:10]
     dsel = ""
