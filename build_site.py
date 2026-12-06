@@ -1140,6 +1140,7 @@ SIDEBAR_LINKS = [
     ("_grp", "選股"),
     # ★ 2026-11-12 Desmond：「抽出有用嘅，塞落同一頁做 STOCK SCREENER」
     ("_link", None, "Stock Screener", "screener.html"),
+    ("_link", None, "Top Movers", "movers.html"),
     ("_link", None, "Daily Scan", "dailyscan.html"),
     ("_link", None, "Setup Alert", "alerts.html"),
     ("_link", None, "RS Leader", "leaders.html"),
@@ -2439,6 +2440,15 @@ def build():
         log(f"✓ today.html ({len(_tdb)//1024} KB)")
     except Exception as _e_td:                              # noqa: BLE001
         log(f"⚠ 今日頁失敗：{type(_e_td).__name__}: {_e_td}")
+
+    # ── ★ 2026-12-06 Top Movers（升幅 + catalyst）──
+    try:
+        import movers_page as _mv
+        _mvt, _mvb, _mvp = _mv.build()
+        pages["movers"] = (_mvt, _mvb, base)
+        log(f"✓ movers.html ({len(_mvb)//1024} KB)")
+    except Exception as _e_mv:                              # noqa: BLE001
+        log(f"⚠ Top Movers 失敗：{type(_e_mv).__name__}: {_e_mv}")
 
     # ── ★ 2026-11-16 PEG 清單（iain：每季最強名單，等 9/21EMA 回調）──
     try:

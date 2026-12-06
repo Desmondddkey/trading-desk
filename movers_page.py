@@ -1,0 +1,102 @@
+# -*- coding: utf-8 -*-
+"""movers_page.py — Top Movers 頁（Desmond 2026-12-06）
+
+每隻當日最大升幅股 + 佢嘅 catalyst（Yahoo Finance RSS）。
+同時用 Scanner 同一把尺標 RS／EXT／距52高／A+，令你一眼睇到
+「升得多」同「係 leader」係兩件唔同嘅事。
+
+只讀 data/movers.json（movers.py 產生），唔上網。
+"""
+from __future__ import annotations
+
+import io
+import json
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(HERE, "data", "movers.json")
+
+CSS = """
+.mv-note{opacity:.6;font-size:11.5px;margin:0 0 10px}
+.mv-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.mv-tbl th{position:sticky;top:0;background:var(--bg,#0b1220);text-align:left;
+ padding:7px 8px;font-weight:600;border-bottom:1px solid rgba(148,163,184,.28);white-space:nowrap}
+.mv-tbl td{padding:7px 8px;border-bottom:1px solid rgba(148,163,184,.12);vertical-align:top}
+.mv-v{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mv-up{color:#16a34a;font-weight:700}
+.mv-tk{font-weight:800}
+.mv-nm{opacity:.55;font-size:11.5px;display:block}
+.mv-etf{font-size:10.5px;padding:1px 5px;border-radius:99px;background:rgba(239,68,68,.18);color:#ef4444}
+.mv-ap{color:#16a34a;font-weight:800}
+.mv-no{opacity:.45}
+.mv-cat{max-width:520px;line-height:1.5}
+.mv-cat b{font-weight:600}
+.mv-cat .src{opacity:.5;font-size:11px}
+.mv-cat a{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(148,163,184,.5)}
+.mv-cat ul{margin:0;padding-left:14px}
+.mv-cat li{margin:0 0 3px}
+@media(max-width:700px){ .mv-cat{max-width:none} .mv-tbl td,.mv-tbl th{padding:6px} }
+"""
+
+
+def _load():
+    try:
+        return json.load(io.open(SRC, encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _n(v, d=1):
+    return "—" if v is None else f"{v:.{d}f}"
+
+
+def build():
+    d = _load()
+    rows = d.get("rows") or []
+    title = "Top Movers"
+    if not rows:
+        return title, ('<h2>Top Movers</h2><p class="mv-note">'
+                       '— 未有數據（movers.py 未跑過）。唔會當 0。</p>'), base_payload()
+    body = [f'<style>{CSS}</style>', '<h2>Top Movers <small>當日升幅 + catalyst</small></h2>',
+            f'<p class="mv-note">{d.get("rule","")}｜{d.get("n",0)} 隻｜'
+            f'資料 {d.get("generated","")}　'
+            'RS／EXT／距52高 用 Scanner 同一把尺；<b>A+</b> = RS≥90、EXT 0–4、距52高 ≥−10、TIGHT ≥45。'
+            '「升得多」唔等於「係 leader」——睇 A+ 一欄。</p>',
+            '<div class="hscroll"><table class="mv-tbl"><thead><tr>'
+            '<th>#</th><th>代號</th><th>1D%</th><th>成交額</th><th>RS</th>'
+            '<th>EXT</th><th>距52高</th><th>判定</th><th>Catalyst</th>'
+            '</tr></thead><tbody>']
+    for i, r in enumerate(rows, 1):
+        etf = '<span class="mv-etf">ETF</span>' if r.get("etf") else ""
+        ap = '<span class="mv-ap">A+</span>' if r.get("aplus") else '<span class="mv-no">—</span>'
+        news = r.get("news") or []
+        if news:
+            items = "".join(
+                f'<li><a href="{n.get("link","")}" target="_blank" rel="noopener">'
+                f'{n.get("title","")}</a> <span class="src">{n.get("at","")}</span></li>'
+                for n in news)
+            cat = f"<ul>{items}</ul>"
+        else:
+            cat = '<span class="mv-no">（Yahoo RSS 冇相關新聞）</span>'
+        body.append(
+            f'<tr><td class="mv-v">{i}</td>'
+            f'<td><span class="mv-tk">{r["t"]}</span> {etf}'
+            f'<span class="mv-nm">{r.get("name","")}</span></td>'
+            f'<td class="mv-v mv-up">+{_n(r.get("chg"),2)}%</td>'
+            f'<td class="mv-v">${r.get("dvol_m",0)}M</td>'
+            f'<td class="mv-v">{_n(r.get("rs"),0)}</td>'
+            f'<td class="mv-v">{_n(r.get("ext"),2)}</td>'
+            f'<td class="mv-v">{_n(r.get("d52"),1)}</td>'
+            f'<td>{ap}</td>'
+            f'<td class="mv-cat">{cat}</td></tr>')
+    body.append("</tbody></table></div>")
+    return title, "".join(body), base_payload()
+
+
+def base_payload():
+    return {"kind": "movers", "note": "Top Movers + catalyst（movers.py）"}
+
+
+if __name__ == "__main__":
+    t, b, _ = build()
+    print(t, len(b))
