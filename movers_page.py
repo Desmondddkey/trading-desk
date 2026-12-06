@@ -48,7 +48,7 @@ CSS = """
   .mv-cat li, .mv-cat a{overflow-wrap:anywhere;word-break:break-word}
   .mv-tbl td[data-l]:not([data-l="Catalyst"])::before{content:attr(data-l) " ";
     opacity:.5;font-size:11px}
-  .mv-tbl td.mv-cat{margin-top:4px}
+  .mv-tbl td.mv-cat{margin-top:4px;max-width:none;width:auto}
   .mv-cat ul{padding-left:15px}
 }
 """
