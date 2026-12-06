@@ -75,6 +75,8 @@ th[draggable]{cursor:grab}
 .scr-tbl.num td.scr-tags::before{content:attr(data-n);font-weight:800}
 .scr-up{color:#16a34a}
 .scr-dn{color:#dc2626}
+.scr-tbl td.scr-up{color:#16a34a!important}
+.scr-tbl td.scr-dn{color:#dc2626!important}
 .scr-note{font-size:10.5px;line-height:1.7;opacity:.6;margin:10px 0 0;max-width:900px}
 html[data-theme="light"] .scr-tbl th{background:#f6f8fb!important}
 /* 手機隱藏欄由 build 時按【欄名】計 index（見 _hide_css），唔再寫死位置 */
