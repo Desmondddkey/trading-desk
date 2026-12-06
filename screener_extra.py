@@ -353,7 +353,9 @@ def _enc(df, n=WALL_BARS):
     prev, out = None, []
     vols = d["Volume"] if "Volume" in d.columns else None
     for i, (o, h, l, c) in enumerate(zip(d["Open"], d["High"], d["Low"], d["Close"])):
-        base = prev if prev is not None else c
+        # 第一根一定要用 0（絕對值）：dec() 對第一根都係 base=0，
+        # 之前用 c 做 base → 解碼出嚟變咗「相對窗口起點嘅升跌」，Y 軸會出現負數。
+        base = prev if prev is not None else 0.0
         q = [round(float(x) * 100) for x in (o, h, l, c)]
         b = round(float(base) * 100)
         try:
