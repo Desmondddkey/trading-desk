@@ -28,6 +28,12 @@ CSS = """
 .ws-chips{display:flex;gap:12px;flex-wrap:wrap}
 .ws-c{text-decoration:none;color:inherit;font-weight:700;font-size:12.5px}
 .ws-c i{font-style:normal;opacity:.55;font-size:10.5px;margin-left:2px}
+/* 手機：行業名自己一行，股票落下一行（唔准行業名同第一隻股黐埋） */
+@media(max-width:700px){
+  .ws-row{display:block;padding:5px 0}
+  .ws-ind{display:block;min-width:0;margin-bottom:3px}
+  .ws-chips{gap:10px 14px}
+}
 """
 
 
