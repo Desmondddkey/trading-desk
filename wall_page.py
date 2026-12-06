@@ -120,19 +120,19 @@ JS = r"""
        return 3;
      }
      var nAPlus=0;
-     list.forEach(function(tk){ if(grade(T[tk])===0) nAPlus++; });
+     keep.forEach(function(tk){ if(grade(T[tk])===0) nAPlus++; });
      list.sort(function(a,b){
        var ga=grade(T[a]), gb=grade(T[b]);
        if(ga!==gb) return ga-gb;
        return ((T[b]&&T[b].rs)||0)-((T[a]&&T[a].rs)||0);
      });
-     list.forEach(function(tk){
+     keep.forEach(function(tk){
        var o=T[tk];
        if(!o){ out.push('<div class="wl-card"><div class="wl-h"><a class="wl-tk" href="https://www.tradingview.com/chart/?symbol='+tk+'" target="_blank" rel="noopener">'+tk+'</a></div><div class="wl-sub">冇圖表數據</div></div>'); return; }
        out.push(card(tk,o,bars,EMA,grade(o)));
      });
      grid.innerHTML=out.join('');
-     head.textContent=list.length+' 隻（A+ '+nAPlus+'）｜按 A+ → A → B → C 排｜圖表截至 '+(d.as_of||'—');
+     head.textContent=cur+'：'+keep.length+' 隻（A+ '+nAPlus+'）｜按 A+ → A → B → C 排｜圖表截至 '+(d.as_of||'—');
    })
    .catch(function(e){
      grid.innerHTML='<div class="wl-empty">圖表包讀唔到（wall_series.json）：'+e+'</div>';
