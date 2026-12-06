@@ -1581,6 +1581,10 @@ window.addEventListener('load',HSCROLL);</script>
 .ws-c {{ font-weight: 700; }}
 .ws-c i, .mb-foot, .bn-n, .nxt-note, .nxt-hint {{ font-size: 11.5px; }}
 .mb-foot, .bn-n {{ opacity: .6; font-weight: 400; }}
+.nxt-kv, .nxt-kv .k, .nxt-kv .v {{ font-size: 12px; }}
+.nxt-kv .k {{ font-weight: 600; opacity: .68; }}
+.nxt-kv .v {{ font-weight: 700; }}
+.thi-s2, .thi-bar {{ font-size: 11.5px; }}
 </style>
 </body></html>"""
 
