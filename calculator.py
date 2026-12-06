@@ -161,12 +161,12 @@ def calc_page():
 
     # ★ 2026-10-19 Desmond：「唔好用列表揀 RISK，用方格比我揀」
     RISKS = [("0.25", "0.25%", ""), ("0.35", "0.35%", ""),
-             ("0.5", "0.50%", "SOUL 預設"),
-             ("0.75", "0.75%", ""), ("1.0", "1.00%", "上限"),
+             ("0.5", "0.50%", ""),
+             ("0.75", "0.75%", "預設"), ("1.0", "1.00%", "上限"),
              ("2.0", "2.00%", "超上限")]
     risk_opts = ""
     for v, lbl, note in RISKS:
-        _cls = ' class="on"' if v == "0.5" else ""
+        _cls = ' class="on"' if v == "0.75" else ""
         _note = f'<span class="rn">{note}</span>' if note else ""
         risk_opts += (f'<button data-v="{v}"{_cls}>'
                       f'<span class="rv">{lbl}</span>{_note}</button>')
@@ -243,7 +243,7 @@ def calc_page():
     <h3>輸入</h3>
     <div class="frow">
       <label>淨值 Net Liquidation</label>
-      <input id="c_cap" type="number" value="27400" step="100" min="1">
+      <input id="c_cap" type="number" value="30000" step="100" min="1">
     </div>
     <div class="frow">
       <label>方向 Direction</label>
@@ -267,8 +267,8 @@ def calc_page():
     <div class="frow">
       <label>止蝕模式 Stop Mode</label>
       <div class="seg" id="c_mode">
-        <button data-v="1" class="on">1 Stop</button>
-        <button data-v="3">3 Stops（Jeff Sun）</button>
+        <button data-v="1">1 Stop</button>
+        <button data-v="3" class="on">3 Stops（Jeff Sun）</button>
       </div>
     </div>
   </div>
@@ -302,7 +302,7 @@ def calc_page():
 <script>
 (function(){{
   const $ = id => document.getElementById(id);
-  let side = "BUY", mode = "1";
+  let side = "BUY", mode = "3";
 
   document.querySelectorAll("#c_side button").forEach(b => {{
     b.onclick = () => {{
@@ -322,8 +322,22 @@ def calc_page():
       run();
     }};
   }});
-  ["c_cap","c_entry","c_stop"].forEach(id => $(id).oninput = run);
-  let riskVal = "0.5";
+  // ── 2026-12-06 Desmond：止蝕自動跟 entry −3%，除非你手動改過（清空即回復自動）
+  let stopManual = false;
+  function autoStop() {{
+    if (stopManual) return;
+    var e = parseFloat($("c_entry").value);
+    if (!isFinite(e) || e <= 0) return;
+    $("c_stop").value = (e * 0.97).toFixed(2);
+  }}
+  $("c_entry").oninput = function () {{ autoStop(); run(); }};
+  $("c_stop").oninput = function () {{
+    stopManual = $("c_stop").value.trim() !== "";
+    run();
+  }};
+  $("c_cap").oninput = run;
+  autoStop();
+  let riskVal = "0.75";
   document.querySelectorAll("#c_risk button").forEach(b => {{
     b.onclick = () => {{
       riskVal = b.dataset.v;
