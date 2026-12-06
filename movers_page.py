@@ -35,7 +35,17 @@ CSS = """
 .mv-cat a{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(148,163,184,.5)}
 .mv-cat ul{margin:0;padding-left:14px}
 .mv-cat li{margin:0 0 3px}
-@media(max-width:700px){ .mv-cat{max-width:none} .mv-tbl td,.mv-tbl th{padding:6px} }
+@media(max-width:700px){
+  .mv-tbl thead{display:none}
+  .mv-tbl, .mv-tbl tbody, .mv-tbl tr, .mv-tbl td{display:block;width:auto}
+  .mv-tbl tr{border:1px solid rgba(148,163,184,.25);border-radius:9px;
+    margin:0 0 8px;padding:8px 10px}
+  .mv-tbl td{border:0;padding:1px 0}
+  .mv-tbl td[data-l]:not([data-l="Catalyst"])::before{content:attr(data-l) " ";
+    opacity:.5;font-size:11px}
+  .mv-tbl td.mv-cat{margin-top:4px}
+  .mv-cat ul{padding-left:15px}
+}
 """
 
 
@@ -102,11 +112,11 @@ def build():
             f'<span class="mv-nm">{r.get("name","")}</span></td>'
             f'<td class="mv-v mv-up">+{_n(r.get("chg"),2)}%</td>'
             f'<td class="mv-v">${r.get("dvol_m",0)}M</td>'
-            f'<td class="mv-v">{_n(r.get("rs"),0)}</td>'
-            f'<td class="mv-v">{_n(r.get("ext"),2)}</td>'
-            f'<td class="mv-v">{_n(r.get("d52"),1)}</td>'
-            f'<td>{ap}</td>'
-            f'<td class="mv-cat">{cat}</td></tr>')
+            f'<td class="mv-v" data-l="RS">{_n(r.get("rs"),0)}</td>'
+            f'<td class="mv-v" data-l="EXT">{_n(r.get("ext"),2)}</td>'
+            f'<td class="mv-v" data-l="距52高">{_n(r.get("d52"),1)}</td>'
+            f'<td data-l="判定">{ap}</td>'
+            f'<td class="mv-cat" data-l="Catalyst">{cat}</td></tr>')
     body.append("</tbody></table></div>")
     return title, "".join(body), base_payload()
 
