@@ -269,7 +269,7 @@ JS = r"""
       +'<div class="wl-sub">'+(o.s||'')+(o.i?(' · '+o.i):'')+'</div>'
       +'<div class="wl-num">收 '+n(o.c,2)+' <span class="'+cls+'">('+chg+')</span> · ATR% '+n(o.atr,1)+' · ADR% '+n(o.adr,1)+'</div>'
       +svg.join('')
-      +'<div class="wl-f"><span class="'+(o.rs!==null&&o.rs>=70?'wl-rs70':'')+'">RS '+n(o.rs,0)+'</span>'
+      +'<div class="wl-f"><span>RS <b class="'+(o.rs!==null&&o.rs>=70?'wl-rs70':'')+'" style="font-weight:700">'+n(o.rs,0)+'</b></span>'
       +'<span>EXT <b class="'+extcls+'" style="font-weight:700">'+extv+'</b></span>'
       +'<span>TIGHT '+n(o.tg,0)+'</span><span class="'+(o.d52!==null&&o.d52<0?'wl-d52neg':'')+'">距52高 '+n(o.d52,1)+'%</span></div>'
       +'</div>';
