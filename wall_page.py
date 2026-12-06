@@ -145,8 +145,7 @@ JS = r"""
       if(p.length<4||p.some(isNaN)) return;
       var base = prev===null ? 0 : prev;
       var o=p[0]+base,h=p[1]+base,l=p[2]+base,c=p[3]+base;
-      arr.push([o/100,h/100,l/100,c/100, (p.length>4?p[4]:0)]);
-      prev=c*100;   // ★ base 要用「仙」做單位，同 _enc 嘅 q-b 對齊
+      arr.push([o/100,h/100,l/100,c/100, (p.length>4?p[4]:0)]); prev=c;
     });
     return arr;
   }
