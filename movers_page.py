@@ -41,6 +41,11 @@ CSS = """
   .mv-tbl tr{border:1px solid rgba(148,163,184,.25);border-radius:9px;
     margin:0 0 8px;padding:8px 10px}
   .mv-tbl td{border:0;padding:1px 0}
+  /* 數字排成一行，唔好逐個獨佔一行 */
+  .mv-tbl td.mv-v{display:inline-block;margin:2px 10px 0 0}
+  .mv-tbl td[data-l="判定"]{display:inline-block;margin-top:2px}
+  /* 新聞標題一定要斷行，唔可以切走 */
+  .mv-cat li, .mv-cat a{overflow-wrap:anywhere;word-break:break-word}
   .mv-tbl td[data-l]:not([data-l="Catalyst"])::before{content:attr(data-l) " ";
     opacity:.5;font-size:11px}
   .mv-tbl td.mv-cat{margin-top:4px}
