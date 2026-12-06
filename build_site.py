@@ -1103,14 +1103,6 @@ SIDEBAR_LINKS = [
     ("_pinned", "", "每日流程", "process.html"),
     ("_pinned", "", "使用手冊", "howto.html"),
 
-    ("_grp", "HERMES"),
-    ("_link", None, "Hermes 目錄", "hermesdir.html"),
-    ("_link", None, "Hermes 技能", "skills.html"),
-    ("_link", None, "系統地圖", "sysmap.html"),
-    ("_link", None, "DATABASE", "datahealth.html"),
-    ("_link", None, "Job 監控", "jobboard.html"),
-    ("_link", None, "收工標準", "finish.html"),
-
     ("_grp", "市場"),
     ("_link", None, "MARKET REGIME", "regime_mri.html"),
     ("_link", None, "環境熱力圖", "regimeheat.html"),
@@ -1170,6 +1162,7 @@ SIDEBAR_LINKS = [
     ("_link", None, "倉位計算機", "calculator.html"),
 
     ("_grp", "PLAYBOOK"),
+    ("_link", None, "1CM Playbook", "cmplaybook.html"),
     ("_link", None, "Luk 手冊", "lukplaybook.html"),
     ("_link", None, "Qullamaggie 手冊", "qmb.html"),
     ("_link", None, "系統房間", "room.html"),
@@ -1200,10 +1193,17 @@ SIDEBAR_LINKS = [
     ("_link", None, "Martin Luk", "martinluk.html"),
     ("_link", None, "Market Pulse", "levelup.html"),
 
+    ("_grp", "HERMES"),
+    ("_link", None, "Hermes 目錄", "hermesdir.html"),
+    ("_link", None, "Hermes 技能", "skills.html"),
+    ("_link", None, "系統地圖", "sysmap.html"),
+    ("_link", None, "DATABASE", "datahealth.html"),
+    ("_link", None, "Job 監控", "jobboard.html"),
+    ("_link", None, "收工標準", "finish.html"),
+
     # ★ 2026-10-20 Desmond：LOG BOOK 貼側欄最底，唔屬於任何分組
     ("_bottom", "", "LOG BOOK", "logbook.html"),
 ]
-
 SIDEBAR_JS = """
 (function(){
   var sb=document.getElementById('sb'), tg=document.getElementById('sbtoggle');
@@ -2440,6 +2440,15 @@ def build():
         log(f"✓ today.html ({len(_tdb)//1024} KB)")
     except Exception as _e_td:                              # noqa: BLE001
         log(f"⚠ 今日頁失敗：{type(_e_td).__name__}: {_e_td}")
+
+    # ── ★ 2026-12-06 1CHARTMASTER PLAYBOOK（PLAYBOOK 分組）──
+    try:
+        import cm_playbook_page as _cmp
+        _ct, _cb, _cp = _cmp.build()
+        pages["cmplaybook"] = (_ct, _cb, base)
+        log(f"✓ cmplaybook.html ({len(_cb)//1024} KB)")
+    except Exception as _e_cmp:                             # noqa: BLE001
+        log(f"⚠ 1CM Playbook 失敗：{type(_e_cmp).__name__}: {_e_cmp}")
 
     # ── ★ 2026-12-06 Top Movers（升幅 + catalyst）──
     try:
