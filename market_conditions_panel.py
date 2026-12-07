@@ -83,7 +83,12 @@ def html():
 
     greens = sum(1 for k in ("above20", "above50", "above200")
                  if (br.get(k) or 0) >= 60)
-    if greens >= 2:
+    _m1 = (d.get("perf") or {}).get("m1")
+    _dist = (d.get("dist") or {}).get("n25") or 0
+    # 任何一項否決就唔准 Positive：distribution ≥5（Correction）或 1M < −3%
+    if _dist >= 5 or (_m1 is not None and _m1 <= -3):
+        head_tag = ("Negative", C_DN)
+    elif greens >= 2 and (_m1 is None or _m1 > 0):
         head_tag = ("Positive", C_UP)
     elif greens == 0:
         head_tag = ("Negative", C_DN)
@@ -164,7 +169,7 @@ def html():
     p.append(f'<p class="mc-note">{d.get("na", "")}<br>'
              f'Distribution rule：{dist.get("rule", "")}<br>'
              f'Breadth tag：≥60 Positive／40–59 Neutral／&lt;40 Negative；'
-             f'Market Conditions tag = 三條廣度之中有幾多條 ≥60（≥2 Positive、0 Negative）。</p>')
+             f'Market Conditions tag：distribution ≥5 或 1M ≤ −3% 一律 Negative；否則 三條廣度 ≥2 條 ≥60 且 1M>0 = Positive；0 條 ≥60 = Negative；其餘 Neutral。</p>')
     p.append('</div>')
     return "".join(p)
 
