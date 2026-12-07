@@ -380,7 +380,16 @@ def panel_html() -> str:
             f'<span style="color:{C_S4}">S4 {r.get("s4", "—")}%</span> · '
             f'ΔS2 {d2s} · <b style="color:{col}">{lb}</b></div></div>')
 
-    h = ['<section class="nxt-panel" id="panel-theme">', perf_html(), head,
+    import leadership_panel as _mlp
+    _ml_html = _mlp.html()
+    _tabs = ('<div class="ml-tabs">'
+             '<button class="ml-b on" data-ml="0">主題</button>'
+             '<button class="ml-b" data-ml="1">Market Leadership</button></div>')
+    h = ['<section class="nxt-panel" id="panel-theme">',
+         '<style>' + _mlp.CSS + '</style>', _tabs,
+         '<div id="mlPanel" style="display:none">' + _ml_html + '</div>',
+         '<div id="thPanel">',
+         perf_html(), head,
          f'<p class="nxt-note" style="margin:0 0 8px">{d.get("as_of", "—")}｜'
          f'覆蓋 {d.get("covered", "—")}/{d.get("universe", "—")} 隻'
          f'（歷史不足 {d.get("universe", 0) - d.get("covered", 0)} 隻剔除）</p>',
@@ -412,6 +421,16 @@ def panel_html() -> str:
          '健康 = S2% − S4%：≥+5 Strong、≥−15 Healthy、≥−35 Neutral、其餘 Weak。'
          '<br>呢個係按定義自建，唔係 Deepvue 原指標；我哋池係流動股 '
          f'{d.get("universe", "—")} 隻，唔可以同全美股家數直接比。</p></div>',
+         '</div>',
+         '<script>(function(){'
+         'var bs=[].slice.call(document.querySelectorAll(".ml-b"));'
+         'if(!bs.length) return;'
+         'bs.forEach(function(b){b.addEventListener("click",function(){'
+         'var m=b.dataset.ml==="1";'
+         'var ml=document.getElementById("mlPanel"),th=document.getElementById("thPanel");'
+         'if(ml) ml.style.display=m?"":"none"; if(th) th.style.display=m?"none":"";'
+         'bs.forEach(function(x){x.classList.toggle("on",x===b)});});});'
+         '})();</script>',
          '</section>']
     return "".join(h)
 
