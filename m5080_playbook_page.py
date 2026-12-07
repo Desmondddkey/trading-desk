@@ -24,6 +24,15 @@ CSS = """
 .mp-neg{color:#ef4444;font-weight:700}
 .mp-box{border:1px solid rgba(148,163,184,.25);border-radius:10px;padding:12px;margin:10px 0}
 .mp-box h4{margin:0 0 6px;font-size:13px}
+.mp-cards{display:none}
+.mp-card{border:1px solid rgba(148,163,184,.22);border-radius:9px;padding:9px 10px;margin-bottom:8px}
+.mp-card .tk{font-weight:800;font-size:13px}
+.mp-card .row{font-size:12px;margin-top:3px;display:flex;justify-content:space-between;gap:10px}
+.mp-card .row span:last-child{font-variant-numeric:tabular-nums}
+@media(max-width:700px){
+  .mp-scroll{display:none}
+  .mp-cards{display:block}
+}
 .mp-src{font-size:11.5px;opacity:.6;margin-top:18px;line-height:1.6}
 """
 
@@ -67,6 +76,29 @@ BODY = """
           <td class="mp-num">138.81（12/4）</td><td class="mp-num">−43.0%</td></tr>
     </tbody>
   </table></div>
+
+  <div class="mp-cards">
+    <div class="mp-card"><div class="tk">Intel</div>
+      <div class="row"><span>最高 6/30</span><span>142.35</span></div>
+      <div class="row"><span>跌一半</span><span>71.17</span></div>
+      <div class="row"><span>最新 11/25</span><span>49.16</span></div>
+      <div class="row"><span>距最高</span><span class="mp-neg">−65.5%</span></div></div>
+    <div class="mp-card"><div class="tk">Coinbase</div>
+      <div class="row"><span>最高 2025-07-18</span><span>444.65</span></div>
+      <div class="row"><span>跌一半</span><span>222.32</span></div>
+      <div class="row"><span>最新 12/4</span><span>90.67</span></div>
+      <div class="row"><span>距最高</span><span class="mp-neg">−79.6%</span></div></div>
+    <div class="mp-card"><div class="tk">MicroStrategy</div>
+      <div class="row"><span>最高 2025-07-16</span><span>457.22</span></div>
+      <div class="row"><span>跌一半</span><span>228.61</span></div>
+      <div class="row"><span>最新 12/4</span><span>63.53</span></div>
+      <div class="row"><span>距最高</span><span class="mp-neg">−86.1%</span></div></div>
+    <div class="mp-card"><div class="tk">NVIDIA</div>
+      <div class="row"><span>最高 10/6</span><span>243.37</span></div>
+      <div class="row"><span>跌一半</span><span>121.69</span></div>
+      <div class="row"><span>最新 12/4</span><span>138.81</span></div>
+      <div class="row"><span>距最高</span><span>−43.0%</span></div></div>
+  </div>
   <div style="font-size:12px;opacity:.7;margin-top:6px">
     NVIDIA 未跌到一半線（最低 124.50 距一半線只差 2.81）—— 圖中標題：「英偉達離這兩條線多遠」。
   </div>
