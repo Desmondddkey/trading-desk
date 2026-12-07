@@ -8,7 +8,7 @@
  "diff": "CHOP",
  "opp": "觀察：等待 breadth 或結構確認",
  "delta": null,
- "mmtw": 40.96,
+ "mmtw": 41.04,
  "mmtw_rising": false,
  "oversold": false,
  "mmfi": 37.25,
@@ -49,14 +49,14 @@
    "name": "VIX 風險",
    "w": 10,
    "s": 7.0,
-   "d": "23.7｜HOLD 持倉觀察"
+   "d": "23.8｜HOLD 持倉觀察"
   },
   {
    "n": 6,
    "name": "RSP vs SPY",
    "w": 10,
    "s": 10.0,
-   "d": "21D +2.30%｜闊·普漲"
+   "d": "21D +2.31%｜闊·普漲"
   },
   {
    "n": 7,
@@ -66,5 +66,5 @@
    "d": "12 月 +1.0%｜季節順風"
   }
  ],
- "updated": "02:40"
+ "updated": "02:45"
 }
