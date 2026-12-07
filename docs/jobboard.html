@@ -8,7 +8,7 @@
   if(v){try{v=JSON.parse(v);}catch(e){}
     if(v==='dark'||v==='light')document.documentElement.setAttribute('data-theme',v);}
 }catch(e){}})();</script>
-<link rel="stylesheet" href="site.css?v=2026-12-07 17:47"><script src="sortable.js?v=2026-12-07 17:47"></script><script src="colctl.js?v=2026-12-07 17:47"></script>
+<link rel="stylesheet" href="site.css?v=2026-12-07 18:50"><script src="sortable.js?v=2026-12-07 18:50"></script><script src="colctl.js?v=2026-12-07 18:50"></script>
 <style>/* 圖表跟主題（每個頁面自帶，唔靠 site.css 順序） */
 .fig-dark{display:none}
 img.fig-light,img.fig-dark{max-width:100%;height:auto}
@@ -21,7 +21,7 @@ html[data-theme="dark"] .fig-light{display:none}
 /* ★ 自動更新：用返原來網址，頁面發現有新 build 就自己 reload 一次
    唔會迴圈：sessionStorage 記住已 reload 過嘅版本 */
 (function(){
-  var BV="2026-12-07 17:47";
+  var BV="2026-12-07 18:50";
   try{
     if(sessionStorage.getItem('hv')===BV) return;
   }catch(e){}
@@ -42,7 +42,7 @@ html[data-theme="dark"] .fig-light{display:none}
     .catch(function(){});
 })();
 </script>
-<button id="navtoggle" aria-label="選單" aria-expanded="false">☰</button><div id="navoverlay"></div><button id="sbtoggle" title="收合側欄">&lsaquo;</button><aside id="sb"><a class="brand" href="index.html">HI! Desmond<span class="bld">12-07 17:49</span></a><button id="themebtn">🌙 深色</button><a href="nel.html#list" data-pin="1"><span class="i"></span><span class="lbl">FOCUS</span></a><a href="process.html" data-pin="1"><span class="i"></span><span class="lbl">每日流程</span></a><a href="howto.html" data-pin="1"><span class="i"></span><span class="lbl">使用手冊</span></a><details class="gw"><summary class="grp">市場</summary><div class="gl"><a href="regime_mri.html"><span class="ab">MA</span><span class="lbl">MARKET REGIME</span></a><a href="app.html"><span class="ab">Ap</span><span class="lbl">App</span></a><a href="setupedge.html"><span class="ab">Se</span><span class="lbl">Setup Edge</span></a><a href="regimeheat.html"><span class="ab">環境</span><span class="lbl">環境熱力圖</span></a><a href="briefing.html"><span class="ab">市場</span><span class="lbl">市場簡報</span></a><a href="mm.html"><span class="ab">Ma</span><span class="lbl">Market Monitor</span></a><a href="topwatch.html"><span class="ab">頂部</span><span class="lbl">頂部觀察</span></a><a href="qqqstruct.html"><span class="ab">QQ</span><span class="lbl">QQQ 雙結構</span></a><a href="mmmodel.html"><span class="ab">MM</span><span class="lbl">MM Model</span></a><a href="margin.html"><span class="ab">保證</span><span class="lbl">保證金債務</span></a><a href="putcall.html"><span class="ab">Pu</span><span class="lbl">Put/Call</span></a><a href="ntmflow.html"><span class="ab">期權</span><span class="lbl">期權資金流</span></a><a href="feargauge.html"><span class="ab">投降</span><span class="lbl">投降儀表</span></a><a href="stage.html"><span class="ab">St</span><span class="lbl">Stage Analysis</span></a></div></details><details class="gw"><summary class="grp">主題</summary><div class="gl"><a href="sectorrot.html"><span class="ab">行業</span><span class="lbl">行業輪動</span></a><a href="sectorrot2.html"><span class="ab">行業</span><span class="lbl">行業輪動 v2</span></a><a href="rsboard.html"><span class="ab">RS</span><span class="lbl">RS THEME</span></a><a href="sectors.html"><span class="ab">Se</span><span class="lbl">Sectors</span></a></div></details><details class="gw"><summary class="grp">選股</summary><div class="gl"><a href="screener.html"><span class="ab">Sc</span><span class="lbl">Scan</span></a><a href="movers.html"><span class="ab">To</span><span class="lbl">Top Movers</span></a><a href="dailyscan.html"><span class="ab">Da</span><span class="lbl">Daily Scan</span></a><a href="alerts.html"><span class="ab">Se</span><span class="lbl">Setup Alert</span></a><a href="leaders.html"><span class="ab">RS</span><span class="lbl">RS Leader</span></a><a href="rsnewhigh.html"><span class="ab">RS</span><span class="lbl">RS 新高領先股</span></a><a href="rsbeforeprice.html"><span class="ab">RS</span><span class="lbl">RS Before Price</span></a><a href="cm.html"><span class="ab">RS</span><span class="lbl">RS Pullback</span></a><a href="week.html"><span class="ab">We</span><span class="lbl">Weekly MM</span></a><a href="rsscan.html"><span class="ab">RS</span><span class="lbl">RS Daily Scan</span></a><a href="fatpitch.html"><span class="ab">A+</span><span class="lbl">A+ 機會掃描（Jeff Sun）</span></a><a href="wave.html"><span class="ab">大市</span><span class="lbl">大市 → 行業 → 個股</span></a><a href="tightscan.html"><span class="ab">Ti</span><span class="lbl">Tight Range</span></a><a href="setups.html"><span class="ab">Th</span><span class="lbl">The Plan</span></a><a href="earningscal.html"><span class="ab">財報</span><span class="lbl">財報日曆</span></a><a href="yoyo_ball.html"><span class="ab">YO</span><span class="lbl">YOYO Ball</span></a><a href="regime.html"><span class="ab">Se</span><span class="lbl">Setup 矩陣</span></a></div></details><details class="gw"><summary class="grp">成績</summary><div class="gl"><a href="thinkinr.html"><span class="ab">Th</span><span class="lbl">Think in R</span></a><a href="backtest.html"><span class="ab">Ba</span><span class="lbl">Backtest</span></a><a href="audit.html"><span class="ab">系統</span><span class="lbl">系統審計</span></a><a href="edgeimprove.html"><span class="ab">Ed</span><span class="lbl">Edge Improving</span></a><a href="positioning.html"><span class="ab">Po</span><span class="lbl">Positioning</span></a><a href="review.html"><span class="ab">Re</span><span class="lbl">Review</span></a><a href="review2.html"><span class="ab">覆盤</span><span class="lbl">覆盤（R／期望值）</span></a><a href="calculator.html"><span class="ab">倉位</span><span class="lbl">倉位計算機</span></a></div></details><details class="gw"><summary class="grp">PLAYBOOK</summary><div class="gl"><a href="cmplaybook.html"><span class="ab">1C</span><span class="lbl">1CM Playbook</span></a><a href="m5080.html"><span class="ab">50</span><span class="lbl">50/80 規律</span></a><a href="lukplaybook.html"><span class="ab">Lu</span><span class="lbl">Luk 手冊</span></a><a href="qmb.html"><span class="ab">Qu</span><span class="lbl">Qullamaggie 手冊</span></a><a href="room.html"><span class="ab">系統</span><span class="lbl">系統房間</span></a><a href="https://jfsrev.substack.com/p/my-trading-tools-process-routine" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">Jeff Sun 工具/流程</span></a><a href="https://traderslab.gitbook.io/primetrading" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">PrimeTrading 手冊</span></a><a href="https://qullamaggie.net/" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">Qullamaggie</span></a><a href="https://qullamaggie.com/my-3-timeless-setups-that-have-made-me-tens-of-millions/" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">QM 3 個 setups</span></a><a href="https://qullamaggie.net/alex-desjardinss-method/" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">Alex Desjardins 方法</span></a><details class="gw pinfold"><summary class="grp"> 方法</summary><div class="gl"><a href="vantharp.html"><span class="ab">Va</span><span class="lbl">Van Tharp 五法</span></a><a href="optledger.html"><span class="ab">優化</span><span class="lbl">優化帳本</span></a><a href="setupfactory.html"><span class="ab">Se</span><span class="lbl">Setup Factory</span></a><a href="cycle.html"><span class="ab">成長</span><span class="lbl">成長週期</span></a></div></details><details class="gw pinfold"><summary class="grp"> MODEL BOOK</summary><div class="gl"><a href="modelbook.html"><span class="ab">概覽</span><span class="lbl">概覽</span></a><a href="mb_top250.html"><span class="ab">To</span><span class="lbl">Top 250 US Gainers</span></a><a href="modelbook.html#cases"><span class="ab">量化</span><span class="lbl">量化案例庫</span></a></div></details></div></details><details class="gw"><summary class="grp">外部數據</summary><div class="gl"><a href="external.html"><span class="ab">外部</span><span class="lbl">外部數據源</span></a><a href="martinluk.html"><span class="ab">Ma</span><span class="lbl">Martin Luk</span></a><a href="levelup.html"><span class="ab">Ma</span><span class="lbl">Market Pulse</span></a></div></details><details class="gw" open><summary class="grp">HERMES</summary><div class="gl"><a href="hermesdir.html"><span class="ab">He</span><span class="lbl">Hermes 目錄</span></a><a href="skills.html"><span class="ab">He</span><span class="lbl">Hermes 技能</span></a><a href="sysmap.html"><span class="ab">系統</span><span class="lbl">系統地圖</span></a><a href="datahealth.html"><span class="ab">DA</span><span class="lbl">DATABASE</span></a><a href="jobboard.html" class="on"><span class="ab">Jo</span><span class="lbl">Job 監控</span></a><a href="finish.html"><span class="ab">收工</span><span class="lbl">收工標準</span></a></div></details><div class="sbbtm"><a href="logbook.html" data-bottom="1"><span class="ab">LO</span><span class="lbl">LOG BOOK</span></a></div></aside>
+<button id="navtoggle" aria-label="選單" aria-expanded="false">☰</button><div id="navoverlay"></div><button id="sbtoggle" title="收合側欄">&lsaquo;</button><aside id="sb"><a class="brand" href="index.html">HI! Desmond<span class="bld">12-07 18:52</span></a><button id="themebtn">🌙 深色</button><a href="nel.html#list" data-pin="1"><span class="i"></span><span class="lbl">FOCUS</span></a><a href="process.html" data-pin="1"><span class="i"></span><span class="lbl">每日流程</span></a><a href="howto.html" data-pin="1"><span class="i"></span><span class="lbl">使用手冊</span></a><details class="gw"><summary class="grp">市場</summary><div class="gl"><a href="regime_mri.html"><span class="ab">MA</span><span class="lbl">MARKET REGIME</span></a><a href="app.html"><span class="ab">Ap</span><span class="lbl">App</span></a><a href="setupedge.html"><span class="ab">Se</span><span class="lbl">Setup Edge</span></a><a href="regimeheat.html"><span class="ab">環境</span><span class="lbl">環境熱力圖</span></a><a href="briefing.html"><span class="ab">市場</span><span class="lbl">市場簡報</span></a><a href="mm.html"><span class="ab">Ma</span><span class="lbl">Market Monitor</span></a><a href="topwatch.html"><span class="ab">頂部</span><span class="lbl">頂部觀察</span></a><a href="qqqstruct.html"><span class="ab">QQ</span><span class="lbl">QQQ 雙結構</span></a><a href="mmmodel.html"><span class="ab">MM</span><span class="lbl">MM Model</span></a><a href="margin.html"><span class="ab">保證</span><span class="lbl">保證金債務</span></a><a href="putcall.html"><span class="ab">Pu</span><span class="lbl">Put/Call</span></a><a href="ntmflow.html"><span class="ab">期權</span><span class="lbl">期權資金流</span></a><a href="feargauge.html"><span class="ab">投降</span><span class="lbl">投降儀表</span></a><a href="stage.html"><span class="ab">St</span><span class="lbl">Stage Analysis</span></a></div></details><details class="gw"><summary class="grp">主題</summary><div class="gl"><a href="sectorrot.html"><span class="ab">行業</span><span class="lbl">行業輪動</span></a><a href="sectorrot2.html"><span class="ab">行業</span><span class="lbl">行業輪動 v2</span></a><a href="rsboard.html"><span class="ab">RS</span><span class="lbl">RS THEME</span></a><a href="sectors.html"><span class="ab">Se</span><span class="lbl">Sectors</span></a></div></details><details class="gw"><summary class="grp">選股</summary><div class="gl"><a href="screener.html"><span class="ab">Sc</span><span class="lbl">Scan</span></a><a href="movers.html"><span class="ab">To</span><span class="lbl">Top Movers</span></a><a href="dailyscan.html"><span class="ab">Da</span><span class="lbl">Daily Scan</span></a><a href="alerts.html"><span class="ab">Se</span><span class="lbl">Setup Alert</span></a><a href="leaders.html"><span class="ab">RS</span><span class="lbl">RS Leader</span></a><a href="rsnewhigh.html"><span class="ab">RS</span><span class="lbl">RS 新高領先股</span></a><a href="rsbeforeprice.html"><span class="ab">RS</span><span class="lbl">RS Before Price</span></a><a href="cm.html"><span class="ab">RS</span><span class="lbl">RS Pullback</span></a><a href="week.html"><span class="ab">We</span><span class="lbl">Weekly MM</span></a><a href="rsscan.html"><span class="ab">RS</span><span class="lbl">RS Daily Scan</span></a><a href="fatpitch.html"><span class="ab">A+</span><span class="lbl">A+ 機會掃描（Jeff Sun）</span></a><a href="wave.html"><span class="ab">大市</span><span class="lbl">大市 → 行業 → 個股</span></a><a href="tightscan.html"><span class="ab">Ti</span><span class="lbl">Tight Range</span></a><a href="setups.html"><span class="ab">Th</span><span class="lbl">The Plan</span></a><a href="earningscal.html"><span class="ab">財報</span><span class="lbl">財報日曆</span></a><a href="yoyo_ball.html"><span class="ab">YO</span><span class="lbl">YOYO Ball</span></a><a href="regime.html"><span class="ab">Se</span><span class="lbl">Setup 矩陣</span></a></div></details><details class="gw"><summary class="grp">成績</summary><div class="gl"><a href="thinkinr.html"><span class="ab">Th</span><span class="lbl">Think in R</span></a><a href="backtest.html"><span class="ab">Ba</span><span class="lbl">Backtest</span></a><a href="audit.html"><span class="ab">系統</span><span class="lbl">系統審計</span></a><a href="edgeimprove.html"><span class="ab">Ed</span><span class="lbl">Edge Improving</span></a><a href="positioning.html"><span class="ab">Po</span><span class="lbl">Positioning</span></a><a href="review.html"><span class="ab">Re</span><span class="lbl">Review</span></a><a href="review2.html"><span class="ab">覆盤</span><span class="lbl">覆盤（R／期望值）</span></a><a href="calculator.html"><span class="ab">倉位</span><span class="lbl">倉位計算機</span></a></div></details><details class="gw"><summary class="grp">PLAYBOOK</summary><div class="gl"><a href="cmplaybook.html"><span class="ab">1C</span><span class="lbl">1CM Playbook</span></a><a href="m5080.html"><span class="ab">50</span><span class="lbl">50/80 規律</span></a><a href="lukplaybook.html"><span class="ab">Lu</span><span class="lbl">Luk 手冊</span></a><a href="qmb.html"><span class="ab">Qu</span><span class="lbl">Qullamaggie 手冊</span></a><a href="room.html"><span class="ab">系統</span><span class="lbl">系統房間</span></a><a href="https://jfsrev.substack.com/p/my-trading-tools-process-routine" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">Jeff Sun 工具/流程</span></a><a href="https://traderslab.gitbook.io/primetrading" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">PrimeTrading 手冊</span></a><a href="https://qullamaggie.net/" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">Qullamaggie</span></a><a href="https://qullamaggie.com/my-3-timeless-setups-that-have-made-me-tens-of-millions/" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">QM 3 個 setups</span></a><a href="https://qullamaggie.net/alex-desjardinss-method/" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">Alex Desjardins 方法</span></a><details class="gw pinfold"><summary class="grp"> 方法</summary><div class="gl"><a href="vantharp.html"><span class="ab">Va</span><span class="lbl">Van Tharp 五法</span></a><a href="optledger.html"><span class="ab">優化</span><span class="lbl">優化帳本</span></a><a href="setupfactory.html"><span class="ab">Se</span><span class="lbl">Setup Factory</span></a><a href="cycle.html"><span class="ab">成長</span><span class="lbl">成長週期</span></a></div></details><details class="gw pinfold"><summary class="grp"> MODEL BOOK</summary><div class="gl"><a href="modelbook.html"><span class="ab">概覽</span><span class="lbl">概覽</span></a><a href="mb_top250.html"><span class="ab">To</span><span class="lbl">Top 250 US Gainers</span></a><a href="modelbook.html#cases"><span class="ab">量化</span><span class="lbl">量化案例庫</span></a></div></details></div></details><details class="gw"><summary class="grp">外部數據</summary><div class="gl"><a href="external.html"><span class="ab">外部</span><span class="lbl">外部數據源</span></a><a href="martinluk.html"><span class="ab">Ma</span><span class="lbl">Martin Luk</span></a><a href="levelup.html"><span class="ab">Ma</span><span class="lbl">Market Pulse</span></a></div></details><details class="gw" open><summary class="grp">HERMES</summary><div class="gl"><a href="hermesdir.html"><span class="ab">He</span><span class="lbl">Hermes 目錄</span></a><a href="skills.html"><span class="ab">He</span><span class="lbl">Hermes 技能</span></a><a href="sysmap.html"><span class="ab">系統</span><span class="lbl">系統地圖</span></a><a href="datahealth.html"><span class="ab">DA</span><span class="lbl">DATABASE</span></a><a href="jobboard.html" class="on"><span class="ab">Jo</span><span class="lbl">Job 監控</span></a><a href="finish.html"><span class="ab">收工</span><span class="lbl">收工標準</span></a></div></details><div class="sbbtm"><a href="logbook.html" data-bottom="1"><span class="ab">LO</span><span class="lbl">LOG BOOK</span></a></div></aside>
 <div class="wrap">
 <style>
 .jb-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
@@ -152,7 +152,102 @@ function jbFilter(mode,btn){
     if(mode!=='all') g.open = vis;
   });
 }
-</script><h2>🍳 Job 監控 <small>所有常駐 job 狀態</small></h2><p class="crumb">本機讀取 <code>~/AppData/Local/hermes/cron/</code>｜生成 2026-12-07｜<b>111</b> 個 job 註冊｜<a href="https://desmondddkey.github.io/trading-desk/index.html">回主頁</a></p><div class="jb-stats"><div class="jb-stat"><div class="v jb-ok">97</div><div class="k">正常</div></div><div class="jb-stat"><div class="v jb-err">5</div><div class="k">失敗</div></div><div class="jb-stat"><div class="v jb-none">2</div><div class="k">從未跑過</div></div><div class="jb-stat"><div class="v jb-none">7</div><div class="k">已停用</div></div><div class="jb-stat"><div class="v jb-err">5</div><div class="k">未關閉事故</div></div></div><div class="card"><h2>🚨 需要處理 <small>5 個 job 失敗</small></h2><div style="padding:12px 16px"><div style="padding:9px 0;border-bottom:1px solid rgba(128,128,128,.16);font-size:12.5px"><b>trading-os-tests</b> <code style="font-size:12.0px">9ad4e340ccea</code><br><span class="jb-err" style="font-size:12.0px">8 分鐘前｜+ [] : 以下描述對應嘅 job 已唔存在 —— 應刪：[&#x27;site-rebuild-1730&#x27;]</span></div><div style="padding:9px 0;border-bottom:1px solid rgba(128,128,128,.16);font-size:12.5px"><b>impeccable-guard-weekly</b> <code style="font-size:12.0px">0cbed7057efa</code><br><span class="jb-err" style="font-size:12.0px">2 日前｜Script timed out after 3600s: C:\Users\rain0\AppData\Local\hermes\scripts\impeccable_guard_cron.py</span></div><div style="padding:9px 0;border-bottom:1px solid rgba(128,128,128,.16);font-size:12.5px"><b>modelbook-all-weekly</b> <code style="font-size:12.0px">ebafc5a80d36</code><br><span class="jb-err" style="font-size:12.0px">2 日前｜  Model Book 案例庫＋重建頁: rc=1 KeyError: &#x27;cases&#x27;</span></div><div style="padding:9px 0;border-bottom:1px solid rgba(128,128,128,.16);font-size:12.5px"><b>modelbook-weekly</b> <code style="font-size:12.0px">be337a022904</code><br><span class="jb-err" style="font-size:12.0px">2 日前｜KeyError: &#x27;cases&#x27;</span></div><div style="padding:9px 0;border-bottom:1px solid rgba(128,128,128,.16);font-size:12.5px"><b>site-rebuild-preclose</b> <code style="font-size:12.0px">5866b5234686</code><br><span class="jb-err" style="font-size:12.0px">2 日前｜FAILED</span></div></div></div><div class="jb-filters"><button class="on" onclick="jbFilter('all',this)">全部 111</button><button onclick="jbFilter('err',this)">🚨 失敗 5</button><button onclick="jbFilter('on',this)">✅ 運作中 102</button><button onclick="jbFilter('never',this)">⚪ 從未跑 2</button><button onclick="jbFilter('must',this)">📌 一定要睇 12</button><button onclick="jbFilter('eye',this)">👀 有時間睇 30</button></div><details class="jb-group" data-cat="act" open><summary><b>📌 今日行動</b> · 直接影響你今日買咩、幾時出<span class="jb-g-n">12 個</span></summary><div class="jb-grid"><div class="jb-card" data-state="ok" data-cat="act" data-pri="📌"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">📌 setup-alerts<span class="jb-cat">📌 今日行動</span></div><div class="jb-purpose">6 種 setup 嘅即時入場警報（每分鐘掃）。冇訊息＝冇 setup 成立，唔係壞。</div><div class="jb-meta"><span class="jb-sched">* 21-23,0 * * 1-5</span>｜16 小時前｜下次 12-07T21:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">setup_alerts_cron.py</span><span class="jb-chip">→ telegram:322829419,local</span><span class="jb-chip">輸出 12-07 00:59</span><span class="jb-chip">82a425b3367b</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 22:54</span><span class="jb-log-s">completed</span><span>3.0s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 21:38</span><span class="jb-log-s">completed</span><span>0.5s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 00:57</span><span class="jb-log-s">completed</span><span>0.5s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 00:38</span><span class="jb-log-s">completed</span><span>0.5s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 23:53</span><span class="jb-log-s">completed</span><span>0.5s</span></div></div><div class="jb-pre"># Cron Job: setup-alerts
+</script><h2>🍳 Job 監控 <small>所有常駐 job 狀態</small></h2><p class="crumb">本機讀取 <code>~/AppData/Local/hermes/cron/</code>｜生成 2026-12-07｜<b>111</b> 個 job 註冊｜<a href="https://desmondddkey.github.io/trading-desk/index.html">回主頁</a></p><div class="jb-stats"><div class="jb-stat"><div class="v jb-ok">97</div><div class="k">正常</div></div><div class="jb-stat"><div class="v jb-err">5</div><div class="k">失敗</div></div><div class="jb-stat"><div class="v jb-none">2</div><div class="k">從未跑過</div></div><div class="jb-stat"><div class="v jb-none">7</div><div class="k">已停用</div></div><div class="jb-stat"><div class="v jb-err">5</div><div class="k">未關閉事故</div></div></div><div class="card"><h2>🚨 需要處理 <small>5 個 job 失敗</small></h2><div style="padding:12px 16px"><div style="padding:9px 0;border-bottom:1px solid rgba(128,128,128,.16);font-size:12.5px"><b>trading-os-tests</b> <code style="font-size:12.0px">9ad4e340ccea</code><br><span class="jb-err" style="font-size:12.0px">1 小時前｜+ [] : 以下描述對應嘅 job 已唔存在 —— 應刪：[&#x27;site-rebuild-1730&#x27;]</span></div><div style="padding:9px 0;border-bottom:1px solid rgba(128,128,128,.16);font-size:12.5px"><b>impeccable-guard-weekly</b> <code style="font-size:12.0px">0cbed7057efa</code><br><span class="jb-err" style="font-size:12.0px">2 日前｜Script timed out after 3600s: C:\Users\rain0\AppData\Local\hermes\scripts\impeccable_guard_cron.py</span></div><div style="padding:9px 0;border-bottom:1px solid rgba(128,128,128,.16);font-size:12.5px"><b>modelbook-all-weekly</b> <code style="font-size:12.0px">ebafc5a80d36</code><br><span class="jb-err" style="font-size:12.0px">2 日前｜  Model Book 案例庫＋重建頁: rc=1 KeyError: &#x27;cases&#x27;</span></div><div style="padding:9px 0;border-bottom:1px solid rgba(128,128,128,.16);font-size:12.5px"><b>modelbook-weekly</b> <code style="font-size:12.0px">be337a022904</code><br><span class="jb-err" style="font-size:12.0px">2 日前｜KeyError: &#x27;cases&#x27;</span></div><div style="padding:9px 0;border-bottom:1px solid rgba(128,128,128,.16);font-size:12.5px"><b>site-rebuild-preclose</b> <code style="font-size:12.0px">5866b5234686</code><br><span class="jb-err" style="font-size:12.0px">3 日前｜FAILED</span></div></div></div><div class="jb-filters"><button class="on" onclick="jbFilter('all',this)">全部 111</button><button onclick="jbFilter('err',this)">🚨 失敗 5</button><button onclick="jbFilter('on',this)">✅ 運作中 102</button><button onclick="jbFilter('never',this)">⚪ 從未跑 2</button><button onclick="jbFilter('must',this)">📌 一定要睇 12</button><button onclick="jbFilter('eye',this)">👀 有時間睇 30</button></div><details class="jb-group" data-cat="act" open><summary><b>📌 今日行動</b> · 直接影響你今日買咩、幾時出<span class="jb-g-n">12 個</span></summary><div class="jb-grid"><div class="jb-card" data-state="ok" data-cat="act" data-pri="📌"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">📌 Daily-Pre-market-Plan<span class="jb-cat">📌 今日行動</span></div><div class="jb-purpose">今日一張紙：regime、買咩候選、組合熱度、集中度警告。開市前睇呢張就夠。</div><div class="jb-meta"><span class="jb-sched">10 18 * * 1-5</span>｜41 分鐘前｜下次 12-08T18:10</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">daily_plan_cron.py</span><span class="jb-chip">→ telegram:322829419,local</span><span class="jb-chip">輸出 12-07 18:10</span><span class="jb-chip">a3e31543c579</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-07 18:10</span><span class="jb-log-s">completed</span><span>27.4s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 18:10</span><span class="jb-log-s">completed</span><span>32.0s</span></div></div><div class="jb-pre"># Cron Job: Daily-Pre-market-Plan
+
+**Job ID:** a3e31543c579
+**Run Time:** 2026-12-07 18:10:49
+**Mode:** no_agent (script)
+
+---
+
+⚡ USIC Daily Brief｜Fri 04 Dec 2026
+   （plan 2026-12-04 收市｜insight 2026-12-07）
+   ⚠️ 兩份來源日期唔同（plan 用收市日、insight 用發布日）— 睇數字時記住呢個差
+「現金都係一個倉位。空手都係一個決定。」—— 交易老手話
+
+① 今日唯一要答嘅問題
+   我嘅 setups 今日有幾大機會 work？（今日唯一要答嘅問題）
+
+② 環境（決定倉位大細，唔係決定買邊隻）
+   🟢 日線入市 YES｜🔴 週線入市 NO｜🛡 最多 1 單
+   🔴 價格行為：SPY 728.08 vs 5DMA 735.62
+   🟢 淨 52 週新高低 25.00（NH 28 / NL 3，S&amp;P500，10 日均 5.90）
+      20 日新高低：80 / 15（淨 65）｜50MA 上 64.60% vs 前日 64.20% ← 兩個唔同嘅尺，唔可以混用
+   🟢 VIX 21.67｜波動收縮（趨勢友好）
+   🟢 領導板塊（1 週 RS vs SPY）：生物科技 3.81%｜軟體 3.51%｜工業 3.11%
+   🔴 落後板塊（1 週 RS vs SPY）：非必需消費 0.02%（1月 3.11%）｜必需消費 -0.03%（1月 5.79%） ⚠️由強轉弱｜金融 -1.21%（1月 0.41%） ⚠️由強轉弱
+      （排序共 14 個板塊；上下各印 3 個）
+   🛡️ 精兵 SELECTIVE｜好壞參半（🟠）— 精兵策略，寧缺莫濫
+
+③ 今日候選（最多 1 單）
+   1. ANRO $32.74｜生物科技 3.81%｜RS 3/4 1M 42.00%｜coiled+pullback+near-break｜pivot 30.18（1.03 ATR）｜FOCUS
+   2. MBX $60.67｜生物科技 3.81%｜RS 3/4 1M 15.30%｜coiled+pullback+near-break｜pivot 58.43（0.55 ATR）｜FOCUS
+   3. BLZE $9.53｜軟體 3.51%｜RS 3/4 1M 19.30%｜coiled｜pivot 7.87（2.20 ATR）｜FOCUS
+   4. FROG $120.10｜軟體 3.51%｜RS 4/4 1M 43.70%｜coiled+pullback+near-break｜pivot 111.45（1.05 ATR）｜FOCUS
+   5. CAR $144.94｜工業 3.11%｜RS 3/4 1M 20.70%｜coiled+pullback+near-break｜pivot 138.18（0.83 ATR）｜FOCUS
+   6. AZTA $49.48｜醫療 0.67%｜RS 4/4 1M 28.40%｜coiled+pullback+near-break｜pivot 48.17（0.51 ATR）｜FOCUS
+
+④ 風控參數（單筆風險 0.50%｜止蝕 3%｜LOD 需 &lt;0.60 ATR｜ATRX ≤4）
+   1. ANRO 入 30.18｜止 29.27（3%，0.36 ATR）｜倉 6.67%｜目標 ≥32.90｜ATRX 2.82
+   2. MBX 入 58.43｜止 56.68（3%，0.43 ATR）｜倉 6.67%｜目標 ≥63.69｜ATRX 1.48
+   3. BLZE 入 7.87｜止 7.83（LOD，0.05 ATR）｜倉 33.00%｜目標 ≥7.99｜ATRX —
+   4. FROG 入 111.45｜止 109.98（LOD，0.18 ATR）｜倉 15.16%｜目標 ≥115.86｜ATRX 2.38
+   5. CAR 入 138.18｜止 134.03（3%，0.51 ATR）｜倉 6.67%｜目標 ≥150.62｜ATRX 3.45
+   6. AZTA 入 48.17｜止 46.72（3%，0.56 ATR）｜倉 6.67%｜目標 ≥52.51｜ATRX 3.34
+   📐 組合熱度（最多 1 單）：總風險 0.20% 帳戶｜總敞口 ~6.7% 淨值（每單 0.50%｜倉上限 33%）
+   📐 集中度：生物科技 2／軟體 2／工業 1／醫療 1
+
+⑤ 分批止賺（3 段式・SOUL.md §4.3）
+   1. ANRO ①2R 31.99 −33%｜②ATRX&gt;7 43.14 −33%｜③拖10EMA 30.65 餘 33%，收市跌穿全清
+   2. MBX ①2R 61.94 −33%｜②ATRX&gt;7 82.97 −33%｜③拖10EMA 59.18 餘 33%，收市跌穿全清
+   3. BLZE ①2R 7.95 −33%｜②ATRX&gt;7 — −33%｜③拖10EMA 8.33 餘 33%，收市跌穿全清
+   4. FROG ①2R 114.39 −33%｜②ATRX&gt;7 158.27 −33%｜③拖10EMA 113.63 餘 33%，收市跌穿全清
+   5. CAR ①2R 146.47 −33%｜②ATRX&gt;7 174.00 −33%｜③拖10EMA 138.81 餘 33%，收市跌穿全清
+   6. AZTA ①2R 51.06 −33%｜②ATRX&gt;7 58.95 −33%｜③拖10EMA 48.23 餘 33%，收市跌穿全清
+   🔒 贏家紀律：ATRX 3.5–7 之間、收市仍在 10EMA 上 = 唔准因為回調而減
+
+⑥ 比賽時鐘：USIC 月度 剩 0 個交易日（至 2026-10-31）｜目標 ≥5.0%
+
+⑨ T1 追蹤（RVOL 達標 → 2R → T3 → 10EMA）
+   事件 59 個｜可評分 59 個
+   即日到 +2R 3%｜當日收市 -2.31R｜到 T3 42%（n=53）｜存活 ≥
+
+…（截斷）</div></div></div><div class="jb-card" data-state="ok" data-cat="act" data-pri="📌"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">📌 risk-gate-daily<span class="jb-cat">📌 今日行動</span></div><div class="jb-purpose">今日風險閘：帳戶回撤到邊、仲可唔可以開新倉、單筆風險上限幾多。</div><div class="jb-meta"><span class="jb-sched">0 18 * * 1-5</span>｜51 分鐘前｜下次 12-08T18:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">risk_gate_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 18:00</span><span class="jb-chip">cdeefec14434</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 18:00</span><span class="jb-log-s">completed</span><span>4.9s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 18:00</span><span class="jb-log-s">completed</span><span>4.4s</span></div></div><div class="jb-pre"># Cron Job: risk-gate-daily
+
+**Job ID:** cdeefec14434
+**Run Time:** 2026-12-07 18:00:27
+**Mode:** no_agent (script)
+
+---
+
+🚦 RISK GATE · 2026-12-04 收市　（IWF÷IWD）
+
+▶ 今日應該做咩 → 【PROBE】🧪 只准試探倉 · 等收市升穿 10 週結構先加
+　結構之下增長股轉強。測試顯示係擲毫 —— 只准試探倉，等收市升穿結構先加。
+
+── 三個輸入 ──
+ ① 閘門　risk_off　ratio 0.4276 vs band 0.4433–0.4589
+　　　　risk-off 自 2026-10-14（第 37 日）　｜　現時 zone 自 2026-11-27（第 6 日）
+ ② 動量　rising（1.24σ）　距 10 週中線 -5.21%（10 日前 -8.35%）
+ ③ 延伸　距 10 週中線 -1.85σ（band 外 -2.46σ）　21 日 EMA -0.73σ　未延伸
+
+── 之後 20 日歷史（本機重算，n = 該 zone 日數）──
+ 　RISK_OFF  n=316   QQQE 0.2%  升 48%  growth 贏 44%
+ ▶PROBE     n=208   QQQE 0.8%  升 54%  growth 贏 45%
+ 　RAMP_UP   n=209   QQQE 1.2%  升 64%  growth 贏 71%
+ 　TRIM      n=86    QQQE 0.4%  升 59%  growth 贏 33%
+ 　HOLD      n=104   QQQE 2.4%  升 74%  growth 贏 54%
+ 　RELOAD    n=240   QQQE 1.1%  升 64%  growth 贏 60%
+
+── 對照原圖（2026-10-09 同一日）──
+ ratio 0.4276 vs 0.5045　band 0.4433–0.4589 vs 0.4865–0.4989
+ band 外 -2.46σ vs 0.44σ　距中線 -1.85σ vs 0.93σ　gap% -5.21 vs 2.2（10 日前 -8.35 vs 2.8）
+ 日數（本機 vs 原圖）：RISK_OFF 316/289｜PROBE 208/201｜RAMP_UP 209/230｜TRIM 86/81｜HOLD 104/104｜RELOAD 240/239
+
+⚠️ 原圖卡②寫「Rising · −0.02σ」—— 個字同自己個數（負數）矛盾。本引擎照**符號**判（負 = fading → RELOAD）。要改成「Rising」請講。
+
+倉位鐵律（不變）：單筆風險 0.5%｜單一倉位 ≤33%｜組合風險 ≤1.5%｜ATRX &gt;4 = 硬刪（EDGE-009）
+規則 risk-gate-v1｜環境判斷，唔係入場訊號｜改 trade_cap／倉位 = 單向門，要 Desmond 批</div></div></div><div class="jb-card" data-state="ok" data-cat="act" data-pri="📌"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">📌 setup-alerts<span class="jb-cat">📌 今日行動</span></div><div class="jb-purpose">6 種 setup 嘅即時入場警報（每分鐘掃）。冇訊息＝冇 setup 成立，唔係壞。</div><div class="jb-meta"><span class="jb-sched">* 21-23,0 * * 1-5</span>｜17 小時前｜下次 12-07T21:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">setup_alerts_cron.py</span><span class="jb-chip">→ telegram:322829419,local</span><span class="jb-chip">輸出 12-07 00:59</span><span class="jb-chip">82a425b3367b</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 22:54</span><span class="jb-log-s">completed</span><span>3.0s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 21:38</span><span class="jb-log-s">completed</span><span>0.5s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 00:57</span><span class="jb-log-s">completed</span><span>0.5s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 00:38</span><span class="jb-log-s">completed</span><span>0.5s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 23:53</span><span class="jb-log-s">completed</span><span>0.5s</span></div></div><div class="jb-pre"># Cron Job: setup-alerts
 
 **Job ID:** 82a425b3367b
 **Run Time:** 2026-12-07 00:59:23
@@ -162,7 +257,7 @@ function jbFilter(mode,btn){
 **Job ID:** 1ff4503b45e5
 **Run Time:** 2026-12-05 23:30:58
 **Mode:** no_agent (script)
-**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="act" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> setup-check<span class="jb-cat">📌 今日行動</span></div><div class="jb-meta"><span class="jb-sched">50 18 * * 2-6</span>｜1 日前｜下次 12-08T18:50</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">setup_check_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-05 18:50</span><span class="jb-chip">7162d6d74296</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-05 18:50</span><span class="jb-log-s">completed</span><span>0.5s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 18:50</span><span class="jb-log-s">completed</span><span>0.5s</span></div></div><div class="jb-pre"># Cron Job: setup-check
+**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="act" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> setup-check<span class="jb-cat">📌 今日行動</span></div><div class="jb-meta"><span class="jb-sched">50 18 * * 2-6</span>｜2 日前｜下次 12-08T18:50</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">setup_check_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-05 18:50</span><span class="jb-chip">7162d6d74296</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-05 18:50</span><span class="jb-log-s">completed</span><span>0.5s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 18:50</span><span class="jb-log-s">completed</span><span>0.5s</span></div></div><div class="jb-pre"># Cron Job: setup-check
 
 **Job ID:** 7162d6d74296
 **Run Time:** 2026-12-05 18:50:58
@@ -265,101 +360,74 @@ function jbFilter(mode,btn){
   MRVL       161.45      6    -7.5%     +8.3%    +9.0%   4 ★★★★
   FCEL        11.12      7    -5.3%    +18.6%   +41.4%   4 ★★★★
   ★★★ 四條全中（實測中位 +5.09%、平均 +7.02%、贏率 64.6%）：
-      TSLA</div></div></div><div class="jb-card" data-state="ok" data-cat="act" data-pri="📌"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">📌 Daily-Pre-market-Plan<span class="jb-cat">📌 今日行動</span></div><div class="jb-purpose">今日一張紙：regime、買咩候選、組合熱度、集中度警告。開市前睇呢張就夠。</div><div class="jb-meta"><span class="jb-sched">10 18 * * 1-5</span>｜2 日前｜下次 12-07T18:10</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">daily_plan_cron.py</span><span class="jb-chip">→ telegram:322829419,local</span><span class="jb-chip">輸出 12-04 18:10</span><span class="jb-chip">a3e31543c579</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 18:10</span><span class="jb-log-s">completed</span><span>32.0s</span></div></div><div class="jb-pre"># Cron Job: Daily-Pre-market-Plan
+      TSLA</div></div></div></div></details><details class="jb-group" data-cat="scan"><summary><b>🔍 選股掃描</b> · 產生候選名單，你揀邊隻睇圖<span class="jb-g-n">5 個</span></summary><div class="jb-grid"><div class="jb-card" data-state="ok" data-cat="scan" data-pri="👀"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">👀 jeffsun-daily-scan-layer1+2<span class="jb-cat">🔍 選股掃描</span></div><div class="jb-purpose">每日選股掃描：由全市場篩到 FOCUS（幾十隻）+ STALK（十幾隻）。揀股第一步。</div><div class="jb-meta"><span class="jb-sched">5 18 * * 1-5</span>｜46 分鐘前｜下次 12-08T18:05</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">jeffsun_scan_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 18:05</span><span class="jb-chip">0c0bef303eee</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 18:05</span><span class="jb-log-s">completed</span><span>25.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 18:05</span><span class="jb-log-s">completed</span><span>21.6s</span></div></div><div class="jb-pre"># Cron Job: jeffsun-daily-scan-layer1+2
 
-**Job ID:** a3e31543c579
-**Run Time:** 2026-12-04 18:10:44
+**Job ID:** 0c0bef303eee
+**Run Time:** 2026-12-07 18:05:44
 **Mode:** no_agent (script)
 
 ---
 
-⚡ USIC Daily Brief｜Thu 03 Dec 2026
-   （plan 2026-12-03 收市｜insight 2026-12-04）
-   ⚠️ 兩份來源日期唔同（plan 用收市日、insight 用發布日）— 睇數字時記住呢個差
-「風險嚟自你唔知自己做緊咩。」—— Warren Buffett
+L1 | 121 tickers
+  Mom_1W_Small: AGEN, AVEX, BRCB, FWRD, INDP, ITG, LIND, QLYS …+5
+  Mom_1M_Small: ANRO, AVEX, BRVE, DCTH, ETON, GRDN, LVWR, ONT …+8
+  Mom_3M_Small: INDP
+  Mom_6M_Small: AGEN, ANF, APPN, ATRC, AZTA, BRCB, CBRL, CDNA …+11
+  Mom_1M_Large: FROG, PRAX
+  Mom_6M_Large: GKOS, KYMR, SN
+  1_Fundamental_Growth: AAON, AGRO, AGX, ALSN, ANIP, ARW, AUGO, AXGN …+52
+  3_Post_Earnings_Cont_Base: ATRC, BZFD, DPU
+  4_Strongest_Stock_JK: APPN, CDNA, DCTH, GCT, KNSA, SEZL
+  Daily_Tightness_Swing: ANAB, APPN, AZTA, BBNX, CAR, CBRL, EPAM, GFF …+18
+  [empty scans: 5_Strongest_Stock_10B_Rev_30_JK, Mom_1W_Large, Mom_3M_Large]
 
-① 今日唯一要答嘅問題
-   我嘅 setups 今日有幾大機會 work？（今日唯一要答嘅問題）
+Excel saved: C:\Users\rain0\trading-os\output\My_Scans_20261207.xlsx
+JS Layer-2 | 2026-12-07
+D-N = 累計喺呢個 list 嘅連續日數（D1=今日首次上 list，D2=連續第2日，越高风险越大/越值得優先）
 
-② 環境（決定倉位大細，唔係決定買邊隻）
-   🟢 日線入市 YES｜🔴 週線入市 NO｜🛡 最多 1 單
-   🟢 價格行為：SPY 739.18 vs 5DMA 735.67
-   🟢 淨 52 週新高低 11.00（NH 14 / NL 3，S&amp;P500，10 日均 1.70）
-      20 日新高低：82 / 30（淨 52）｜50MA 上 63.80% vs 前日 64.60% ← 兩個唔同嘅尺，唔可以混用
-   🟢 VIX 18.46｜波動混合
-   🟢 領導板塊（1 週 RS vs SPY）：半導體 11.96%｜軟體 4.47%｜科技 4.12%
-   🔴 落後板塊（1 週 RS vs SPY）：地產 -3.07%（1月 2.51%） ⚠️由強轉弱｜醫療 -3.77%（1月 1.20%） ⚠️由強轉弱｜必需消費 -3.79%（1月 5.10%） ⚠️由強轉弱
-      🎯 逆勢機會（若做空/逆向 ETF）：地產／醫療／必需消費 —— 1 週 RS 落後大盤 &gt;3%
-      （排序共 14 個板塊；上下各印 3 個）
-   🛡️ 精兵 SELECTIVE｜好壞參半（🟠）— 精兵策略，寧缺莫濫
+FOCUS (60)
+ANF D2 · 52wH 95% · 50MA 2.66x · earn 86D
+ANRO D2 · 52wH 87% · 50MA 2.82x · earn 99D
+APPN D2 · 52wH 95% · 50MA 2.45x · earn 73D
+AZTA D2 · 52wH 96% · 50MA 3.34x · earn 59D
+CBRL D2 · 52wH 97% · 50MA 2.73x · earn 86D
+CRCT D2 · 52wH 96% · 50MA 4.46x · earn 86D
+DCTH D2 · 52wH 93% · 50MA 4.37x · earn 80D
+ETON D2 · 52wH 99% · 50MA 3.84x · earn 109D
+FROG D2 · 52wH 98% · 50MA 2.38x · earn 67D
+GCT D2 · 52wH 99% · 50MA 2.73x · earn 80D
+GKOS D2 · 52wH 96% · 50MA 5.73x · earn 72D
+HSHP D2 · 52wH 84% · 50MA 0.04x · earn 65D
+KNTK D2 · 52wH 97% · 50MA 2.22x · earn 80D
+KYMR D2 · 52wH 95% · 50MA 3.62x · earn 80D
+LIND D2 · 52wH 99% · 50MA 3.1x · earn 80D
+LMRI D2 · 52wH 77% · 50MA 3.52x · earn 109D
+MAGN D2 · 52wH 88% · 50MA 2.05x · earn 59D
+MBX D2 · 52wH 84% · 50MA 1.48x · earn 102D
+MTW D2 · 52wH 97% · 50MA 1.45x · earn 65D
+PCTY D2 · 52wH 99% · 50MA 3.08x · earn 60D
+PRLD D2 · 52wH 67% · 50MA 2.37x · earn 92D
+RSKD D2 · 52wH 93% · 50MA 2.76x · earn 86D
+SBLK D2 · 52wH 86% · 50MA -0.08x · earn 80D
+SENEA D2 · 52wH 87% · 50MA 1.7x · earn 60D
+SIBN D2 · 52wH 97% · 50MA 3.99x · earn 78D
+PRAX D2 · 52wH 96% · 50MA 4.53x · earn 73D
+KNSA D2 · 52wH 98% · 50MA 5.21x · earn 78D
+BRCB D2 · 52wH 51% · 50MA 3.73x · earn 86D
+CAR D2 · 52wH 17% · 50MA 3.45x · earn 74D
+ELF D2 · 52wH 96% · 50MA 2.02x · earn 59D
+LVWR D2 · 52wH 36% · 50MA 1.33x · earn 65D
+OPTX D2 · 52wH 58% · 50MA 1.46x · earn ?
+PAR D2 · 52wH 60% · 50MA 4.05x · earn 81D
+TMDX D2 · 52wH 65% · 50MA 3.42x · earn 85D
+EPAM D2 · 52wH 74% · 50MA 4.51x · earn 73D
+INSW D2 · 52wH 84% · 50MA -0.52x · earn 80D
+GRDN D2 · 52wH 100% · 50MA 4.82x · earn 95D
+OOMA D2 · 52wH 75% · 50MA 0.48x · earn 87D
+TRUP D2 · 52wH 97% · 50MA 4.65x · earn 67D
+AGE
 
-③ 今日候選（最多 1 單）
-   1. PI $195.73｜半導體 11.96%｜RS 4/4 1M 3.60%｜coiled+near-break｜pivot 166.35（2.31 ATR）｜FOCUS
-   2. AOSL $28.03｜半導體 11.96%｜RS 3/4 1M 26.10%｜coiled+pullback+near-break｜pivot 25.14（1.15 ATR）｜FOCUS
-   3. FROG $119.14｜軟體 4.47%｜RS 4/4 1M 40.40%｜coiled+pullback+near-break｜pivot 110.36（1.06 ATR）｜FOCUS
-   4. GCT $69.92｜軟體 4.47%｜RS 4/4 1M 21.90%｜coiled+pullback+near-break｜pivot 64.79（1.19 ATR）｜FOCUS
-   5. OPTX $8.90｜科技 4.12%｜RS 3/4 1M 67.60%｜coiled+pullback+near-break｜pivot 7.43（1.34 ATR）｜FOCUS
-   6. CMCO $21.26｜工業 2.60%｜RS 4/4 1M 15.20%｜coiled+pullback+near-break｜pivot 19.62（1.27 ATR）｜FOCUS
-
-④ 風控參數（單筆風險 0.50%｜止蝕 3%｜LOD 需 &lt;0.60 ATR｜ATRX ≤4）
-   1. PI 入 166.35｜止 161.36（3%，0.39 ATR）｜倉 6.67%｜目標 ≥181.32｜ATRX 1.59
-   2. AOSL 入 25.14｜止 24.39（3%，0.30 ATR）｜倉 6.67%｜目標 ≥27.40｜ATRX 1.00
-   3. FROG 入 110.36｜止 107.70（LOD，0.32 ATR）｜倉 8.30%｜目標 ≥118.34｜ATRX 2.32
-   4. GCT 入 64.79｜止 63.97（LOD，0.19 ATR）｜倉 15.80%｜目標 ≥67.25｜ATRX 2.40
-   5. OPTX 入 7.43｜止 7.21（3%，0.20 ATR）｜倉 6.67%｜目標 ≥8.10｜ATRX 1.71
-   6. CMCO 入 19.62｜止 19.03（3%，0.45 ATR）｜倉 6.67%｜目標 ≥21.39｜ATRX 3.07
-   📐 組合熱度（最多 1 單）：總風險 0.20% 帳戶｜總敞口 ~6.7% 淨值（每單 0.50%｜倉上限 33%）
-   📐 集中度：半導體 2／軟體 2／科技 1／工業 1
-
-⑤ 分批止賺（3 段式・SOUL.md §4.3）
-   1. PI ①2R 176.33 −33%｜②ATRX&gt;7 264.52 −33%｜③拖10EMA 173.47 餘 33%，收市跌穿全清
-   2. AOSL ①2R 26.65 −33%｜②ATRX&gt;7 43.14 −33%｜③拖10EMA 26.24 餘 33%，收市跌穿全清
-   3. FROG ①2R 115.68 −33%｜②ATRX&gt;7 157.80 −33%｜③拖10EMA 112.20 餘 33%，收市跌穿全清
-   4. GCT ①2R 66.43 −33%｜②ATRX&gt;7 89.71 −33%｜③拖10EMA 66.35 餘 33%，收市跌穿全清
-   5. OPTX ①2R 7.88 −33%｜②ATRX&gt;7 14.72 −33%｜③拖10EMA 7.74 餘 33%，收市跌穿全清
-   6. CMCO ①2R 20.80 −33%｜②ATRX&gt;7 26.35 −33%｜③拖10EMA 20.17 餘 33%，收市跌穿全清
-   🔒 贏家紀律：ATRX 3.5–7 之間、收市仍在 10EMA 上 = 唔准因為回調而減
-
-⑥ 比賽時鐘：USIC 月度 剩 0 個交易日（至 2026-10-31）｜目標 ≥5.0%
-
-⑨ T1 追蹤（RVOL 達標 → 2R → T3 → 10
-
-…（截斷）</div></div></div><div class="jb-card" data-state="ok" data-cat="act" data-pri="📌"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">📌 risk-gate-daily<span class="jb-cat">📌 今日行動</span></div><div class="jb-purpose">今日風險閘：帳戶回撤到邊、仲可唔可以開新倉、單筆風險上限幾多。</div><div class="jb-meta"><span class="jb-sched">0 18 * * 1-5</span>｜2 日前｜下次 12-07T18:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">risk_gate_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-04 18:00</span><span class="jb-chip">cdeefec14434</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 18:00</span><span class="jb-log-s">completed</span><span>4.9s</span></div></div><div class="jb-pre"># Cron Job: risk-gate-daily
-
-**Job ID:** cdeefec14434
-**Run Time:** 2026-12-04 18:00:18
-**Mode:** no_agent (script)
-
----
-
-🚦 RISK GATE · 2026-12-03 收市　（IWF÷IWD）
-
-▶ 今日應該做咩 → 【PROBE】🧪 只准試探倉 · 等收市升穿 10 週結構先加
-　結構之下增長股轉強。測試顯示係擲毫 —— 只准試探倉，等收市升穿結構先加。
-
-── 三個輸入 ──
- ① 閘門　risk_off　ratio 0.4391 vs band 0.4468–0.4630
-　　　　risk-off 自 2026-10-14（第 36 日）　｜　現時 zone 自 2026-11-27（第 5 日）
- ② 動量　rising（1.61σ）　距 10 週中線 -3.48%（10 日前 -7.72%）
- ③ 延伸　距 10 週中線 -1.25σ（band 外 -1.88σ）　21 日 EMA 0.10σ　未延伸
-
-── 之後 20 日歷史（本機重算，n = 該 zone 日數）──
- 　RISK_OFF  n=315   QQQE 0.2%  升 48%  growth 贏 44%
- ▶PROBE     n=208   QQQE 0.8%  升 54%  growth 贏 45%
- 　RAMP_UP   n=209   QQQE 1.2%  升 64%  growth 贏 71%
- 　TRIM      n=86    QQQE 0.4%  升 59%  growth 贏 33%
- 　HOLD      n=104   QQQE 2.4%  升 74%  growth 贏 54%
- 　RELOAD    n=240   QQQE 1.1%  升 64%  growth 贏 60%
-
-── 對照原圖（2026-10-09 同一日）──
- ratio 0.4391 vs 0.5045　band 0.4468–0.463 vs 0.4865–0.4989
- band 外 -1.88σ vs 0.44σ　距中線 -1.25σ vs 0.93σ　gap% -3.48 vs 2.2（10 日前 -7.72 vs 2.8）
- 日數（本機 vs 原圖）：RISK_OFF 315/289｜PROBE 208/201｜RAMP_UP 209/230｜TRIM 86/81｜HOLD 104/104｜RELOAD 240/239
-
-⚠️ 原圖卡②寫「Rising · −0.02σ」—— 個字同自己個數（負數）矛盾。本引擎照**符號**判（負 = fading → RELOAD）。要改成「Rising」請講。
-
-倉位鐵律（不變）：單筆風險 0.5%｜單一倉位 ≤33%｜組合風險 ≤1.5%｜ATRX &gt;4 = 硬刪（EDGE-009）
-規則 risk-gate-v1｜環境判斷，唔係入場訊號｜改 trade_cap／倉位 = 單向門，要 Desmond 批</div></div></div></div></details><details class="jb-group" data-cat="scan"><summary><b>🔍 選股掃描</b> · 產生候選名單，你揀邊隻睇圖<span class="jb-g-n">5 個</span></summary><div class="jb-grid"><div class="jb-card" data-state="ok" data-cat="scan" data-pri="👀"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">👀 weekly-watchlist-sunday-0900<span class="jb-cat">🔍 選股掃描</span></div><div class="jb-purpose">週度觀察名單：今個星期值得跟嘅股。星期日睇一次就夠。</div><div class="jb-meta"><span class="jb-sched">0 9 * * 0</span>｜1 日前｜下次 12-13T09:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">weekly_watchlist_cron.py</span><span class="jb-chip">→ telegram:322829419</span><span class="jb-chip">輸出 12-06 09:00</span><span class="jb-chip">60db02c0cae2</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-06 09:00</span><span class="jb-log-s">completed</span><span>24.1s</span></div></div><div class="jb-pre"># Cron Job: weekly-watchlist-sunday-0900
+…（截斷）</div></div></div><div class="jb-card" data-state="ok" data-cat="scan" data-pri="👀"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">👀 weekly-watchlist-sunday-0900<span class="jb-cat">🔍 選股掃描</span></div><div class="jb-purpose">週度觀察名單：今個星期值得跟嘅股。星期日睇一次就夠。</div><div class="jb-meta"><span class="jb-sched">0 9 * * 0</span>｜1 日前｜下次 12-13T09:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">weekly_watchlist_cron.py</span><span class="jb-chip">→ telegram:322829419</span><span class="jb-chip">輸出 12-06 09:00</span><span class="jb-chip">60db02c0cae2</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-06 09:00</span><span class="jb-log-s">completed</span><span>24.1s</span></div></div><div class="jb-pre"># Cron Job: weekly-watchlist-sunday-0900
 
 **Job ID:** 60db02c0cae2
 **Run Time:** 2026-12-06 09:00:46
@@ -483,118 +551,80 @@ MEDIA:C:\Users\rain0\trading-os-lab\output\leader_map_2026-12-05.png</div></div>
 
   HPE H&amp;S｜現價 48.01
 
-  COIN LSFB｜現價 97.38</div></div></div><div class="jb-card" data-state="ok" data-cat="scan" data-pri="👀"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">👀 jeffsun-daily-scan-layer1+2<span class="jb-cat">🔍 選股掃描</span></div><div class="jb-purpose">每日選股掃描：由全市場篩到 FOCUS（幾十隻）+ STALK（十幾隻）。揀股第一步。</div><div class="jb-meta"><span class="jb-sched">5 18 * * 1-5</span>｜2 日前｜下次 12-07T18:05</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">jeffsun_scan_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-04 18:05</span><span class="jb-chip">0c0bef303eee</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 18:05</span><span class="jb-log-s">completed</span><span>25.3s</span></div></div><div class="jb-pre"># Cron Job: jeffsun-daily-scan-layer1+2
+  COIN LSFB｜現價 97.38</div></div></div></div></details><details class="jb-group" data-cat="mkt"><summary><b>🌍 市場環境</b> · regime / 廣度 / 板塊 / 主題——決定用幾多子彈<span class="jb-g-n">7 個</span></summary><div class="jb-grid"><div class="jb-card" data-state="ok" data-cat="mkt" data-pri="👀"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">👀 layer4-breadth-daily<span class="jb-cat">🌍 市場環境</span></div><div class="jb-purpose">市場廣度：幾多 % 股票站上 40MA、ADL、新高新低。判斷「係唔係健康升市」。</div><div class="jb-meta"><span class="jb-sched">40 18 * * 1-5</span>｜11 分鐘前｜下次 12-08T18:40</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">layer4_breadth_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 18:40</span><span class="jb-chip">65e8f22aeca8</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 18:40</span><span class="jb-log-s">completed</span><span>11.2s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 18:40</span><span class="jb-log-s">completed</span><span>9.1s</span></div></div><div class="jb-pre"># Cron Job: layer4-breadth-daily
 
-**Job ID:** 0c0bef303eee
-**Run Time:** 2026-12-04 18:05:39
+**Job ID:** 65e8f22aeca8
+**Run Time:** 2026-12-07 18:40:31
 **Mode:** no_agent (script)
-
----
-
-L1 | 153 tickers
-  Mom_1W_Small: ABTC, ACDC, AEHR, AGEN, AMBQ, AOSL, AUGO, AVEX …+31
-  Mom_1M_Small: ANRO, ARDT, AURA, AVEX, AVLN, AZTA, BRVE, CRCT …+18
-  Mom_3M_Small: CDNA, INDP, VIA
-  Mom_6M_Small: AGEN, ANF, APPN, AZTA, CDNA, CRCT, ETON, FWRD …+7
-  Mom_1W_Large: ALAB, ARXS, ATI, CIEN, GNRC, PS, TEM
-  Mom_1M_Large: FROG, KYMR, PCOR, PRAX
-  Mom_6M_Large: GKOS, KYMR, SN
-  1_Fundamental_Growth: AAON, AGRO, AGX, ALSN, ANIP, ARW, AUGO, AXGN …+53
-  3_Post_Earnings_Cont_Base: ARQQ, EROC, HQ, QNT, QUCY, QXL, SAIQ
-  4_Strongest_Stock_JK: APPN, BLLN, CDNA, DCTH, DIOD, GCT, KNSA, POWL …+2
-  Daily_Tightness_Swing: COAG, CSTL, EPAM, EPC, ETON, FLGT, HURN, INNV …+10
-  [empty scans: 5_Strongest_Stock_10B_Rev_30_JK, Mom_3M_Large]
-
-Excel saved: C:\Users\rain0\trading-os\output\My_Scans_20261204.xlsx
-JS Layer-2 | 2026-12-04
-D-N = 累計喺呢個 list 嘅連續日數（D1=今日首次上 list，D2=連續第2日，越高风险越大/越值得優先）
-
-FOCUS (73)
-ANF D6 · 52wH 92% · 50MA 2.22x · earn 89D
-ANRO D6 · 52wH 86% · 50MA 2.67x · earn 102D
-APPN D6 · 52wH 97% · 50MA 2.69x · earn 76D
-ATI D2 · 52wH 83% · 50MA 1.97x · earn 60D
-AURA D2 · 52wH 86% · 50MA 3.07x · earn 115D
-AXGN D1 · 52wH 97% · 50MA 7.3x · earn 81D
-AZTA D6 · 52wH 96% · 50MA 3.26x · earn 62D
-CRCT D6 · 52wH 95% · 50MA 4.47x · earn 89D
-CSTL D1 · 52wH 81% · 50MA 0.91x · earn 84D
-DCTH D6 · 52wH 92% · 50MA 4.09x · earn 83D
-EPC D1 · 52wH 96% · 50MA 0.89x · earn 67D
-ETON D6 · 52wH 96% · 50MA 2.73x · earn 112D
-FLGT D1 · 52wH 85% · 50MA 2.0x · earn 85D
-FROG D1 · 52wH 97% · 50MA 2.32x · earn 70D
-GCT D6 · 52wH 100% · 50MA 2.4x · earn 83D
-GKOS D6 · 52wH 96% · 50MA 5.8x · earn 75D
-GRDN D2 · 52wH 98% · 50MA 4.17x · earn 98D
-HURN D3 · 52wH 89% · 50MA 1.22x · earn 88D
-KNSA D6 · 52wH 99% · 50MA 4.81x · earn 81D
-KNTK D6 · 52wH 96% · 50MA 1.87x · earn 83D
-LMRI D1 · 52wH 78% · 50MA 3.84x · earn 112D
-MAGN D1 · 52wH 88% · 50MA 2.02x · earn 62D
-OPTX D1 · 52wH 60% · 50MA 1.71x · earn ?
-PCTY D1 · 52wH 98% · 50MA 2.75x · earn 63D
-RCEL D6 · 52wH 86% · 50MA 0.79x · earn 70D
-RGR D1 · 52wH 97% · 50MA 3.06x · earn 76D
-RSKD D6 · 52wH 92% · 50MA 2.51x · earn 89D
-SENEA D3 · 52wH 86% · 50MA 1.2x · earn 63D
-SIBN D1 · 52wH 99% · 50MA 4.27x · earn 81D
-VIA D6 · 52wH 97% · 50MA 4.46x · earn 84D
-PTRN D4 · 52wH 78% · 50MA 3.38x · earn 91D
-SGHT D6 · 52wH 99% · 50MA 4.48x · earn 90D
-AAON D3 · 52wH 56% · 50MA 1.56x · earn 88D
-CMCO D6 · 52wH 87% · 50MA 3.07x · earn 67D
-ELF D6 · 52wH 100% · 50MA 2.33x · earn 62D
-EPAM D3 · 52wH 75% · 50MA 5.02x · earn 76D
-GNRC D2 · 52wH 79% · 50MA 2.59x 
-
-…（截斷）</div></div></div></div></details><details class="jb-group" data-cat="mkt"><summary><b>🌍 市場環境</b> · regime / 廣度 / 板塊 / 主題——決定用幾多子彈<span class="jb-g-n">7 個</span></summary><div class="jb-grid"><div class="jb-card" data-state="ok" data-cat="mkt" data-pri="👀"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">👀 theme-watch-daily<span class="jb-cat">🌍 市場環境</span></div><div class="jb-purpose">主題監察：邊個主題（AI、核能、國防…）正在聚集動能。</div><div class="jb-meta"><span class="jb-sched">25 18 * * 0-5</span>｜23 小時前｜下次 12-07T18:25</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">theme_watch_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-06 18:25</span><span class="jb-chip">b3ca777d817f</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 18:26</span><span class="jb-log-s">completed</span><span>46.5s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-06 18:25</span><span class="jb-log-s">completed</span><span>21.9s</span></div></div><div class="jb-pre"># Cron Job: theme-watch-daily
+**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="mkt" data-pri="👀"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">👀 theme-watch-daily<span class="jb-cat">🌍 市場環境</span></div><div class="jb-purpose">主題監察：邊個主題（AI、核能、國防…）正在聚集動能。</div><div class="jb-meta"><span class="jb-sched">25 18 * * 0-5</span>｜26 分鐘前｜下次 12-08T18:25</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">theme_watch_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 18:25</span><span class="jb-chip">b3ca777d817f</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 18:26</span><span class="jb-log-s">completed</span><span>46.5s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-06 18:25</span><span class="jb-log-s">completed</span><span>21.9s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 18:25</span><span class="jb-log-s">completed</span><span>27.8s</span></div></div><div class="jb-pre"># Cron Job: theme-watch-daily
 
 **Job ID:** b3ca777d817f
-**Run Time:** 2026-12-06 18:25:44
+**Run Time:** 2026-12-07 18:25:50
+**Mode:** no_agent (script)
+**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="mkt" data-pri="👀"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">👀 market-insight-layer3b<span class="jb-cat">🌍 市場環境</span></div><div class="jb-purpose">市場階段判斷（BULL／CHOP／BEAR）+ 今日應該用邊種武器。</div><div class="jb-meta"><span class="jb-sched">50 17 * * 1-5</span>｜1 小時前｜下次 12-08T17:50</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">layer3b_market_insight_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 17:50</span><span class="jb-chip">2367ab2cc84b</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-07 17:50</span><span class="jb-log-s">completed</span><span>11.6s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 17:50</span><span class="jb-log-s">completed</span><span>12.4s</span></div></div><div class="jb-pre"># Cron Job: market-insight-layer3b
+
+**Job ID:** 2367ab2cc84b
+**Run Time:** 2026-12-07 17:50:34
 **Mode:** no_agent (script)
 
 ---
 
-🎯 主題雷達 · 2026-12-04 收市　AI 安全（AI Security）
-主題分 55.5　｜　50MA 上 65.0%　｜　200MA 上 90.0%　｜　破新高 60日 13／20日 7
-子主題：AI 身份認證 62 ＞ 代理安全 61 ＞ AI 網絡安全 58 ＞ AI 紅隊測試 58
+🎯 每日市場計劃 · 2026-12-07 星期一
 
-🏆 年度候選（持有一年型 · 而家喺新高）（5）
-🏆 年度候選🚫 S　分 67　RS 88　距52wH -1.3%　ATRX 5.7　沙灘球 28
-🏆 年度候選🚫 PANW　分 64　RS 99　距52wH -1.6%　ATRX 4.5　沙灘球 17
-🏆 年度候選 OKTA　分 63　RS 99　距52wH -6.8%　ATRX 1.6　沙灘球 24
-🏆 年度候選 SAIL　分 62　RS 94　距52wH -5.7%　ATRX 4.0　沙灘球 39
-🏆 年度候選 NET🔴　分 61　RS 84　距52wH -1.3%　ATRX 3.4　沙灘球 18
 
-🟢 領導（7）
-🟢 領導 QLYS　分 69　RS 77　距52wH -1.6%　ATRX 3.7　沙灘球 20
-🟢 領導 FTNT🔴　分 63　RS 98　距52wH -9.6%　ATRX 3.0　沙灘球 33
-🟢 領導 FFIV　分 58　RS 82　距52wH -18.1%　ATRX 0.5　沙灘球 25
-🟢 領導 CRWD🔴　分 57　RS 98　距52wH -6.9%　ATRX 1.5　沙灘球 16
-🟢 領導🚫 CHKP　分 56　RS 82　距52wH -9.1%　ATRX 6.7　沙灘球 46
-🟢 領導🚫 ZS　分 54　RS 79　距52wH -4.1%　ATRX 5.1　沙灘球 17
-🟢 領導 CSCO　分 40　RS 70　距52wH -15.4%　ATRX 1.3　沙灘球 16
+💬 市場巫師的話
 
-🟡 觀察（3）
-🟡 觀察 DT　分 55　RS 66　距52wH -25.1%　ATRX 1.9　沙灘球 44
-🟡 觀察 SNOW🔴　分 36　RS 56　距52wH -23.8%　ATRX 0.9　沙灘球 37
-🟡 觀察 ESTC　分 31　RS 56　距52wH -25.9%　ATRX 1.9　沙灘球 39
+「現金都係一個倉位。空手都係一個決定。」
+   — 交易老手話
 
-⏳ 候選但未破新高（等入場）：FTNT、FFIV、CRWD
-⚡ 沙灘球最強：CHKP 46、DT 44、ESTC 39
-🛡️ 抗跌最強：CHKP 65、QLYS 60、IBM 36
-🚫 延伸 &gt;4 ATR（EDGE-009 硬刪，今日唔准追）：S 5.7、PANW 4.5、CHKP 6.7、ZS 5.1、NOW 5.4
 
-📌 持倉：FTNT 🟢 63　NET 🏆 61　CRWD 🟢 57　SNOW 🟡 36　DDOG 🔴 32　NOW 🔴 8
+🧭 情境感知：今日係咩市場？
 
-🔄 相對上次
-　主題分 55.0 → 55.5（+0.5 ▲）
-　50MA 上嘅成員 65.0% → 65.0%（+0.0）
-　↩️ 跌出 52 週高圈：MSFT
-　級別變動：CSCO WATCH→LEADER；SNOW LAGGARD→WATCH；DDOG WATCH→LAGGARD
+❓ 我嘅 setups 今日有幾大機會 work？（今日唯一要答嘅問題）
 
-規則 theme-watch-v1｜RS 來源 universe｜研究輸出，唔係入場訊號</div></div></div><div class="jb-card" data-state="ok" data-cat="mkt" data-pri="🔧"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">🔧 cashdesk-daily<span class="jb-cat">🌍 市場環境</span></div><div class="jb-purpose">現金台：可用資金、倉位佔比。</div><div class="jb-meta"><span class="jb-sched">0 21 * * 2-6</span>｜1 日前｜下次 12-08T21:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">cashdesk_cron.py</span><span class="jb-chip">→ origin</span><span class="jb-chip">輸出 12-05 21:00</span><span class="jb-chip">80fea3d4e7d9</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 21:00</span><span class="jb-log-s">completed</span><span>1.6s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 21:00</span><span class="jb-log-s">completed</span><span>1.4s</span></div></div><div class="jb-pre"># Cron Job: cashdesk-daily
+【大盤結構】 🟠
+  SPY   $728.08  🟠  均線糾纏
+        ▸10D 725.40↑  20D 734.08↓  50D 753.89↓  200D 732.42↑
+  QQQ   $654.41  🟠  均線糾纏
+        ▸10D 650.35↑  20D 659.77↓  50D 698.30↓  200D 684.33↑
+  IWM   $275.80  🟠  均線糾纏
+        ▸10D 271.07↑  20D 273.15↓  50D 276.09↓  200D 279.15↑
+
+【市場寬度】 🟢   （表面之下有幾多人參與）
+  &gt;20MA    64.2% ↑  🟢
+  &gt;50MA    64.6% ↑  🟢
+  &gt;200MA    61.8% ↓  🟠
+  新高 80 / 新低 15  (淨 +65)
+  → 參與度廣 — 突破可靠性高
+
+【波動率】 🟠
+  VIX 21.42  -1.15%  ▸10D 22.64↓  50D 20.03↑  200D 18.85↑
+  → 風險偏好中性 — 波動唔算極端
+
+【領導力】 🔴
+  半導體 SOXX/SPY 相對 60 日 -17.9% — 領導力轉弱
+
+
+🌡️ 市場溫度：🟢 2 · 🟠 5 · 🔴 1
+   ➜ 姿態：【🛡️ 精兵 SELECTIVE】
+
+  • 環境好壞參半 — 只做最高質素嘅 setup
+  • 倉位縮細，等確認先入
+  • 邊個 setup 仲 work 就做邊個，唔好死守一套
+
+
+🤔 今日問自己（引導思考）
+
+  1. ❓ 我嘅 setups 今日有幾大機會 work？（今日唯一要答嘅問題）
+  2. 我係咪喺度迫自己 trade？有冇 setup 係「唔做都得」？
+  3. 我嘅 watchlist 係擴大定縮緊？
+  4. 邊個 setup 最近連續失效？（連續 3 次止蝕要停手）
+  5. 如果今日只可以做一單，會揀邊單？
+
+
+📋 一句總結：好壞參半（🟠）— 精兵策略，寧缺莫濫
+
+研究用途 · 唔係買賣信號 · 由 HERMES Layer 3b 生成</div></div></div><div class="jb-card" data-state="ok" data-cat="mkt" data-pri="🔧"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">🔧 cashdesk-daily<span class="jb-cat">🌍 市場環境</span></div><div class="jb-purpose">現金台：可用資金、倉位佔比。</div><div class="jb-meta"><span class="jb-sched">0 21 * * 2-6</span>｜1 日前｜下次 12-08T21:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">cashdesk_cron.py</span><span class="jb-chip">→ origin</span><span class="jb-chip">輸出 12-05 21:00</span><span class="jb-chip">80fea3d4e7d9</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 21:00</span><span class="jb-log-s">completed</span><span>1.6s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 21:00</span><span class="jb-log-s">completed</span><span>1.4s</span></div></div><div class="jb-pre"># Cron Job: cashdesk-daily
 
 **Job ID:** 80fea3d4e7d9
 **Run Time:** 2026-12-05 21:00:59
@@ -620,90 +650,22 @@ MEDIA:C:\Users\rain0\trading-os-lab\output\rotation_map_2026-12-04.png</div></di
 **Job ID:** 6248845b6f3a
 **Run Time:** 2026-12-04 21:00:18
 **Mode:** no_agent (script)
-**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="mkt" data-pri="👀"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">👀 layer4-breadth-daily<span class="jb-cat">🌍 市場環境</span></div><div class="jb-purpose">市場廣度：幾多 % 股票站上 40MA、ADL、新高新低。判斷「係唔係健康升市」。</div><div class="jb-meta"><span class="jb-sched">40 18 * * 1-5</span>｜2 日前｜下次 12-07T18:40</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">layer4_breadth_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-04 18:40</span><span class="jb-chip">65e8f22aeca8</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 18:40</span><span class="jb-log-s">completed</span><span>11.2s</span></div></div><div class="jb-pre"># Cron Job: layer4-breadth-daily
-
-**Job ID:** 65e8f22aeca8
-**Run Time:** 2026-12-04 18:40:25
-**Mode:** no_agent (script)
-**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="mkt" data-pri="👀"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">👀 market-insight-layer3b<span class="jb-cat">🌍 市場環境</span></div><div class="jb-purpose">市場階段判斷（BULL／CHOP／BEAR）+ 今日應該用邊種武器。</div><div class="jb-meta"><span class="jb-sched">50 17 * * 1-5</span>｜2 日前｜下次 12-07T17:50</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">layer3b_market_insight_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-04 17:50</span><span class="jb-chip">2367ab2cc84b</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 17:50</span><span class="jb-log-s">completed</span><span>12.4s</span></div></div><div class="jb-pre"># Cron Job: market-insight-layer3b
-
-**Job ID:** 2367ab2cc84b
-**Run Time:** 2026-12-04 17:50:26
-**Mode:** no_agent (script)
-
----
-
-🎯 每日市場計劃 · 2026-12-04 星期五
-
-
-💬 市場巫師的話
-
-「風險嚟自你唔知自己做緊咩。」
-   — Warren Buffett
-
-
-🧭 情境感知：今日係咩市場？
-
-❓ 我嘅 setups 今日有幾大機會 work？（今日唯一要答嘅問題）
-
-【大盤結構】 🟠
-  SPY   $739.18  🟠  均線糾纏
-        ▸10D 724.18↓  20D 734.33↓  50D 754.68↓  200D 732.18↑
-  QQQ   $672.16  🟠  均線糾纏
-        ▸10D 649.41↓  20D 659.40↓  50D 700.03↓  200D 684.07↑
-  IWM   $276.71  🟠  均線糾纏
-        ▸10D 269.92↑  20D 272.90↓  50D 276.21↓  200D 279.08↑
-
-【市場寬度】 🟢   （表面之下有幾多人參與）
-  &gt;20MA    61.2% ↓  🟢
-  &gt;50MA    63.8% ↓  🟢
-  &gt;200MA    62.0% ↑  🟠
-  新高 82 / 新低 30  (淨 +52)
-  → 參與度廣 — 突破可靠性高
-
-【波動率】 🟠
-  VIX 20.96  +13.54%  ▸10D 23.09↓  50D 19.91↑  200D 18.83↓
-  → 風險偏好中性 — 波動唔算極端
-
-【領導力】 🔴
-  半導體 SOXX/SPY 相對 60 日 -12.6% — 領導力轉弱
-
-
-🌡️ 市場溫度：🟢 2 · 🟠 5 · 🔴 1
-   ➜ 姿態：【🛡️ 精兵 SELECTIVE】
-
-  • 環境好壞參半 — 只做最高質素嘅 setup
-  • 倉位縮細，等確認先入
-  • 邊個 setup 仲 work 就做邊個，唔好死守一套
-
-
-🤔 今日問自己（引導思考）
-
-  1. ❓ 我嘅 setups 今日有幾大機會 work？（今日唯一要答嘅問題）
-  2. 我係咪喺度迫自己 trade？有冇 setup 係「唔做都得」？
-  3. 我嘅 watchlist 係擴大定縮緊？
-  4. 邊個 setup 最近連續失效？（連續 3 次止蝕要停手）
-  5. 如果今日只可以做一單，會揀邊單？
-
-
-📋 一句總結：好壞參半（🟠）— 精兵策略，寧缺莫濫
-
-研究用途 · 唔係買賣信號 · 由 HERMES Layer 3b 生成</div></div></div></div></details><details class="jb-group" data-cat="perf"><summary><b>📊 成績覆盤</b> · 你賺蝕幾多、邊個 setup 真係得<span class="jb-g-n">16 個</span></summary><div class="jb-grid"><div class="jb-card" data-state="ok" data-cat="perf" data-pri="👀"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">👀 track-record-daily<span class="jb-cat">📊 成績覆盤</span></div><div class="jb-purpose">成績追蹤：累計回報、勝率、贏輸比。用嚟對比目標（每月 ≥5%）。</div><div class="jb-meta"><span class="jb-sched">45 17 * * 1-5</span>｜3 分鐘前｜下次 12-08T17:45</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">track_record_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 17:45</span><span class="jb-chip">de5b5231056b</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-07 17:45</span><span class="jb-log-s">completed</span><span>16.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 17:45</span><span class="jb-log-s">completed</span><span>18.7s</span></div></div><div class="jb-pre"># Cron Job: track-record-daily
+**Status:** silent (empty output)</div></div></div></div></details><details class="jb-group" data-cat="perf"><summary><b>📊 成績覆盤</b> · 你賺蝕幾多、邊個 setup 真係得<span class="jb-g-n">16 個</span></summary><div class="jb-grid"><div class="jb-card" data-state="ok" data-cat="perf" data-pri="👀"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">👀 track-record-daily<span class="jb-cat">📊 成績覆盤</span></div><div class="jb-purpose">成績追蹤：累計回報、勝率、贏輸比。用嚟對比目標（每月 ≥5%）。</div><div class="jb-meta"><span class="jb-sched">45 17 * * 1-5</span>｜1 小時前｜下次 12-08T17:45</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">track_record_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 17:45</span><span class="jb-chip">de5b5231056b</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-07 17:45</span><span class="jb-log-s">completed</span><span>16.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 17:45</span><span class="jb-log-s">completed</span><span>18.7s</span></div></div><div class="jb-pre"># Cron Job: track-record-daily
 
 **Job ID:** de5b5231056b
 **Run Time:** 2026-12-07 17:45:38
 **Mode:** no_agent (script)
-**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="perf" data-pri="🔧"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">🔧 edge-candidate-daily<span class="jb-cat">📊 成績覆盤</span></div><div class="jb-purpose">每日最多提 1 條新 edge 候選。冇新候選＝靜音。</div><div class="jb-meta"><span class="jb-sched">10 8 * * *</span>｜9 小時前｜下次 12-08T08:10</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">edge_candidate_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 08:10</span><span class="jb-chip">eec144c36d53</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-06 08:10</span><span class="jb-log-s">completed</span><span>0.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 08:10</span><span class="jb-log-s">completed</span><span>0.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 08:10</span><span class="jb-log-s">completed</span><span>0.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 08:10</span><span class="jb-log-s">completed</span><span>0.3s</span></div></div><div class="jb-pre"># Cron Job: edge-candidate-daily
+**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="perf" data-pri="🔧"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">🔧 edge-candidate-daily<span class="jb-cat">📊 成績覆盤</span></div><div class="jb-purpose">每日最多提 1 條新 edge 候選。冇新候選＝靜音。</div><div class="jb-meta"><span class="jb-sched">10 8 * * *</span>｜10 小時前｜下次 12-08T08:10</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">edge_candidate_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 08:10</span><span class="jb-chip">eec144c36d53</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-06 08:10</span><span class="jb-log-s">completed</span><span>0.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 08:10</span><span class="jb-log-s">completed</span><span>0.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 08:10</span><span class="jb-log-s">completed</span><span>0.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 08:10</span><span class="jb-log-s">completed</span><span>0.3s</span></div></div><div class="jb-pre"># Cron Job: edge-candidate-daily
 
 **Job ID:** eec144c36d53
 **Run Time:** 2026-12-07 08:10:22
 **Mode:** no_agent (script)
-**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="perf" data-pri="🔧"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">🔧 usic-monthly-log-excel<span class="jb-cat">📊 成績覆盤</span></div><div class="jb-purpose">月度交易日誌 Excel + 推上 Notion。你自己事後查成績用。</div><div class="jb-meta"><span class="jb-sched">0 7 * * *</span>｜10 小時前｜下次 12-08T07:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">usic_log_builder_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 07:00</span><span class="jb-chip">9d00a631d4dc</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 07:01</span><span class="jb-log-s">completed</span><span>48.0s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-06 07:00</span><span class="jb-log-s">completed</span><span>30.2s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 07:00</span><span class="jb-log-s">completed</span><span>33.1s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 07:00</span><span class="jb-log-s">completed</span><span>42.7s</span></div></div><div class="jb-pre"># Cron Job: usic-monthly-log-excel
+**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="perf" data-pri="🔧"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">🔧 usic-monthly-log-excel<span class="jb-cat">📊 成績覆盤</span></div><div class="jb-purpose">月度交易日誌 Excel + 推上 Notion。你自己事後查成績用。</div><div class="jb-meta"><span class="jb-sched">0 7 * * *</span>｜11 小時前｜下次 12-08T07:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">usic_log_builder_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 07:00</span><span class="jb-chip">9d00a631d4dc</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 07:01</span><span class="jb-log-s">completed</span><span>48.0s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-06 07:00</span><span class="jb-log-s">completed</span><span>30.2s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 07:00</span><span class="jb-log-s">completed</span><span>33.1s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 07:00</span><span class="jb-log-s">completed</span><span>42.7s</span></div></div><div class="jb-pre"># Cron Job: usic-monthly-log-excel
 
 **Job ID:** 9d00a631d4dc
 **Run Time:** 2026-12-07 07:00:55
 **Mode:** no_agent (script)
-**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="perf" data-pri="🔧"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">🔧 fleet-sim-daily<span class="jb-cat">📊 成績覆盤</span></div><div class="jb-purpose">每個選股 job 自己模擬交易，比較邊個策略賺得多。</div><div class="jb-meta"><span class="jb-sched">0 7 * * 1-5</span>｜10 小時前｜下次 12-08T07:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">fleet_sim_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 07:00</span><span class="jb-chip">ab8cc0033aae</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 07:00</span><span class="jb-log-s">completed</span><span>3.8s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 07:00</span><span class="jb-log-s">completed</span><span>4.0s</span></div></div><div class="jb-pre"># Cron Job: fleet-sim-daily
+**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="perf" data-pri="🔧"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">🔧 fleet-sim-daily<span class="jb-cat">📊 成績覆盤</span></div><div class="jb-purpose">每個選股 job 自己模擬交易，比較邊個策略賺得多。</div><div class="jb-meta"><span class="jb-sched">0 7 * * 1-5</span>｜11 小時前｜下次 12-08T07:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">fleet_sim_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 07:00</span><span class="jb-chip">ab8cc0033aae</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 07:00</span><span class="jb-log-s">completed</span><span>3.8s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 07:00</span><span class="jb-log-s">completed</span><span>4.0s</span></div></div><div class="jb-pre"># Cron Job: fleet-sim-daily
 
 **Job ID:** ab8cc0033aae
 **Run Time:** 2026-12-07 07:00:26
@@ -1119,12 +1081,12 @@ Notion：https://www.notion.so/42c1ab8501ba81a2af60f28e21a60301
   SHK: n14｜達2R 7.1%｜T+1勝 50.0%｜期望 0.083R｜PF 1.46
   UCR: n14｜達2R 7.1%｜T+1勝 50.0%｜期望 0.083R｜PF 1.46
   YOYO: n13｜達2R 7.7%｜T+1勝 53.8%｜期望 0.27R｜PF 2.53
-📓 Notion 已更新：月頁 + 日頁（掃描結果 / ORH 警報 / Edge Audit）</div></div></div></div></details><details class="jb-group" data-cat="rec"><summary><b>📓 記錄同步</b> · Notion、日誌、每日摘要<span class="jb-g-n">12 個</span></summary><div class="jb-grid"><div class="jb-card" data-state="ok" data-cat="rec" data-pri="🔧"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">🔧 notion-kb-sync<span class="jb-cat">📓 記錄同步</span></div><div class="jb-purpose">同步 Notion 知識庫（Jeff Sun 全書等）做本地快取。</div><div class="jb-meta"><span class="jb-sched">0 7 * * *</span>｜10 小時前｜下次 12-08T07:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">notion_kb_cron.py</span><span class="jb-chip">→ origin</span><span class="jb-chip">輸出 12-07 07:04</span><span class="jb-chip">4e6508a24b92</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-07 07:04</span><span class="jb-log-s">completed</span><span>4.2m</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-06 07:04</span><span class="jb-log-s">completed</span><span>4.0m</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 07:04</span><span class="jb-log-s">completed</span><span>4.1m</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 07:04</span><span class="jb-log-s">completed</span><span>4.1m</span></div></div><div class="jb-pre"># Cron Job: notion-kb-sync
+📓 Notion 已更新：月頁 + 日頁（掃描結果 / ORH 警報 / Edge Audit）</div></div></div></div></details><details class="jb-group" data-cat="rec"><summary><b>📓 記錄同步</b> · Notion、日誌、每日摘要<span class="jb-g-n">12 個</span></summary><div class="jb-grid"><div class="jb-card" data-state="ok" data-cat="rec" data-pri="🔧"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">🔧 notion-kb-sync<span class="jb-cat">📓 記錄同步</span></div><div class="jb-purpose">同步 Notion 知識庫（Jeff Sun 全書等）做本地快取。</div><div class="jb-meta"><span class="jb-sched">0 7 * * *</span>｜11 小時前｜下次 12-08T07:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">notion_kb_cron.py</span><span class="jb-chip">→ origin</span><span class="jb-chip">輸出 12-07 07:04</span><span class="jb-chip">4e6508a24b92</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-07 07:04</span><span class="jb-log-s">completed</span><span>4.2m</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-06 07:04</span><span class="jb-log-s">completed</span><span>4.0m</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 07:04</span><span class="jb-log-s">completed</span><span>4.1m</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 07:04</span><span class="jb-log-s">completed</span><span>4.1m</span></div></div><div class="jb-pre"># Cron Job: notion-kb-sync
 
 **Job ID:** 4e6508a24b92
 **Run Time:** 2026-12-07 07:04:34
 **Mode:** no_agent (script)
-**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="rec" data-pri="🔧"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">🔧 hermes-daily-digest<span class="jb-cat">📓 記錄同步</span></div><div class="jb-purpose">Hermes 自己嘅每日摘要。</div><div class="jb-meta"><span class="jb-sched">0 20 * * *</span>｜21 小時前｜下次 12-07T20:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">daily_digest_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-06 20:00</span><span class="jb-chip">30170a274064</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-06 20:00</span><span class="jb-log-s">completed</span><span>2.1s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 20:00</span><span class="jb-log-s">completed</span><span>2.1s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 20:00</span><span class="jb-log-s">completed</span><span>2.1s</span></div></div><div class="jb-pre"># Cron Job: hermes-daily-digest
+**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="rec" data-pri="🔧"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">🔧 hermes-daily-digest<span class="jb-cat">📓 記錄同步</span></div><div class="jb-purpose">Hermes 自己嘅每日摘要。</div><div class="jb-meta"><span class="jb-sched">0 20 * * *</span>｜22 小時前｜下次 12-07T20:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">daily_digest_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-06 20:00</span><span class="jb-chip">30170a274064</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-06 20:00</span><span class="jb-log-s">completed</span><span>2.1s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 20:00</span><span class="jb-log-s">completed</span><span>2.1s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 20:00</span><span class="jb-log-s">completed</span><span>2.1s</span></div></div><div class="jb-pre"># Cron Job: hermes-daily-digest
 
 **Job ID:** 30170a274064
 **Run Time:** 2026-12-06 20:00:24
@@ -1450,7 +1412,7 @@ STALK 勝率 45.0%｜平均 -1.23%｜MFE
 
   ★ 記錄方法：&quot;記錄 &lt;代號&gt; &lt;方向&gt; &lt;入場&gt; &lt;股數&gt; &lt;止蝕&gt;&quot;
 
-    或直接貼券商截圖。</div></div></div></div></details><details class="jb-group" data-cat="sys" open><summary><b>⚙️ 系統</b> · 網站、測試、廚房自己<span class="jb-g-n">8 個</span> <span class="jb-g-err">🚨 1</span></summary><div class="jb-grid"><div class="jb-card err" data-state="err" data-cat="sys" data-pri="🔧"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-err"></span><div style="flex:1;min-width:0"><div class="jb-nm">🔧 trading-os-tests<span class="jb-cat">⚙️ 系統</span></div><div class="jb-purpose">跑全套測試（600+ 個）。防止改壞嘢。</div><div class="jb-meta"><span class="jb-sched">40 17 * * 1-5</span>｜8 分鐘前｜下次 12-08T17:40</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">trading_os_tests_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 17:40</span><span class="jb-chip">⚠ 1 事故</span><span class="jb-chip">9ad4e340ccea</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 17:40</span><span class="jb-log-s">completed</span><span>13.2s</span></div><div class="jb-log-r e"><span>❌</span><span>2026-12-07 17:40</span><span class="jb-log-s">failed</span><span>11.9s</span></div></div><div class="jb-pre" style="color:#e5484d;border-color:rgba(229,72,77,.4)">dge_book/job_descriptions.json：[&#x27;site-rebuild-preclose&#x27;, &#x27;signals-intraday&#x27;]
+    或直接貼券商截圖。</div></div></div></div></details><details class="jb-group" data-cat="sys" open><summary><b>⚙️ 系統</b> · 網站、測試、廚房自己<span class="jb-g-n">8 個</span> <span class="jb-g-err">🚨 1</span></summary><div class="jb-grid"><div class="jb-card err" data-state="err" data-cat="sys" data-pri="🔧"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-err"></span><div style="flex:1;min-width:0"><div class="jb-nm">🔧 trading-os-tests<span class="jb-cat">⚙️ 系統</span></div><div class="jb-purpose">跑全套測試（600+ 個）。防止改壞嘢。</div><div class="jb-meta"><span class="jb-sched">40 17 * * 1-5</span>｜1 小時前｜下次 12-08T17:40</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">trading_os_tests_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 17:40</span><span class="jb-chip">⚠ 1 事故</span><span class="jb-chip">9ad4e340ccea</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 17:40</span><span class="jb-log-s">completed</span><span>13.2s</span></div><div class="jb-log-r e"><span>❌</span><span>2026-12-07 17:40</span><span class="jb-log-s">failed</span><span>11.9s</span></div></div><div class="jb-pre" style="color:#e5484d;border-color:rgba(229,72,77,.4)">dge_book/job_descriptions.json：[&#x27;site-rebuild-preclose&#x27;, &#x27;signals-intraday&#x27;]
 
 FAIL test_every_live_job_has_description (tests.test_job_descriptions.TestJobDescriptions.test_every_live_job_has_description)
 Traceback (most recent call last):
@@ -1538,17 +1500,26 @@ FAIL: test_no_orphan_descriptions (tests.test_job_descriptions.TestJobDescriptio
 反向：描述檔唔應該有 jobs.json 已經冇咗嘅 job（避免留死條目）。
 --------
 
-…（截斷）</div></div></div><div class="jb-card" data-state="ok" data-cat="sys" data-pri="🔧"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">🔧 kitchen-watchdog<span class="jb-cat">⚙️ 系統</span></div><div class="jb-purpose">每小時巡查：邊個 job 失敗咗就叫你。健康時完全靜音。</div><div class="jb-meta"><span class="jb-sched">0 * * * *</span>｜48 分鐘前｜下次 12-07T18:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">kitchen_watchdog_cron.py</span><span class="jb-chip">→ telegram:322829419,local</span><span class="jb-chip">輸出 12-07 17:00</span><span class="jb-chip">8db0186fed4a</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-06 00:00</span><span class="jb-log-s">completed</span><span>1.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 02:00</span><span class="jb-log-s">completed</span><span>0.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-06 03:00</span><span class="jb-log-s">completed</span><span>0.4s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-06 05:00</span><span class="jb-log-s">completed</span><span>0.7s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 12:00</span><span class="jb-log-s">completed</span><span>0.9s</span></div></div><div class="jb-pre"># Cron Job: kitchen-watchdog
+…（截斷）</div></div></div><div class="jb-card" data-state="ok" data-cat="sys" data-pri="🔧"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">🔧 kitchen-watchdog<span class="jb-cat">⚙️ 系統</span></div><div class="jb-purpose">每小時巡查：邊個 job 失敗咗就叫你。健康時完全靜音。</div><div class="jb-meta"><span class="jb-sched">0 * * * *</span>｜51 分鐘前｜下次 12-07T19:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">kitchen_watchdog_cron.py</span><span class="jb-chip">→ telegram:322829419,local</span><span class="jb-chip">輸出 12-07 18:00</span><span class="jb-chip">8db0186fed4a</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-06 00:00</span><span class="jb-log-s">completed</span><span>1.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 02:00</span><span class="jb-log-s">completed</span><span>0.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-06 03:00</span><span class="jb-log-s">completed</span><span>0.4s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-06 05:00</span><span class="jb-log-s">completed</span><span>0.7s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 12:00</span><span class="jb-log-s">completed</span><span>0.9s</span></div></div><div class="jb-pre"># Cron Job: kitchen-watchdog
 
 **Job ID:** 8db0186fed4a
-**Run Time:** 2026-12-07 17:00:22
+**Run Time:** 2026-12-07 18:00:23
 **Mode:** no_agent (script)
-**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="sys" data-pri="🔧"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">🔧 site-auto-rebuild<span class="jb-cat">⚙️ 系統</span></div><div class="jb-purpose">自動重建網站並上線（08:50 + 23:50）。你唔需要睇。</div><div class="jb-meta"><span class="jb-sched">50 8,22 * * *</span>｜8 小時前｜下次 12-07T22:50</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">site_rebuild_cron.py</span><span class="jb-chip">→ origin</span><span class="jb-chip">輸出 12-07 08:54</span><span class="jb-chip">9ae972aa43b2</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-06 08:53</span><span class="jb-log-s">completed</span><span>3.2m</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-06 22:54</span><span class="jb-log-s">completed</span><span>4.0m</span></div><div class="jb-log-r e"><span>❌</span><span>2026-12-04 08:52</span><span class="jb-log-s">failed</span><span>2.5m</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 08:54</span><span class="jb-log-s">completed</span><span>4.3m</span></div><div class="jb-log-r e"><span>❌</span><span>2026-12-05 08:53</span><span class="jb-log-s">failed</span><span>2.7m</span></div></div><div class="jb-pre"># Cron Job: site-auto-rebuild
+
+---
+
+🔧 廚房巡檢 — 2026-12-07 18:00 HKT
+發現 2 個問題
+
+❌ [FAILING] trading-os-tests
+   連敗 1 次｜last_status=error｜Script exited with code 1 stderr: pers.TestCronWrappers.test_pythonnousersite_set) ★ 所有【跑 subprocess】嘅 wrapper 都要設 PYTHONNOUSERSITE=1。 -----
+⚠️ [INCIDENT] trading-os-tests
+   state=detected｜type=script｜2026-12-07T17:40:34.590062+08:00｜alerted=未通知｜Script exited with code 1 stderr: pers.TestCronWrappers.test_pythonnousersite_set) ★ 所有【跑 subprocess】嘅 wrapper 都要設 PYTHONNOUSERSITE=1。 -------------------------</div></div></div><div class="jb-card" data-state="ok" data-cat="sys" data-pri="🔧"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">🔧 site-auto-rebuild<span class="jb-cat">⚙️ 系統</span></div><div class="jb-purpose">自動重建網站並上線（08:50 + 23:50）。你唔需要睇。</div><div class="jb-meta"><span class="jb-sched">50 8,22 * * *</span>｜9 小時前｜下次 12-07T22:50</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">site_rebuild_cron.py</span><span class="jb-chip">→ origin</span><span class="jb-chip">輸出 12-07 08:54</span><span class="jb-chip">9ae972aa43b2</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-06 08:53</span><span class="jb-log-s">completed</span><span>3.2m</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-06 22:54</span><span class="jb-log-s">completed</span><span>4.0m</span></div><div class="jb-log-r e"><span>❌</span><span>2026-12-04 08:52</span><span class="jb-log-s">failed</span><span>2.5m</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 08:54</span><span class="jb-log-s">completed</span><span>4.3m</span></div><div class="jb-log-r e"><span>❌</span><span>2026-12-05 08:53</span><span class="jb-log-s">failed</span><span>2.7m</span></div></div><div class="jb-pre"># Cron Job: site-auto-rebuild
 
 **Job ID:** 9ae972aa43b2
 **Run Time:** 2026-12-07 08:54:38
 **Mode:** no_agent (script)
-**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="sys" data-pri="🔧"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">🔧 kitchen-status-daily<span class="jb-cat">⚙️ 系統</span></div><div class="jb-purpose">更新 Notion「廚房狀態」頁。</div><div class="jb-meta"><span class="jb-sched">0 19 * * *</span>｜22 小時前｜下次 12-07T19:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">kitchen_status_cron.py</span><span class="jb-chip">→ origin</span><span class="jb-chip">輸出 12-06 19:01</span><span class="jb-chip">17880add1334</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-06 19:01</span><span class="jb-log-s">completed</span><span>41.8s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 19:00</span><span class="jb-log-s">completed</span><span>38.5s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 19:01</span><span class="jb-log-s">completed</span><span>41.1s</span></div></div><div class="jb-pre"># Cron Job: kitchen-status-daily
+**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="sys" data-pri="🔧"><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm">🔧 kitchen-status-daily<span class="jb-cat">⚙️ 系統</span></div><div class="jb-purpose">更新 Notion「廚房狀態」頁。</div><div class="jb-meta"><span class="jb-sched">0 19 * * *</span>｜23 小時前｜下次 12-07T19:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">kitchen_status_cron.py</span><span class="jb-chip">→ origin</span><span class="jb-chip">輸出 12-06 19:01</span><span class="jb-chip">17880add1334</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-06 19:01</span><span class="jb-log-s">completed</span><span>41.8s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 19:00</span><span class="jb-log-s">completed</span><span>38.5s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 19:01</span><span class="jb-log-s">completed</span><span>41.1s</span></div></div><div class="jb-pre"># Cron Job: kitchen-status-daily
 
 **Job ID:** 17880add1334
 **Run Time:** 2026-12-06 19:01:04
@@ -1699,7 +1670,7 @@ Traceback (most recent call last):
   File &quot;C:\Users\rain0\trading-os\mb_cases.py&quot;, line 391, in main
     report(d[&quot;cases&quot;], d[&quot;date&quot;])
            ~^^^^^^^^^
-KeyError: &#x27;cases&#x27;</div></div></div><div class="jb-card err" data-state="err" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-err"></span><div style="flex:1;min-width:0"><div class="jb-nm"> site-rebuild-preclose<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">45 4 * * 2-6</span>｜2 日前｜下次 12-08T04:45</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">site_rebuild_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-04 17:57</span><span class="jb-chip">⚠ 2 事故</span><span class="jb-chip">5866b5234686</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r e"><span>❌</span><span>2026-12-04 17:57</span><span class="jb-log-s">failed</span><span>2.6m</span></div></div><div class="jb-pre" style="color:#e5484d;border-color:rgba(229,72,77,.4)">Script exited with code 1
+KeyError: &#x27;cases&#x27;</div></div></div><div class="jb-card err" data-state="err" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-err"></span><div style="flex:1;min-width:0"><div class="jb-nm"> site-rebuild-preclose<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">45 4 * * 2-6</span>｜3 日前｜下次 12-08T04:45</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">site_rebuild_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-04 17:57</span><span class="jb-chip">⚠ 2 事故</span><span class="jb-chip">5866b5234686</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r e"><span>❌</span><span>2026-12-04 17:57</span><span class="jb-log-s">failed</span><span>2.6m</span></div></div><div class="jb-pre" style="color:#e5484d;border-color:rgba(229,72,77,.4)">Script exited with code 1
 stdout:
 ✗ TV 預覽回歸測試失敗 —— 停止 deploy
   FAIL test_breadth_bars_have_midline: 缺 偏多／偏空 標籤
@@ -1724,22 +1695,37 @@ stdout:
   ok   test_every_chip_has_href
   ok   test_every_chip_has_tv_class
   ok   test_mmtw_mmfi_have_tv_symbols
-FAILED</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> htf-flag-daily<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">40 17 * * *</span>｜8 分鐘前｜下次 12-08T17:40</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">htf_flag_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 17:40</span><span class="jb-chip">8f6670b16a34</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-07 17:40</span><span class="jb-log-s">completed</span><span>23.8s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-06 17:40</span><span class="jb-log-s">completed</span><span>23.9s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 17:40</span><span class="jb-log-s">completed</span><span>23.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 17:41</span><span class="jb-log-s">completed</span><span>23.6s</span></div></div><div class="jb-pre"># Cron Job: htf-flag-daily
+FAILED</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> yoyo-ball-alert<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">45 18 * * 1-5</span>｜6 分鐘前｜下次 12-08T18:45</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">yoyo_ball_alert_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 18:45</span><span class="jb-chip">c67e2db8c445</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 18:45</span><span class="jb-log-s">completed</span><span>2.2s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 18:45</span><span class="jb-log-s">completed</span><span>1.9s</span></div></div><div class="jb-pre"># Cron Job: yoyo-ball-alert
+
+**Job ID:** c67e2db8c445
+**Run Time:** 2026-12-07 18:45:24
+**Mode:** no_agent (script)
+
+---
+
+⚪ 2026-12-07 今日休息 —— 冇符合條件嘅 setup。
+GMI 過濾：GMI 0/6  → 大盤弱，做空優先
+（呢個係正常結果。條件嚴格 = 少出手 = 高賠率。）</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> stage-analysis-daily<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">50 17 * * *</span>｜1 小時前｜下次 12-08T17:50</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">stage_analysis_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 17:50</span><span class="jb-chip">736361e5077f</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-06 17:50</span><span class="jb-log-s">completed</span><span>25.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 17:50</span><span class="jb-log-s">completed</span><span>25.0s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 17:50</span><span class="jb-log-s">completed</span><span>25.4s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 17:51</span><span class="jb-log-s">completed</span><span>25.5s</span></div></div><div class="jb-pre"># Cron Job: stage-analysis-daily
+
+**Job ID:** 736361e5077f
+**Run Time:** 2026-12-07 17:50:48
+**Mode:** no_agent (script)
+**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> htf-flag-daily<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">40 17 * * *</span>｜1 小時前｜下次 12-08T17:40</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">htf_flag_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 17:40</span><span class="jb-chip">8f6670b16a34</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-07 17:40</span><span class="jb-log-s">completed</span><span>23.8s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-06 17:40</span><span class="jb-log-s">completed</span><span>23.9s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 17:40</span><span class="jb-log-s">completed</span><span>23.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 17:41</span><span class="jb-log-s">completed</span><span>23.6s</span></div></div><div class="jb-pre"># Cron Job: htf-flag-daily
 
 **Job ID:** 8f6670b16a34
 **Run Time:** 2026-12-07 17:40:46
 **Mode:** no_agent (script)
-**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> screener-refresh-premarket<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">30 17 * * 1-5</span>｜17 分鐘前｜下次 12-08T17:30</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">screener_refresh_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 17:31</span><span class="jb-chip">52c8befe60cd</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-07 17:31</span><span class="jb-log-s">completed</span><span>1.0m</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 17:31</span><span class="jb-log-s">completed</span><span>46.9s</span></div></div><div class="jb-pre"># Cron Job: screener-refresh-premarket
+**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> screener-refresh-premarket<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">30 17 * * 1-5</span>｜1 小時前｜下次 12-08T17:30</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">screener_refresh_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 17:31</span><span class="jb-chip">52c8befe60cd</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-07 17:31</span><span class="jb-log-s">completed</span><span>1.0m</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 17:31</span><span class="jb-log-s">completed</span><span>46.9s</span></div></div><div class="jb-pre"># Cron Job: screener-refresh-premarket
 
 **Job ID:** 52c8befe60cd
 **Run Time:** 2026-12-07 17:31:24
 **Mode:** no_agent (script)
-**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> mm-model-collect<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">20 17 * * 1-5</span>｜28 分鐘前｜下次 12-08T17:20</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">mm_model_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 17:20</span><span class="jb-chip">e5574f1ddaa3</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-07 17:20</span><span class="jb-log-s">completed</span><span>3.7s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 17:20</span><span class="jb-log-s">completed</span><span>3.9s</span></div></div><div class="jb-pre"># Cron Job: mm-model-collect
+**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> mm-model-collect<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">20 17 * * 1-5</span>｜1 小時前｜下次 12-08T17:20</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">mm_model_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 17:20</span><span class="jb-chip">e5574f1ddaa3</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-07 17:20</span><span class="jb-log-s">completed</span><span>3.7s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 17:20</span><span class="jb-log-s">completed</span><span>3.9s</span></div></div><div class="jb-pre"># Cron Job: mm-model-collect
 
 **Job ID:** e5574f1ddaa3
 **Run Time:** 2026-12-07 17:20:26
 **Mode:** no_agent (script)
-**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> freshness-audit-daily<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">15 17 * * 1-5</span>｜33 分鐘前｜下次 12-08T17:15</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">freshness_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 17:15</span><span class="jb-chip">dc8f01c7fbe9</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-07 17:15</span><span class="jb-log-s">completed</span><span>0.4s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 17:15</span><span class="jb-log-s">completed</span><span>0.4s</span></div></div><div class="jb-pre"># Cron Job: freshness-audit-daily
+**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> freshness-audit-daily<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">15 17 * * 1-5</span>｜1 小時前｜下次 12-08T17:15</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">freshness_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 17:15</span><span class="jb-chip">dc8f01c7fbe9</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-07 17:15</span><span class="jb-log-s">completed</span><span>0.4s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 17:15</span><span class="jb-log-s">completed</span><span>0.4s</span></div></div><div class="jb-pre"># Cron Job: freshness-audit-daily
 
 **Job ID:** dc8f01c7fbe9
 **Run Time:** 2026-12-07 17:15:23
@@ -1780,12 +1766,12 @@ desk_parts      2026-12-07    ✓ 新鮮    dashboard_2026-12-05.html
   leadermap    數據源 [&#x27;rs_select&#x27;]  ✓
   breadth      數據源 [&#x27;breadth&#x27;]  ✓
   modelbook    數據源 [&#x27;model_book&#x27;]  ✓
-  audit        數據源 [&#x27;system_audit&#x27;]  ⚠️ 可能冇 cron</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> sector-rot-collect<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">10 17 * * 1-5</span>｜38 分鐘前｜下次 12-08T17:10</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">sector_rot_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 17:10</span><span class="jb-chip">f1e7c9e306f9</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-07 17:10</span><span class="jb-log-s">completed</span><span>2.0s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 17:10</span><span class="jb-log-s">completed</span><span>2.4s</span></div></div><div class="jb-pre"># Cron Job: sector-rot-collect
+  audit        數據源 [&#x27;system_audit&#x27;]  ⚠️ 可能冇 cron</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> sector-rot-collect<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">10 17 * * 1-5</span>｜1 小時前｜下次 12-08T17:10</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">sector_rot_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 17:10</span><span class="jb-chip">f1e7c9e306f9</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-07 17:10</span><span class="jb-log-s">completed</span><span>2.0s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 17:10</span><span class="jb-log-s">completed</span><span>2.4s</span></div></div><div class="jb-pre"># Cron Job: sector-rot-collect
 
 **Job ID:** f1e7c9e306f9
 **Run Time:** 2026-12-07 17:10:24
 **Mode:** no_agent (script)
-**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> memory-hygiene-weekly<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">0 9 * * 1</span>｜8 小時前｜下次 12-14T09:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">→ origin</span><span class="jb-chip">輸出 12-07 09:02</span><span class="jb-chip">9742aac41fe1</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-07 09:02</span><span class="jb-log-s">completed</span><span>2.1m</span></div></div><div class="jb-pre"># Cron Job: memory-hygiene-weekly
+**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> memory-hygiene-weekly<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">0 9 * * 1</span>｜9 小時前｜下次 12-14T09:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">→ origin</span><span class="jb-chip">輸出 12-07 09:02</span><span class="jb-chip">9742aac41fe1</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-07 09:02</span><span class="jb-log-s">completed</span><span>2.1m</span></div></div><div class="jb-pre"># Cron Job: memory-hygiene-weekly
 
 **Job ID:** 9742aac41fe1
 **Run Time:** 2026-12-07 09:02:25
@@ -1861,17 +1847,17 @@ common bloat.
 
 - Copy th
 
-…（截斷）</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> regime-live-5min<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">*/5 21-23,0-5 * * 1-5</span>｜11 小時前｜下次 12-07T21:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">regime_live_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 05:55</span><span class="jb-chip">79e0a57803ef</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 21:00</span><span class="jb-log-s">completed</span><span>4.4s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 01:45</span><span class="jb-log-s">completed</span><span>1.7s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 23:10</span><span class="jb-log-s">completed</span><span>0.4s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 00:15</span><span class="jb-log-s">completed</span><span>2.8s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 22:25</span><span class="jb-log-s">completed</span><span>0.4s</span></div></div><div class="jb-pre"># Cron Job: regime-live-5min
+…（截斷）</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> regime-live-5min<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">*/5 21-23,0-5 * * 1-5</span>｜12 小時前｜下次 12-07T21:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">regime_live_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 05:55</span><span class="jb-chip">79e0a57803ef</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 21:00</span><span class="jb-log-s">completed</span><span>4.4s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 01:45</span><span class="jb-log-s">completed</span><span>1.7s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 23:10</span><span class="jb-log-s">completed</span><span>0.4s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 00:15</span><span class="jb-log-s">completed</span><span>2.8s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 22:25</span><span class="jb-log-s">completed</span><span>0.4s</span></div></div><div class="jb-pre"># Cron Job: regime-live-5min
 
 **Job ID:** 79e0a57803ef
 **Run Time:** 2026-12-07 05:55:25
 **Mode:** no_agent (script)
-**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> signals-intraday<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">*/15 21-23,0-5 * * 1-6</span>｜12 小時前｜下次 12-07T21:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">signals_cron.py</span><span class="jb-chip">→ telegram:322829419,local</span><span class="jb-chip">輸出 12-07 05:45</span><span class="jb-chip">c2d231cc6d06</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-07 02:15</span><span class="jb-log-s">completed</span><span>0.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 05:30</span><span class="jb-log-s">completed</span><span>0.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 03:00</span><span class="jb-log-s">completed</span><span>0.4s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 03:15</span><span class="jb-log-s">completed</span><span>0.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 05:00</span><span class="jb-log-s">completed</span><span>0.4s</span></div></div><div class="jb-pre"># Cron Job: signals-intraday
+**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> signals-intraday<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">*/15 21-23,0-5 * * 1-6</span>｜13 小時前｜下次 12-07T21:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">signals_cron.py</span><span class="jb-chip">→ telegram:322829419,local</span><span class="jb-chip">輸出 12-07 05:45</span><span class="jb-chip">c2d231cc6d06</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-07 02:15</span><span class="jb-log-s">completed</span><span>0.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 05:30</span><span class="jb-log-s">completed</span><span>0.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 03:00</span><span class="jb-log-s">completed</span><span>0.4s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 03:15</span><span class="jb-log-s">completed</span><span>0.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-07 05:00</span><span class="jb-log-s">completed</span><span>0.4s</span></div></div><div class="jb-pre"># Cron Job: signals-intraday
 
 **Job ID:** c2d231cc6d06
 **Run Time:** 2026-12-07 05:45:22
 **Mode:** no_agent (script)
-**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> hermes-icloud-backup<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">0 3 * * *</span>｜14 小時前｜下次 12-08T03:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">backup_icloud.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 03:01</span><span class="jb-chip">d27363592f31</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-07 03:01</span><span class="jb-log-s">completed</span><span>43.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 03:00</span><span class="jb-log-s">completed</span><span>39.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-06 03:01</span><span class="jb-log-s">completed</span><span>39.0s</span></div></div><div class="jb-pre"># Cron Job: hermes-icloud-backup
+**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> hermes-icloud-backup<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">0 3 * * *</span>｜15 小時前｜下次 12-08T03:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">backup_icloud.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-07 03:01</span><span class="jb-chip">d27363592f31</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-07 03:01</span><span class="jb-log-s">completed</span><span>43.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 03:00</span><span class="jb-log-s">completed</span><span>39.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-06 03:01</span><span class="jb-log-s">completed</span><span>39.0s</span></div></div><div class="jb-pre"># Cron Job: hermes-icloud-backup
 
 **Job ID:** d27363592f31
 **Run Time:** 2026-12-07 03:01:05
@@ -1880,7 +1866,7 @@ common bloat.
 ---
 
 ✓ C:/Users/rain0/iCloudDrive/HERMES BOT\HermesBackup\2026-12-07_0300.zip
-  7454 個檔（跳過 1）｜原始 170.6 MB｜壓縮 41.3 MB｜驗證 OK</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> daily-budget-check<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">35 23 * * 0-4</span>｜18 小時前｜下次 12-07T23:35</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">daily_budget_cron.py</span><span class="jb-chip">→ telegram:322829419,local</span><span class="jb-chip">輸出 12-06 23:35</span><span class="jb-chip">192255a1f5ab</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-06 23:35</span><span class="jb-log-s">completed</span><span>1.2s</span></div></div><div class="jb-pre"># Cron Job: daily-budget-check
+  7454 個檔（跳過 1）｜原始 170.6 MB｜壓縮 41.3 MB｜驗證 OK</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> daily-budget-check<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">35 23 * * 0-4</span>｜19 小時前｜下次 12-07T23:35</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">daily_budget_cron.py</span><span class="jb-chip">→ telegram:322829419,local</span><span class="jb-chip">輸出 12-06 23:35</span><span class="jb-chip">192255a1f5ab</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-06 23:35</span><span class="jb-log-s">completed</span><span>1.2s</span></div></div><div class="jb-pre"># Cron Job: daily-budget-check
 
 **Job ID:** 192255a1f5ab
 **Run Time:** 2026-12-06 23:35:22
@@ -1889,15 +1875,10 @@ common bloat.
 ---
 
 ⚖️ 配額 1（CHOP）｜已用 0｜剩 1｜過咗 10:30，收工
-   🎯 今日關鍵球候選：9 隻（RS≥90、ATRX 0–4、距52高≥−10、TIGHT≥45）</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> notion-nightly-sync<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">40 22 * * *</span>｜19 小時前｜下次 12-07T22:40</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">notion_nightly.py</span><span class="jb-chip">→ origin</span><span class="jb-chip">輸出 12-06 22:42</span><span class="jb-chip">ef5a2d8a82ae</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-06 22:42</span><span class="jb-log-s">completed</span><span>2.3m</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 22:42</span><span class="jb-log-s">completed</span><span>2.1m</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 22:43</span><span class="jb-log-s">completed</span><span>2.0m</span></div></div><div class="jb-pre"># Cron Job: notion-nightly-sync
+   🎯 今日關鍵球候選：9 隻（RS≥90、ATRX 0–4、距52高≥−10、TIGHT≥45）</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> notion-nightly-sync<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">40 22 * * *</span>｜20 小時前｜下次 12-07T22:40</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">notion_nightly.py</span><span class="jb-chip">→ origin</span><span class="jb-chip">輸出 12-06 22:42</span><span class="jb-chip">ef5a2d8a82ae</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-06 22:42</span><span class="jb-log-s">completed</span><span>2.3m</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 22:42</span><span class="jb-log-s">completed</span><span>2.1m</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 22:43</span><span class="jb-log-s">completed</span><span>2.0m</span></div></div><div class="jb-pre"># Cron Job: notion-nightly-sync
 
 **Job ID:** ef5a2d8a82ae
 **Run Time:** 2026-12-06 22:42:38
-**Mode:** no_agent (script)
-**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> stage-analysis-daily<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">50 17 * * *</span>｜23 小時前｜下次 12-07T17:50</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">stage_analysis_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-06 17:50</span><span class="jb-chip">736361e5077f</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-06 17:50</span><span class="jb-log-s">completed</span><span>25.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 17:50</span><span class="jb-log-s">completed</span><span>25.0s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 17:51</span><span class="jb-log-s">completed</span><span>25.5s</span></div></div><div class="jb-pre"># Cron Job: stage-analysis-daily
-
-**Job ID:** 736361e5077f
-**Run Time:** 2026-12-06 17:50:47
 **Mode:** no_agent (script)
 **Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> job-freshness-weekly<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">0 9 * * 0</span>｜1 日前｜下次 12-13T09:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">freshness_weekly_cron.py</span><span class="jb-chip">→ origin</span><span class="jb-chip">輸出 12-06 09:00</span><span class="jb-chip">3e3da24208e0</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-06 09:00</span><span class="jb-log-s">completed</span><span>1.3s</span></div></div><div class="jb-pre"># Cron Job: job-freshness-weekly
 
@@ -2060,7 +2041,7 @@ GMI 過濾：GMI 0/6  → 大盤弱，做空優先
 🟢 基準 倉位倍數 ×1.00｜連勝 1 → 未夠 3，維持基準
 
 ⚠️ 非今日數據：yoyo-ball-alert（2026-12-04）、premarket-audit-daily（2026-12-04）
-全部 paper · 冇 broker 連線（SOUL §8.7）</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> webscan-alerts<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">10 18 * * 2-6</span>｜1 日前｜下次 12-08T18:10</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">webscan_alerts_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-05 18:10</span><span class="jb-chip">b0ac3ddf26e5</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 18:10</span><span class="jb-log-s">completed</span><span>0.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 18:10</span><span class="jb-log-s">completed</span><span>0.3s</span></div></div><div class="jb-pre"># Cron Job: webscan-alerts
+全部 paper · 冇 broker 連線（SOUL §8.7）</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> webscan-alerts<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">10 18 * * 2-6</span>｜2 日前｜下次 12-08T18:10</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">webscan_alerts_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-05 18:10</span><span class="jb-chip">b0ac3ddf26e5</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 18:10</span><span class="jb-log-s">completed</span><span>0.3s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-05 18:10</span><span class="jb-log-s">completed</span><span>0.3s</span></div></div><div class="jb-pre"># Cron Job: webscan-alerts
 
 **Job ID:** b0ac3ddf26e5
 **Run Time:** 2026-12-05 18:10:58
@@ -2195,7 +2176,7 @@ champion              6   -0.40R   -0.38R   -1.89R  33.3%   0.67  -1.19
 **Job ID:** 5c48aecb538a
 **Run Time:** 2026-12-05 04:50:54
 **Mode:** no_agent (script)
-**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> growth-cycle-daily<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">20 4 * * 2-6</span>｜2 日前｜下次 12-08T04:20</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">growth_cycle_cron.py</span><span class="jb-chip">→ origin</span><span class="jb-chip">輸出 12-05 04:20</span><span class="jb-chip">ea35623c2a2d</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-05 04:20</span><span class="jb-log-s">completed</span><span>2.2s</span></div><div class="jb-log-r"><span>✅</span><span>2026-12-04 04:20</span><span class="jb-log-s">completed</span><span>2.2s</span></div></div><div class="jb-pre"># Cron Job: growth-cycle-daily
+**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> growth-cycle-daily<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">20 4 * * 2-6</span>｜2 日前｜下次 12-08T04:20</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">growth_cycle_cron.py</span><span class="jb-chip">→ origin</span><span class="jb-chip">輸出 12-05 04:20</span><span class="jb-chip">ea35623c2a2d</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-05 04:20</span><span class="jb-log-s">completed</span><span>2.2s</span></div></div><div class="jb-pre"># Cron Job: growth-cycle-daily
 
 **Job ID:** ea35623c2a2d
 **Run Time:** 2026-12-05 04:20:16
@@ -2242,22 +2223,12 @@ champion              6   -0.40R   -0.38R   -1.89R  33.3%   0.67  -1.19
 **Job ID:** d51684d170e1
 **Run Time:** 2026-12-04 19:20:17
 **Mode:** no_agent (script)
-**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> premarket-refresh-1850<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">50 18 * * 1-5</span>｜2 日前｜下次 12-07T18:50</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">premarket_refresh_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-04 18:52</span><span class="jb-chip">9ead11daac20</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 18:52</span><span class="jb-log-s">completed</span><span>1.9m</span></div></div><div class="jb-pre"># Cron Job: premarket-refresh-1850
+**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> premarket-refresh-1850<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">50 18 * * 1-5</span>｜2 日前｜下次 12-08T18:50</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">premarket_refresh_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-04 18:52</span><span class="jb-chip">9ead11daac20</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 18:52</span><span class="jb-log-s">completed</span><span>1.9m</span></div><div class="jb-log-r"><span>▶</span><span></span><span class="jb-log-s">running</span><span>—</span></div></div><div class="jb-pre"># Cron Job: premarket-refresh-1850
 
 **Job ID:** 9ead11daac20
 **Run Time:** 2026-12-04 18:52:09
 **Mode:** no_agent (script)
-**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> yoyo-ball-alert<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">45 18 * * 1-5</span>｜2 日前｜下次 12-07T18:45</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">零 token</span><span class="jb-chip">yoyo_ball_alert_cron.py</span><span class="jb-chip">→ local</span><span class="jb-chip">輸出 12-04 18:45</span><span class="jb-chip">c67e2db8c445</span></div><div class="jb-log"><div class="jb-log-h">執行記錄（最新在上）</div><div class="jb-log-r"><span>✅</span><span>2026-12-04 18:45</span><span class="jb-log-s">completed</span><span>2.2s</span></div></div><div class="jb-pre"># Cron Job: yoyo-ball-alert
-
-**Job ID:** c67e2db8c445
-**Run Time:** 2026-12-04 18:45:16
-**Mode:** no_agent (script)
-
----
-
-⚪ 2026-12-04 今日休息 —— 冇符合條件嘅 setup。
-GMI 過濾：GMI 0/6  → 大盤弱，做空優先
-（呢個係正常結果。條件嚴格 = 少出手 = 高賠率。）</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> memory-hygiene-monthly<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">0 9 1 * *</span>｜6 日前｜下次 01-01T09:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">→ origin</span><span class="jb-chip">輸出 12-01 09:06</span><span class="jb-chip">2e819088b436</span></div><div class="jb-pre"># Cron Job: memory-hygiene-monthly
+**Status:** silent (empty output)</div></div></div><div class="jb-card" data-state="ok" data-cat="other" data-pri=""><div class="jb-hd" onclick="jbToggle(this)"><span class="jb-dot d-ok"></span><div style="flex:1;min-width:0"><div class="jb-nm"> memory-hygiene-monthly<span class="jb-cat"> 未分類</span></div><div class="jb-meta"><span class="jb-sched">0 9 1 * *</span>｜6 日前｜下次 01-01T09:00</div></div></div><div class="jb-body"><div class="jb-chips"><span class="jb-chip">→ origin</span><span class="jb-chip">輸出 12-01 09:06</span><span class="jb-chip">2e819088b436</span></div><div class="jb-pre"># Cron Job: memory-hygiene-monthly
 
 **Job ID:** 2e819088b436
 **Run Time:** 2026-12-01 09:06:18
@@ -2435,7 +2406,7 @@ function alFilter(){
  ｜交易台 <code>trading-os-lab/dashboard.py</code>
 </footer>
 </div>
-<script>var D={"_generated":"2026-12-07 17:47"};
+<script>var D={"_generated":"2026-12-07 18:50"};
 function q(s,r){return (r||document).querySelector(s);}
 function qa(s,r){return Array.from((r||document).querySelectorAll(s));}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){
