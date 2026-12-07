@@ -1169,6 +1169,7 @@ SIDEBAR_LINKS = [
 
     ("_grp", "PLAYBOOK"),
     ("_link", None, "1CM Playbook", "cmplaybook.html"),
+    ("_link", None, "50/80 規律", "m5080.html"),
     ("_link", None, "Luk 手冊", "lukplaybook.html"),
     ("_link", None, "Qullamaggie 手冊", "qmb.html"),
     ("_link", None, "系統房間", "room.html"),
@@ -2483,6 +2484,9 @@ def build():
 
     # ── ★ 2026-11-13 環境熱力圖（2D regime + Setup×環境）──
     try:
+        import m5080_playbook_page as _m5
+        _m5t, _m5b = _m5.build()
+        pages["m5080"] = (_m5t, _m5b, base)
         import app as _app
         _at, _ab = _app.build()
         pages["app"] = (_at, _ab, base)
