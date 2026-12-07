@@ -14,7 +14,8 @@ CSS = """
 .mp-lead b{color:#f59e0b}
 .mp-h{font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
   color:#8b9bb0;margin:22px 0 8px}
-.mp-tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.mp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mp-tbl{width:100%;min-width:480px;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
 .mp-tbl th{text-align:left;color:#8b9bb0;font-weight:600;padding:6px 8px;
   border-bottom:1px solid rgba(148,163,184,.25);white-space:nowrap}
 .mp-tbl td{padding:6px 8px;border-bottom:1px solid rgba(148,163,184,.10)}
@@ -53,7 +54,7 @@ BODY = """
   <div><strong>長期領漲股</strong> —— 一輪牛市裡漲得最多、帶着大盤走的那批。跌得差不多了，也跟着大盤走。</div>
 
   <div class="mp-h">案例（圖中數字）</div>
-  <table class="mp-tbl">
+  <div class="mp-scroll"><table class="mp-tbl">
     <thead><tr><th>股票</th><th>最高</th><th>跌一半</th><th>最新（12/4）</th><th>距最高</th></tr></thead>
     <tbody>
       <tr><td>Intel</td><td class="mp-num">142.35（6/30）</td><td class="mp-num">71.17</td>
@@ -65,7 +66,7 @@ BODY = """
       <tr><td>NVIDIA</td><td class="mp-num">243.37（10/6）</td><td class="mp-num">121.69</td>
           <td class="mp-num">138.81（12/4）</td><td class="mp-num">−43.0%</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <div style="font-size:12px;opacity:.7;margin-top:6px">
     NVIDIA 未跌到一半線（最低 124.50 距一半線只差 2.81）—— 圖中標題：「英偉達離這兩條線多遠」。
   </div>
