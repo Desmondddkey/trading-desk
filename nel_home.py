@@ -495,6 +495,11 @@ def build():
         P.append(_wb.block())
     except Exception:                                         # noqa: BLE001
         pass
+    try:
+        import wl_panel as _wl
+        P.append('<div class="nxt-block">' + _wl.build() + '</div>')
+    except Exception as _e:                                    # noqa: BLE001
+        P.append(f'<div class="nxt-block"><p class="nxt-note">WL 清單出唔到：{type(_e).__name__}</p></div>')
     P.append(_tv_block())
     P.append(f'<div class="nxt-block"><h3>關鍵球 A+｜{len(ks)} 隻</h3>')
     if ks:
