@@ -387,11 +387,13 @@ def panel_html() -> str:
     _tabs = ('<div class="ml-tabs">'
              '<button class="ml-b on" data-ml="0">主題</button>'
              '<button class="ml-b" data-ml="1">Market Leadership</button>'
-             '<button class="ml-b" data-ml="2">Market Conditions</button></div>')
+             '<button class="ml-b" data-ml="2">Market Conditions</button>'
+             '<button class="ml-b" data-ml="3">RS Alpha</button></div>')
     h = ['<section class="nxt-panel" id="panel-theme">',
          '<style>' + _mlp.CSS + '</style>', _tabs,
          '<div id="mlPanel" style="display:none">' + _ml_html + '</div>',
          '<div id="mcPanel" style="display:none">' + _mc_html + '</div>',
+         '<div id="raPanel" style="display:none">' + __import__("rs_alpha_panel").html() + '</div>',
          '<div id="thPanel">',
          perf_html(), head,
          f'<p class="nxt-note" style="margin:0 0 8px">{d.get("as_of", "—")}｜'
@@ -431,11 +433,9 @@ def panel_html() -> str:
          'if(!bs.length) return;'
          'bs.forEach(function(b){b.addEventListener("click",function(){'
          'var k=b.dataset.ml;'
-         'var ml=document.getElementById("mlPanel"),th=document.getElementById("thPanel"),'
-         'mc=document.getElementById("mcPanel");'
-         'if(ml) ml.style.display=k==="1"?"":"none";'
-         'if(mc) mc.style.display=k==="2"?"":"none";'
-         'if(th) th.style.display=k==="0"?"":"none";'
+         'var ids=["thPanel","mlPanel","mcPanel","raPanel"];'
+         'ids.forEach(function(id,i){var el=document.getElementById(id);'
+         'if(el) el.style.display=(String(i)===k)?"":"none";});'
          'bs.forEach(function(x){x.classList.toggle("on",x===b)});});});'
          '})();</script>',
          '</section>']
