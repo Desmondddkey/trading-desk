@@ -22,7 +22,8 @@ CSS = """
 .ra-st{border:1px solid rgba(148,163,184,.22);border-radius:8px;padding:8px 10px}
 .ra-sv{font-size:22px;font-weight:800;line-height:1.1}
 .ra-sk{font-size:11px;opacity:.6;margin-top:2px}
-.ra-tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ra-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ra-tbl{width:100%;min-width:560px;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .ra-tbl th{text-align:left;font-size:11px;letter-spacing:.04em;text-transform:uppercase;
   color:#8b9bb0;padding:5px 6px;border-bottom:1px solid rgba(148,163,184,.25);white-space:nowrap}
 .ra-tbl td{padding:5px 6px;border-bottom:1px solid rgba(148,163,184,.10)}
@@ -104,7 +105,7 @@ def html():
 
     p.append("<div class='ra-cols'><div>")
     p.append("<div class='ra-bh'>Leaders Still Leading</div>")
-    p.append("<table class='ra-tbl'><thead><tr><th>Ticker</th><th>Group</th>"
+    p.append("<div class='ra-scroll'><table class='ra-tbl'><thead><tr><th>Ticker</th><th>Group</th>"
              "<th>Weeks</th><th>RS Line</th><th>4 Weeks</th><th>From 52W High</th>"
              "</tr></thead><tbody>")
     for r in rows[:18]:
@@ -119,7 +120,7 @@ def html():
                  f"<td>{r.get('weeks')}</td><td>{r.get('rs')}</td>"
                  f"<td style='color:{w4c}'>{w4s}</td>"
                  f"<td>{r.get('d52')}%</td></tr>")
-    p.append("</tbody></table>")
+    p.append("</tbody></table></div>")
     p.append(f"<div class='ra-note'>{d.get('as_of')}｜掃 {d.get('scanned')} 隻"
              f"（剔 {d.get('dropped')} 隻無足夠價格）｜NHBP 先排，再週數，再貼高位</div>")
     p.append("</div>")
