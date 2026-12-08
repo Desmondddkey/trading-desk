@@ -8,11 +8,11 @@
  "diff": "Hard Penny",
  "opp": "風險：假突破機率高，避免新 Long",
  "delta": null,
- "mmtw": 38.7,
+ "mmtw": 38.73,
  "mmtw_rising": false,
  "oversold": false,
- "mmfi": 35.79,
- "mmfi_n": 5083,
+ "mmfi": 35.6,
+ "mmfi_n": 5084,
  "mmfi_asof": "2026-12-09",
  "delta_txt": "昨日資料建立中",
  "rows": [
@@ -49,7 +49,7 @@
    "name": "VIX 風險",
    "w": 10,
    "s": 7.0,
-   "d": "21.7｜HOLD 持倉觀察"
+   "d": "21.8｜HOLD 持倉觀察"
   },
   {
    "n": 6,
@@ -66,5 +66,5 @@
    "d": "12 月 +1.0%｜季節順風"
   }
  ],
- "updated": "05:15"
+ "updated": "05:30"
 }
