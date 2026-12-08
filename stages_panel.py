@@ -65,14 +65,14 @@ JS = r"""
     var step=(W-2)/Math.max(1,n-1);
     function X(i){return 1+i*step;}
     function Y(p){return PT+(100-p)/100*(H-PT-PB);}
-    var cum=[], out=['<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="'+H+'">'];
-    var prev={adv:0,base:0,top:0,dec:0};
-    K.forEach(function(k){
-      var top=[], bot=[];
+    var out=['<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="'+H+'">'];
+    K.forEach(function(k,ki){
+      var bot=[], top=[];
       for(var i=0;i<n;i++){
-        var b=prev[k], t=prev[k]+(h[i][k]||0);
-        bot.push([X(i),Y(b)]); top.push([X(i),Y(t)]);
-        prev[k]=t;
+        var c0=0;
+        for(var j=0;j<ki;j++) c0+=(h[i][K[j]]||0);
+        bot.push([X(i),Y(c0)]);
+        top.push([X(i),Y(c0+(h[i][k]||0))]);
       }
       var d='M'+bot[0][0].toFixed(1)+' '+bot[0][1].toFixed(1);
       for(var i=1;i<n;i++) d+='L'+bot[i][0].toFixed(1)+' '+bot[i][1].toFixed(1);
