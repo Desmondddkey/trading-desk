@@ -83,10 +83,10 @@ def main():
         hi252 = float(c.tail(252).max())
         d52 = (float(c.iloc[-1]) / hi252 - 1) * 100
         w4 = (float(c.iloc[-1]) / float(c.iloc[-21]) - 1) * 100 if len(c) > 21 else None
-        nhbp = bool(rs_nh and d52 < -0.1)
+        nhbp = bool(rs_nh_today and d52 < -0.1)
 
         out.append({"t": r["t"], "grp": r.get("industry") or r.get("sector") or "—",
-                    "rs": r.get("rs"), "weeks": weeks, "rsline_nh": rs_nh, "rsline_nh_today": rs_nh_today,
+                    "rs": r.get("rs"), "weeks": weeks, "rsline_nh": rs_nh_today, "rsline_nh_week": rs_nh,
                     "nhbp": nhbp, "d52": round(d52, 1),
                     "w4": None if w4 is None else round(w4, 2),
                     "alpha": bool(alpha.iloc[-1]),
@@ -97,7 +97,7 @@ def main():
 
     in_alpha = [r for r in out if r["alpha"]]
     w3 = [r for r in in_alpha if r["weeks"] >= 3]
-    nh = [r for r in in_alpha if r["rsline_nh"]]
+    nh = [r for r in in_alpha if r["rsline_nh"] ]
     est = [r for r in in_alpha if r["d52"] >= -10]
 
     payload = {
@@ -107,7 +107,7 @@ def main():
         "stats": {"in_alpha": len(in_alpha), "w3": len(w3), "nh": len(nh), "est": len(est)},
         "defs": {"alpha": "RS 線（股價÷SPY）高於其 20 日平均",
                  "weeks": "連續 Alpha 交易日 ÷ 5（四捨五入至 0.5）",
-                 "nh": "RS 線在本週（最近 5 個交易日）任何一日創 20 日新高",
+                 "nh": "RS 線今日等於最近 20 個交易日最高（同 DeepVue 預設）",
                  "nhbp": "RS 線 20 日新高而價格距 52 週高 > 0.5%",
                  "est": "距 52 週高 ≥ −10%",
                  "d52": "收市 ÷ 最近 252 日最高 − 1",
