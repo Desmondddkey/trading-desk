@@ -89,4 +89,10 @@ def build():
 </div>
 </div>
 </div>"""
+    try:
+        import playbook_notes as _pn
+        body += ('<div class="nxt-block" style="margin-top:14px"><h3>文章庫</h3>'
+                 + _pn.html() + '</div>')
+    except Exception as _e_pn:                              # noqa: BLE001
+        body += f'<p class="nxt-note">文章庫未載入：{type(_e_pn).__name__}</p>'
     return "1CHARTMASTER PLAYBOOK", body, {"kind": "playbook", "src": "1chartmaster"}
