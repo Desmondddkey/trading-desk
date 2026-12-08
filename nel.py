@@ -230,6 +230,15 @@ def build():
                  f'<div class="s">{s}</div></div>')
     P.append('</div>')
 
+    # Stages（Weinstein 階段分布）
+    try:
+        import stages_panel as _stg
+        _sh = _stg.build()
+        if _sh:
+            P.append('<div class="nx-sec"><h2>Stages <span>階段分布</span></h2>' + _sh + '</div>')
+    except Exception:
+        pass
+
     # tape
     ix = ins.get("indices") or {}
     if ix:
