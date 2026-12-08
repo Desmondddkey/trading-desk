@@ -21,7 +21,12 @@ CSS = """
 .wl-head h3{margin:0;font-size:15px;font-weight:800}
 .wl-sub{font-size:11px;opacity:.55}
 .wl-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
-.wl-chip{border:1px solid rgba(148,163,184,.28);border-radius:5px;padding:2px 7px;font-size:11.5px}
+.wl-chip{display:inline-block;border:1px solid rgba(148,163,184,.28);border-radius:5px;
+  padding:2px 7px;font-size:11.5px;color:inherit;text-decoration:none}
+.wl-chip:hover{border-color:#3b82f6;color:#3b82f6}
+.wl-copy{margin-left:6px;border:1px solid #3b82f6;color:#3b82f6;background:transparent;
+  border-radius:5px;padding:2px 9px;font-size:11.5px;cursor:pointer}
+.wl-copy:hover{background:rgba(59,130,246,.14)}
 .wl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
 .wl-box{border:1px solid rgba(148,163,184,.22);border-radius:9px;padding:9px 10px}
 .wl-bh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
@@ -82,10 +87,12 @@ def build():
              f"<span class='wl-sub'>{d.get('as_of')}｜{len(lists)} 個清單"
              f"｜池 {len(rows)} 隻</span></div>")
     if multi:
+        _tv = ",".join(multi[:14])
         p.append("<div class='wl-chips'>" +
                  "".join(f"<a class='wl-chip' href=\"https://www.tradingview.com/chart/?symbol={t}\" "
                          f"target='_blank' rel='noopener' style='color:inherit;text-decoration:none'>{t}</a>"
                          for t in multi[:14]) +
+                 f"<button class='wl-copy' data-tv=\"{_tv}\">Copy</button>"
                  "</div>")
         p.append(f"<div class='wl-sub' style='margin:-6px 0 10px'>"
                  f"出現喺 3 個以上清單：{len(multi)} 隻</div>")
@@ -108,5 +115,16 @@ def build():
              "Tight = 100×(1−箱體ATR/6) ≥70；RS 線新高 = 股價÷SPY 距自身 52 週高 ≤0.5%"
              "（價格可以未創新高）；貼 pivot = 距離掃描 pivot ≤3%。"
              "所有清單由 screener.json 每次 build 重算，跟盤前／盤後更新。"
-             "</p></div>")
+             "</p>"
+             "<script>(function(){"
+             "document.querySelectorAll('.wl-copy').forEach(function(b){"
+             "b.addEventListener('click',function(){"
+             "var t=b.dataset.tv||'';"
+             "navigator.clipboard.writeText(t).then(function(){"
+             "b.textContent='已複製';setTimeout(function(){b.textContent='Copy';},1500);"
+             "}).catch(function(){"
+             "var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);"
+             "ta.select();try{document.execCommand('copy');b.textContent='已複製';}catch(e){}"
+             "ta.remove();setTimeout(function(){b.textContent='Copy';},1500);});"
+             "});});})();</script></div>")
     return "".join(p)
