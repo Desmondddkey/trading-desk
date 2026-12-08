@@ -43,8 +43,8 @@ CSS = """
 .ra-note{font-size:11px;opacity:.55;margin-top:12px;line-height:1.6}
 @media(max-width:820px){.ra-cols{grid-template-columns:1fr}}
 @media(max-width:700px){
-  .ra-scroll{overflow:visible}
-  .ra-tbl{min-width:0;table-layout:auto;font-size:10.5px}
+  .ra-scroll{overflow-x:auto}
+  .ra-tbl{min-width:0;table-layout:auto;font-size:10.5px;width:100%}
   .ra-tbl th,.ra-tbl td{padding:3px 3px;white-space:nowrap}
   .ra-tbl th{font-size:9.5px}
   .ra-nh{font-size:9px;padding:0 3px;margin-left:2px}
@@ -134,7 +134,7 @@ def html():
     p.append("<div class='ra-cols'><div>")
     p.append("<div class='ra-bh'>Leaders Still Leading</div>")
     p.append("<div class='ra-scroll'><table class='ra-tbl'><thead><tr><th>Ticker</th><th>Group</th>"
-             "<th>Weeks</th><th>RS Line</th><th>4 Weeks</th><th>From 52W High</th>"
+             "<th>Weeks</th><th>RS</th><th>4W</th><th>距高</th>"
              "</tr></thead><tbody>")
     for r in rows[:18]:
         nh = '<span class="ra-nh">NH</span>' if r.get("rsline_nh") else ""
