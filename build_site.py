@@ -1138,6 +1138,7 @@ SIDEBAR_LINKS = [
     ("_grp", "選股"),
     # ★ 2026-11-12 Desmond：「抽出有用嘅，塞落同一頁做 STOCK SCREENER」
     ("_link", None, "Scan", "screener.html"),
+    ("_link", None, "Stock View", "stock.html"),
     ("_link", None, "Top Movers", "movers.html"),
     ("_link", None, "Daily Scan", "dailyscan.html"),
     ("_link", None, "Setup Alert", "alerts.html"),
@@ -2484,6 +2485,9 @@ def build():
 
     # ── ★ 2026-11-13 環境熱力圖（2D regime + Setup×環境）──
     try:
+        import stock_view_page as _sv
+        _svt, _svb = _sv.build()
+        pages["stock"] = (_svt, _svb, base)
         import m5080_playbook_page as _m5
         _m5t, _m5b = _m5.build()
         pages["m5080"] = (_m5t, _m5b, base)
@@ -2520,6 +2524,10 @@ def build():
             import wall_page as _wp
             _wt, _wb = _wp.build()
             pages["screenwall"] = (_wt, _wb, base)
+            _bsrc = os.path.join(HERE, "data", "stock_bars.json")
+            if os.path.exists(_bsrc):
+                shutil.copy(_bsrc, os.path.join(SITE, "stock_bars.json"))
+                log(f"✓ stock_bars.json ({os.path.getsize(_bsrc)//1024} KB)")
             _wsrc = os.path.join(HERE, "data", "wall_series.json")
             if os.path.exists(_wsrc):
                 shutil.copy(_wsrc, os.path.join(SITE, "wall_series.json"))

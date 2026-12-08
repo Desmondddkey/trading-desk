@@ -57,42 +57,56 @@ CSS = """
 """
 
 
-def _mini(sym, bars=30, w=140, h=42):
-    try:
-        d = json.load(io.open(WALL, encoding="utf-8"))
-        o = (d.get("tickers") or {}).get(sym)
-        if not o or not o.get("k"):
-            return ""
-        out, prev = [], None
-        for seg in o["k"].split(";"):
-            q = [int(x) for x in seg.split(",")]
-            b = 0 if prev is None else prev
-            out.append([(q[i] + b) / 100 for i in range(4)])
-            prev = q[3] + b
-        out = out[-bars:]
-        if len(out) < 5:
-            return ""
-        hi = max(b[1] for b in out)
-        lo = min(b[2] for b in out)
-        rng = (hi - lo) or 1
-        step = (w - 2) / len(out)
-        bw = max(1.0, step * 0.62)
+_SB = None
 
-        def Y(v):
-            return h - 1 - (v - lo) / rng * (h - 2)
 
-        p = []
-        for i, (o_, h_, l_, c_) in enumerate(out):
-            x = 1 + i * step + step / 2
-            col = C_UP if c_ >= o_ else C_DN
-            p.append(f'<line x1="{x:.1f}" y1="{Y(h_):.1f}" x2="{x:.1f}" y2="{Y(l_):.1f}" stroke="{col}" stroke-width="1" opacity=".85"/>')
-            t, b2 = Y(max(o_, c_)), Y(min(o_, c_))
-            p.append(f'<rect x="{x-bw/2:.1f}" y="{t:.1f}" width="{bw:.1f}" height="{max(1.0,b2-t):.1f}" fill="{col}"/>')
-        return (f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" aria-hidden="true">'
-                + "".join(p) + "</svg>")
-    except Exception:                                          # noqa: BLE001
+def _bars():
+    global _SB
+    if _SB is None:
+        try:
+            _SB = json.load(io.open(os.path.join(HERE, "data", "stock_bars.json"), encoding="utf-8")).get("tickers") or {}
+        except Exception:                                      # noqa: BLE001
+            _SB = {}
+    return _SB
+
+
+def _mini(sym, bars=40, w=140, h=46):
+    """K 線 + EMA10／21／50（DeepVue 式三線）"""
+    o = _bars().get(sym)
+    if not o:
         return ""
+    c, hh, ll, oo = o["c"][-bars:], o["h"][-bars:], o["l"][-bars:], o["o"][-bars:]
+    e10 = (o.get("e10") or [])[-bars:]
+    e21 = (o.get("e21") or o.get("e20") or [])[-bars:]
+    e50 = (o.get("e50") or [])[-bars:]
+    n = len(c)
+    if n < 5:
+        return ""
+    hi = max(hh)
+    lo = min(ll)
+    rng = (hi - lo) or 1
+    step = (w - 2) / n
+    bw = max(1.0, step * 0.6)
 
+    def Y(v):
+        return h - 1 - (v - lo) / rng * (h - 2)
+
+    p = []
+    for i in range(n):
+        x = 1 + i * step + step / 2
+        col = C_UP if c[i] >= oo[i] else C_DN
+        p.append(f'<line x1="{x:.1f}" y1="{Y(hh[i]):.1f}" x2="{x:.1f}" y2="{Y(ll[i]):.1f}" stroke="{col}" stroke-width="1" opacity=".85"/>')
+        t, b2 = Y(max(oo[i], c[i])), Y(min(oo[i], c[i]))
+        p.append(f'<rect x="{x-bw/2:.1f}" y="{t:.1f}" width="{bw:.1f}" height="{max(1.0,b2-t):.1f}" fill="{col}"/>')
+    for arr, colr, wd in ((e10, "#3b82f6", 1.0), (e21, "#a78bfa", 1.0), (e50, "#94a3b8", 0.9)):
+        if len(arr) != n:
+            continue
+        d = ""
+        for i in range(n):
+            d += ("L" if i else "M") + f"{1+i*step+step/2:.1f} {Y(arr[i]):.1f} "
+        p.append(f'<path d="{d}" fill="none" stroke="{colr}" stroke-width="{wd}" opacity=".95"/>')
+    return (f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" aria-hidden="true">'
+            + "".join(p) + "</svg>")
 
 def html():
     try:
