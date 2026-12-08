@@ -178,7 +178,9 @@ def html():
 
     p.append("<div class='ra-cards'>")
     for r in rows[:16]:
-        p.append(f"<div class='ra-c'><div class='ra-ct'>{r['t']}"
+        p.append(f"<div class='ra-c'><div class='ra-ct'>"
+                 f"<a href='https://www.tradingview.com/chart/?symbol={r['t']}' "
+                 f"target='_blank' rel='noopener' style='color:inherit;text-decoration:none'>{r['t']}</a>"
                  f"<span style='float:right;opacity:.7;font-size:11px'>RS {r.get('rs')}</span></div>"
                  f"{_mini(r['t'])}"
                  f"<div class='ra-cr'>{r.get('grp','')}</div>"

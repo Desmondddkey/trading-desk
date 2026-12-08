@@ -83,7 +83,9 @@ def build():
              f"｜池 {len(rows)} 隻</span></div>")
     if multi:
         p.append("<div class='wl-chips'>" +
-                 "".join(f"<span class='wl-chip'>{t}</span>" for t in multi[:14]) +
+                 "".join(f"<a class='wl-chip' href=\"https://www.tradingview.com/chart/?symbol={t}\" "
+                         f"target='_blank' rel='noopener' style='color:inherit;text-decoration:none'>{t}</a>"
+                         for t in multi[:14]) +
                  "</div>")
         p.append(f"<div class='wl-sub' style='margin:-6px 0 10px'>"
                  f"出現喺 3 個以上清單：{len(multi)} 隻</div>")
