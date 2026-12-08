@@ -390,7 +390,7 @@ def panel_html() -> str:
              '<button class="ml-b" data-ml="2">Market Conditions</button>'
              '<button class="ml-b" data-ml="3">RS Alpha</button></div>')
     h = ['<section class="nxt-panel" id="panel-theme">',
-         '<style>' + _mlp.CSS + '</style>', _tabs,
+         '<style>' + _mlp.CSS + '</style>',
          '<div id="mlPanel" style="display:none">' + _ml_html + '</div>',
          '<div id="mcPanel" style="display:none">' + _mc_html + '</div>',
          '<div id="raPanel" style="display:none">' + __import__("rs_alpha_panel").html() + '</div>',
@@ -438,6 +438,7 @@ def panel_html() -> str:
          'if(el) el.style.display=(String(i)===k)?"":"none";});'
          'bs.forEach(function(x){x.classList.toggle("on",x===b)});});});'
          '})();</script>',
+         _tabs,
          '</section>']
     return "".join(h)
 
