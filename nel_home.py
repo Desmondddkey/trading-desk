@@ -389,6 +389,17 @@ def build():
     P.append(f'<p class="nxt-note">{br.get("universe","—")}｜狀態 {status}。'
              '呢把係主尺；Stockbee 4% 尺係另一把，唔可以加減。</p></div>')
 
+    # ── Stages（Weinstein 階段分布）──
+    try:
+        import stages_panel as _stg
+        _sh = _stg.build()
+        if _sh:
+            P.append('<div class="nxt-block"><h3>Stages · 階段分布</h3>'
+                     + _hint("Stage 2 佔比升 = 財富效應擴散；Stage 4 過半 = 唔好做多。")
+                     + _sh + '</div>')
+    except Exception as _e_stg:                            # noqa: BLE001
+        pass
+
     ix = ins.get("indices") or {}
     if ix:
         P.append('<div class="nxt-block"><h3>Tape · 指數 vs 均線</h3>'
