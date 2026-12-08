@@ -428,16 +428,16 @@ def panel_html() -> str:
          '<br>呢個係按定義自建，唔係 Deepvue 原指標；我哋池係流動股 '
          f'{d.get("universe", "—")} 隻，唔可以同全美股家數直接比。</p></div>',
          '</div>',
-         '<script>(function(){'
-         'var bs=[].slice.call(document.querySelectorAll(".ml-b"));'
-         'if(!bs.length) return;'
-         'bs.forEach(function(b){b.addEventListener("click",function(){'
-         'var k=b.dataset.ml;'
+         '<script>document.addEventListener("click",function(e){'
+         'var b=e.target.closest?e.target.closest(".ml-b"):null; if(!b) return;'
+         'var k=b.dataset?b.dataset.ml:null; if(k===null||k===undefined) return;'
          'var ids=["thPanel","mlPanel","mcPanel","raPanel"];'
          'ids.forEach(function(id,i){var el=document.getElementById(id);'
-         'if(el) el.style.display=(String(i)===k)?"":"none";});'
-         'bs.forEach(function(x){x.classList.toggle("on",x===b)});});});'
-         '})();</script>',
+         'if(el) el.style.display=(String(i)===String(k))?"":"none";});'
+         'document.querySelectorAll(".ml-b").forEach(function(x){'
+         'x.classList.toggle("on",x===b);});'
+         'window.scrollTo({top:0,behavior:"smooth"});'
+         '});</script>',
          _tabs,
          '</section>']
     return "".join(h)
