@@ -1,5 +1,5 @@
 {
- "mri": 56,
+ "mri": 55,
  "asof": "2026-12-08",
  "state": "修復轉強",
  "state_col": "",
@@ -8,7 +8,7 @@
  "diff": "CHOP",
  "opp": "觀察：等待 breadth 或結構確認",
  "delta": null,
- "mmtw": 39.59,
+ "mmtw": 39.44,
  "mmtw_rising": false,
  "oversold": false,
  "mmfi": 36.43,
@@ -28,7 +28,7 @@
    "name": "MMTW 寬度",
    "w": 20,
    "s": 6.5,
-   "d": "39.6%"
+   "d": "39.4%"
   },
   {
    "n": 3,
@@ -66,5 +66,5 @@
    "d": "12 月 +1.0%｜季節順風"
   }
  ],
- "updated": "21:50"
+ "updated": "22:35"
 }
