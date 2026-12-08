@@ -42,6 +42,18 @@ CSS = """
 .ra-cr{font-size:11px;opacity:.72;margin-top:2px;font-variant-numeric:tabular-nums}
 .ra-note{font-size:11px;opacity:.55;margin-top:12px;line-height:1.6}
 @media(max-width:820px){.ra-cols{grid-template-columns:1fr}}
+@media(max-width:700px){
+  .ra-scroll{overflow:visible}
+  .ra-tbl{min-width:0;table-layout:fixed}
+  .ra-tbl th:nth-child(2),.ra-tbl td:nth-child(2){display:none}
+  .ra-tbl th,.ra-tbl td{padding:4px 3px;font-size:11px}
+  .ra-tbl th:nth-child(1){width:30%}
+  .ra-tbl th:nth-child(3){width:15%}
+  .ra-tbl th:nth-child(4){width:15%}
+  .ra-tbl th:nth-child(5){width:20%}
+  .ra-tbl th:nth-child(6){width:20%}
+  .ra-t{display:inline-block;max-width:56px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+}
 """
 
 
