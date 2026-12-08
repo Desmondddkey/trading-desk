@@ -160,4 +160,4 @@ def html():
 <script>(function(){{var b=document.getElementById('pbFold2'),x=document.getElementById('pbBody2');
 if(!b||!x)return; b.addEventListener('click',function(){{var h=x.style.display==='none';
 x.style.display=h?'':'none'; b.textContent=h?'收起全文':'展開全文';}});}})();</script>"""
-    return "<style>" + CSS + "</style>" + art + BODY
+    return "<style>" + CSS + "</style>" + art

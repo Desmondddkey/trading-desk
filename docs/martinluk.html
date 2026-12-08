@@ -8,7 +8,7 @@
   if(v){try{v=JSON.parse(v);}catch(e){}
     if(v==='dark'||v==='light')document.documentElement.setAttribute('data-theme',v);}
 }catch(e){}})();</script>
-<link rel="stylesheet" href="site.css?v=2026-12-08 21:40"><script src="sortable.js?v=2026-12-08 21:40"></script><script src="colctl.js?v=2026-12-08 21:40"></script>
+<link rel="stylesheet" href="site.css?v=2026-12-08 21:50"><script src="sortable.js?v=2026-12-08 21:50"></script><script src="colctl.js?v=2026-12-08 21:50"></script>
 <style>/* 圖表跟主題（每個頁面自帶，唔靠 site.css 順序） */
 .fig-dark{display:none}
 img.fig-light,img.fig-dark{max-width:100%;height:auto}
@@ -21,7 +21,7 @@ html[data-theme="dark"] .fig-light{display:none}
 /* ★ 自動更新：用返原來網址，頁面發現有新 build 就自己 reload 一次
    唔會迴圈：sessionStorage 記住已 reload 過嘅版本 */
 (function(){
-  var BV="2026-12-08 21:40";
+  var BV="2026-12-08 21:50";
   try{
     if(sessionStorage.getItem('hv')===BV) return;
   }catch(e){}
@@ -42,7 +42,7 @@ html[data-theme="dark"] .fig-light{display:none}
     .catch(function(){});
 })();
 </script>
-<button id="navtoggle" aria-label="選單" aria-expanded="false">☰</button><div id="navoverlay"></div><button id="sbtoggle" title="收合側欄">&lsaquo;</button><aside id="sb"><a class="brand" href="index.html">HI! Desmond<span class="bld">12-08 21:42</span></a><button id="themebtn">🌙 深色</button><a href="nel.html#list" data-pin="1"><span class="i"></span><span class="lbl">FOCUS</span></a><a href="process.html" data-pin="1"><span class="i"></span><span class="lbl">每日流程</span></a><a href="howto.html" data-pin="1"><span class="i"></span><span class="lbl">使用手冊</span></a><details class="gw"><summary class="grp">市場</summary><div class="gl"><a href="regime_mri.html"><span class="ab">MA</span><span class="lbl">MARKET REGIME</span></a><a href="app.html"><span class="ab">Ap</span><span class="lbl">App</span></a><a href="setupedge.html"><span class="ab">Se</span><span class="lbl">Setup Edge</span></a><a href="regimeheat.html"><span class="ab">環境</span><span class="lbl">環境熱力圖</span></a><a href="briefing.html"><span class="ab">市場</span><span class="lbl">市場簡報</span></a><a href="mm.html"><span class="ab">Ma</span><span class="lbl">Market Monitor</span></a><a href="topwatch.html"><span class="ab">頂部</span><span class="lbl">頂部觀察</span></a><a href="qqqstruct.html"><span class="ab">QQ</span><span class="lbl">QQQ 雙結構</span></a><a href="mmmodel.html"><span class="ab">MM</span><span class="lbl">MM Model</span></a><a href="margin.html"><span class="ab">保證</span><span class="lbl">保證金債務</span></a><a href="putcall.html"><span class="ab">Pu</span><span class="lbl">Put/Call</span></a><a href="ntmflow.html"><span class="ab">期權</span><span class="lbl">期權資金流</span></a><a href="feargauge.html"><span class="ab">投降</span><span class="lbl">投降儀表</span></a><a href="stage.html"><span class="ab">St</span><span class="lbl">Stage Analysis</span></a></div></details><details class="gw"><summary class="grp">主題</summary><div class="gl"><a href="sectorrot.html"><span class="ab">行業</span><span class="lbl">行業輪動</span></a><a href="sectorrot2.html"><span class="ab">行業</span><span class="lbl">行業輪動 v2</span></a><a href="rsboard.html"><span class="ab">RS</span><span class="lbl">RS THEME</span></a><a href="sectors.html"><span class="ab">Se</span><span class="lbl">Sectors</span></a></div></details><details class="gw"><summary class="grp">選股</summary><div class="gl"><a href="screener.html"><span class="ab">Sc</span><span class="lbl">Scan</span></a><a href="stock.html"><span class="ab">St</span><span class="lbl">Stock View</span></a><a href="movers.html"><span class="ab">To</span><span class="lbl">Top Movers</span></a><a href="dailyscan.html"><span class="ab">Da</span><span class="lbl">Daily Scan</span></a><a href="alerts.html"><span class="ab">Se</span><span class="lbl">Setup Alert</span></a><a href="leaders.html"><span class="ab">RS</span><span class="lbl">RS Leader</span></a><a href="rsnewhigh.html"><span class="ab">RS</span><span class="lbl">RS 新高領先股</span></a><a href="rsbeforeprice.html"><span class="ab">RS</span><span class="lbl">RS Before Price</span></a><a href="cm.html"><span class="ab">RS</span><span class="lbl">RS Pullback</span></a><a href="week.html"><span class="ab">We</span><span class="lbl">Weekly MM</span></a><a href="rsscan.html"><span class="ab">RS</span><span class="lbl">RS Daily Scan</span></a><a href="fatpitch.html"><span class="ab">A+</span><span class="lbl">A+ 機會掃描（Jeff Sun）</span></a><a href="wave.html"><span class="ab">大市</span><span class="lbl">大市 → 行業 → 個股</span></a><a href="tightscan.html"><span class="ab">Ti</span><span class="lbl">Tight Range</span></a><a href="setups.html"><span class="ab">Th</span><span class="lbl">The Plan</span></a><a href="earningscal.html"><span class="ab">財報</span><span class="lbl">財報日曆</span></a><a href="yoyo_ball.html"><span class="ab">YO</span><span class="lbl">YOYO Ball</span></a><a href="regime.html"><span class="ab">Se</span><span class="lbl">Setup 矩陣</span></a></div></details><details class="gw"><summary class="grp">成績</summary><div class="gl"><a href="thinkinr.html"><span class="ab">Th</span><span class="lbl">Think in R</span></a><a href="backtest.html"><span class="ab">Ba</span><span class="lbl">Backtest</span></a><a href="audit.html"><span class="ab">系統</span><span class="lbl">系統審計</span></a><a href="edgeimprove.html"><span class="ab">Ed</span><span class="lbl">Edge Improving</span></a><a href="positioning.html"><span class="ab">Po</span><span class="lbl">Positioning</span></a><a href="review.html"><span class="ab">Re</span><span class="lbl">Review</span></a><a href="review2.html"><span class="ab">覆盤</span><span class="lbl">覆盤（R／期望值）</span></a><a href="calculator.html"><span class="ab">倉位</span><span class="lbl">倉位計算機</span></a></div></details><details class="gw"><summary class="grp">PLAYBOOK</summary><div class="gl"><a href="cmplaybook.html"><span class="ab">1C</span><span class="lbl">1CM Playbook</span></a><a href="m5080.html"><span class="ab">50</span><span class="lbl">50/80 規律</span></a><a href="lukplaybook.html"><span class="ab">Lu</span><span class="lbl">Luk 手冊</span></a><a href="qmb.html"><span class="ab">Qu</span><span class="lbl">Qullamaggie 手冊</span></a><a href="room.html"><span class="ab">系統</span><span class="lbl">系統房間</span></a><a href="https://jfsrev.substack.com/p/my-trading-tools-process-routine" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">Jeff Sun 工具/流程</span></a><a href="https://traderslab.gitbook.io/primetrading" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">PrimeTrading 手冊</span></a><a href="https://qullamaggie.net/" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">Qullamaggie</span></a><a href="https://qullamaggie.com/my-3-timeless-setups-that-have-made-me-tens-of-millions/" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">QM 3 個 setups</span></a><a href="https://qullamaggie.net/alex-desjardinss-method/" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">Alex Desjardins 方法</span></a><details class="gw pinfold"><summary class="grp"> 方法</summary><div class="gl"><a href="vantharp.html"><span class="ab">Va</span><span class="lbl">Van Tharp 五法</span></a><a href="optledger.html"><span class="ab">優化</span><span class="lbl">優化帳本</span></a><a href="setupfactory.html"><span class="ab">Se</span><span class="lbl">Setup Factory</span></a><a href="cycle.html"><span class="ab">成長</span><span class="lbl">成長週期</span></a></div></details><details class="gw pinfold"><summary class="grp"> MODEL BOOK</summary><div class="gl"><a href="modelbook.html"><span class="ab">概覽</span><span class="lbl">概覽</span></a><a href="mb_top250.html"><span class="ab">To</span><span class="lbl">Top 250 US Gainers</span></a><a href="modelbook.html#cases"><span class="ab">量化</span><span class="lbl">量化案例庫</span></a></div></details></div></details><details class="gw" open><summary class="grp">外部數據</summary><div class="gl"><a href="external.html"><span class="ab">外部</span><span class="lbl">外部數據源</span></a><a href="martinluk.html" class="on"><span class="ab">Ma</span><span class="lbl">Martin Luk</span></a><a href="levelup.html"><span class="ab">Ma</span><span class="lbl">Market Pulse</span></a></div></details><details class="gw"><summary class="grp">HERMES</summary><div class="gl"><a href="hermesdir.html"><span class="ab">He</span><span class="lbl">Hermes 目錄</span></a><a href="skills.html"><span class="ab">He</span><span class="lbl">Hermes 技能</span></a><a href="sysmap.html"><span class="ab">系統</span><span class="lbl">系統地圖</span></a><a href="datahealth.html"><span class="ab">DA</span><span class="lbl">DATABASE</span></a><a href="jobboard.html"><span class="ab">Jo</span><span class="lbl">Job 監控</span></a><a href="finish.html"><span class="ab">收工</span><span class="lbl">收工標準</span></a></div></details><div class="sbbtm"><a href="logbook.html" data-bottom="1"><span class="ab">LO</span><span class="lbl">LOG BOOK</span></a></div></aside>
+<button id="navtoggle" aria-label="選單" aria-expanded="false">☰</button><div id="navoverlay"></div><button id="sbtoggle" title="收合側欄">&lsaquo;</button><aside id="sb"><a class="brand" href="index.html">HI! Desmond<span class="bld">12-08 21:52</span></a><button id="themebtn">🌙 深色</button><a href="nel.html#list" data-pin="1"><span class="i"></span><span class="lbl">FOCUS</span></a><a href="process.html" data-pin="1"><span class="i"></span><span class="lbl">每日流程</span></a><a href="howto.html" data-pin="1"><span class="i"></span><span class="lbl">使用手冊</span></a><details class="gw"><summary class="grp">市場</summary><div class="gl"><a href="regime_mri.html"><span class="ab">MA</span><span class="lbl">MARKET REGIME</span></a><a href="app.html"><span class="ab">Ap</span><span class="lbl">App</span></a><a href="setupedge.html"><span class="ab">Se</span><span class="lbl">Setup Edge</span></a><a href="regimeheat.html"><span class="ab">環境</span><span class="lbl">環境熱力圖</span></a><a href="briefing.html"><span class="ab">市場</span><span class="lbl">市場簡報</span></a><a href="mm.html"><span class="ab">Ma</span><span class="lbl">Market Monitor</span></a><a href="topwatch.html"><span class="ab">頂部</span><span class="lbl">頂部觀察</span></a><a href="qqqstruct.html"><span class="ab">QQ</span><span class="lbl">QQQ 雙結構</span></a><a href="mmmodel.html"><span class="ab">MM</span><span class="lbl">MM Model</span></a><a href="margin.html"><span class="ab">保證</span><span class="lbl">保證金債務</span></a><a href="putcall.html"><span class="ab">Pu</span><span class="lbl">Put/Call</span></a><a href="ntmflow.html"><span class="ab">期權</span><span class="lbl">期權資金流</span></a><a href="feargauge.html"><span class="ab">投降</span><span class="lbl">投降儀表</span></a><a href="stage.html"><span class="ab">St</span><span class="lbl">Stage Analysis</span></a></div></details><details class="gw"><summary class="grp">主題</summary><div class="gl"><a href="sectorrot.html"><span class="ab">行業</span><span class="lbl">行業輪動</span></a><a href="sectorrot2.html"><span class="ab">行業</span><span class="lbl">行業輪動 v2</span></a><a href="rsboard.html"><span class="ab">RS</span><span class="lbl">RS THEME</span></a><a href="sectors.html"><span class="ab">Se</span><span class="lbl">Sectors</span></a></div></details><details class="gw"><summary class="grp">選股</summary><div class="gl"><a href="screener.html"><span class="ab">Sc</span><span class="lbl">Scan</span></a><a href="stock.html"><span class="ab">St</span><span class="lbl">Stock View</span></a><a href="movers.html"><span class="ab">To</span><span class="lbl">Top Movers</span></a><a href="dailyscan.html"><span class="ab">Da</span><span class="lbl">Daily Scan</span></a><a href="alerts.html"><span class="ab">Se</span><span class="lbl">Setup Alert</span></a><a href="leaders.html"><span class="ab">RS</span><span class="lbl">RS Leader</span></a><a href="rsnewhigh.html"><span class="ab">RS</span><span class="lbl">RS 新高領先股</span></a><a href="rsbeforeprice.html"><span class="ab">RS</span><span class="lbl">RS Before Price</span></a><a href="cm.html"><span class="ab">RS</span><span class="lbl">RS Pullback</span></a><a href="week.html"><span class="ab">We</span><span class="lbl">Weekly MM</span></a><a href="rsscan.html"><span class="ab">RS</span><span class="lbl">RS Daily Scan</span></a><a href="fatpitch.html"><span class="ab">A+</span><span class="lbl">A+ 機會掃描（Jeff Sun）</span></a><a href="wave.html"><span class="ab">大市</span><span class="lbl">大市 → 行業 → 個股</span></a><a href="tightscan.html"><span class="ab">Ti</span><span class="lbl">Tight Range</span></a><a href="setups.html"><span class="ab">Th</span><span class="lbl">The Plan</span></a><a href="earningscal.html"><span class="ab">財報</span><span class="lbl">財報日曆</span></a><a href="yoyo_ball.html"><span class="ab">YO</span><span class="lbl">YOYO Ball</span></a><a href="regime.html"><span class="ab">Se</span><span class="lbl">Setup 矩陣</span></a></div></details><details class="gw"><summary class="grp">成績</summary><div class="gl"><a href="thinkinr.html"><span class="ab">Th</span><span class="lbl">Think in R</span></a><a href="backtest.html"><span class="ab">Ba</span><span class="lbl">Backtest</span></a><a href="audit.html"><span class="ab">系統</span><span class="lbl">系統審計</span></a><a href="edgeimprove.html"><span class="ab">Ed</span><span class="lbl">Edge Improving</span></a><a href="positioning.html"><span class="ab">Po</span><span class="lbl">Positioning</span></a><a href="review.html"><span class="ab">Re</span><span class="lbl">Review</span></a><a href="review2.html"><span class="ab">覆盤</span><span class="lbl">覆盤（R／期望值）</span></a><a href="calculator.html"><span class="ab">倉位</span><span class="lbl">倉位計算機</span></a></div></details><details class="gw"><summary class="grp">PLAYBOOK</summary><div class="gl"><a href="cmplaybook.html"><span class="ab">1C</span><span class="lbl">1CM Playbook</span></a><a href="m5080.html"><span class="ab">50</span><span class="lbl">50/80 規律</span></a><a href="lukplaybook.html"><span class="ab">Lu</span><span class="lbl">Luk 手冊</span></a><a href="qmb.html"><span class="ab">Qu</span><span class="lbl">Qullamaggie 手冊</span></a><a href="room.html"><span class="ab">系統</span><span class="lbl">系統房間</span></a><a href="https://jfsrev.substack.com/p/my-trading-tools-process-routine" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">Jeff Sun 工具/流程</span></a><a href="https://traderslab.gitbook.io/primetrading" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">PrimeTrading 手冊</span></a><a href="https://qullamaggie.net/" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">Qullamaggie</span></a><a href="https://qullamaggie.com/my-3-timeless-setups-that-have-made-me-tens-of-millions/" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">QM 3 個 setups</span></a><a href="https://qullamaggie.net/alex-desjardinss-method/" target="_blank" rel="noopener" class="ext-link"><span class="i"></span><span class="lbl">Alex Desjardins 方法</span></a><details class="gw pinfold"><summary class="grp"> 方法</summary><div class="gl"><a href="vantharp.html"><span class="ab">Va</span><span class="lbl">Van Tharp 五法</span></a><a href="optledger.html"><span class="ab">優化</span><span class="lbl">優化帳本</span></a><a href="setupfactory.html"><span class="ab">Se</span><span class="lbl">Setup Factory</span></a><a href="cycle.html"><span class="ab">成長</span><span class="lbl">成長週期</span></a></div></details><details class="gw pinfold"><summary class="grp"> MODEL BOOK</summary><div class="gl"><a href="modelbook.html"><span class="ab">概覽</span><span class="lbl">概覽</span></a><a href="mb_top250.html"><span class="ab">To</span><span class="lbl">Top 250 US Gainers</span></a><a href="modelbook.html#cases"><span class="ab">量化</span><span class="lbl">量化案例庫</span></a></div></details></div></details><details class="gw" open><summary class="grp">外部數據</summary><div class="gl"><a href="external.html"><span class="ab">外部</span><span class="lbl">外部數據源</span></a><a href="martinluk.html" class="on"><span class="ab">Ma</span><span class="lbl">Martin Luk</span></a><a href="levelup.html"><span class="ab">Ma</span><span class="lbl">Market Pulse</span></a></div></details><details class="gw"><summary class="grp">HERMES</summary><div class="gl"><a href="hermesdir.html"><span class="ab">He</span><span class="lbl">Hermes 目錄</span></a><a href="skills.html"><span class="ab">He</span><span class="lbl">Hermes 技能</span></a><a href="sysmap.html"><span class="ab">系統</span><span class="lbl">系統地圖</span></a><a href="datahealth.html"><span class="ab">DA</span><span class="lbl">DATABASE</span></a><a href="jobboard.html"><span class="ab">Jo</span><span class="lbl">Job 監控</span></a><a href="finish.html"><span class="ab">收工</span><span class="lbl">收工標準</span></a></div></details><div class="sbbtm"><a href="logbook.html" data-bottom="1"><span class="ab">LO</span><span class="lbl">LOG BOOK</span></a></div></aside>
 <div class="wrap">
 <style>
 .ml-wrap{max-width:1100px}
@@ -60,7 +60,273 @@ html[data-theme="dark"] .fig-light{display:none}
 .ml-kpi{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 12px}
 .ml-kpi div{font-size:12.0px;opacity:.8}
 .ml-kpi b{font-size:14px;display:block;margin-top:1px}
-</style><h2>🏆 Martin Luk <small>FAQ / Q&amp;A / Screeners</small></h2><div class="ml-wrap"><div class="ml-kpi"><div>2025 USIC 股票組（$20,000+）<b style="color:#15803d">冠軍 +969.8%</b></div><div>2024 同組<b>第 6 名 +283.1%</b></div><div>2026 至 9 月底<b>+785.8%</b></div></div><div class="ml-hd"><span class="t">martinluk.com</span><span class="u">fan page（非官方）</span><span class="ml-badge">✓ 可嵌入</span></div><div class="ml-links"><a class="ml-btn" href="https://martinluk.com/faq/index.html" target="_blank" rel="noopener">↗ FAQ</a><a class="ml-btn" href="https://martinluk.com/qa/index.html" target="_blank" rel="noopener">↗ Q&amp;A 搜尋</a><a class="ml-btn" href="https://www.youtube.com/@martinlukkt" target="_blank" rel="noopener">↗ YouTube</a><a class="ml-btn" href="https://x.com/martinlukkt" target="_blank" rel="noopener">↗ X</a><a class="ml-btn" href="https://www.twitch.tv/martinlukkt" target="_blank" rel="noopener">↗ Twitch</a></div><iframe class="ml-frame" loading="lazy" src="https://martinluk.com/" title="Martin Luk FAQ" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="ml-note">★ 內容：FAQ（螢幕／TradingView 設定、screener 用途、學習期用幾多風險）、Q&amp;A 搜尋、screeners。<br>★ 佢嘅 risk-per-trade 係「每單固定風險」框架；我哋係「油門 0.2% 探路 → 0.5% 確認 → 33% 倉上限」——<b>兩套唔可以互相換算</b>，只可以當參考。<br>★ 如果 iframe 空白，係對方臨時改 header；按上面 ↗ 開新視窗。</div></div>
+</style><h2>🏆 Martin Luk <small>FAQ / Q&amp;A / Screeners</small></h2><div class="ml-wrap"><div class="ml-kpi"><div>2025 USIC 股票組（$20,000+）<b style="color:#15803d">冠軍 +969.8%</b></div><div>2024 同組<b>第 6 名 +283.1%</b></div><div>2026 至 9 月底<b>+785.8%</b></div></div><div class="ml-hd"><span class="t">martinluk.com</span><span class="u">fan page（非官方）</span><span class="ml-badge">✓ 可嵌入</span></div><div class="ml-links"><a class="ml-btn" href="https://martinluk.com/faq/index.html" target="_blank" rel="noopener">↗ FAQ</a><a class="ml-btn" href="https://martinluk.com/qa/index.html" target="_blank" rel="noopener">↗ Q&amp;A 搜尋</a><a class="ml-btn" href="https://www.youtube.com/@martinlukkt" target="_blank" rel="noopener">↗ YouTube</a><a class="ml-btn" href="https://x.com/martinlukkt" target="_blank" rel="noopener">↗ X</a><a class="ml-btn" href="https://www.twitch.tv/martinlukkt" target="_blank" rel="noopener">↗ Twitch</a></div><iframe class="ml-frame" loading="lazy" src="https://martinluk.com/" title="Martin Luk FAQ" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="ml-note">★ 內容：FAQ（螢幕／TradingView 設定、screener 用途、學習期用幾多風險）、Q&amp;A 搜尋、screeners。<br>★ 佢嘅 risk-per-trade 係「每單固定風險」框架；我哋係「油門 0.2% 探路 → 0.5% 確認 → 33% 倉上限」——<b>兩套唔可以互相換算</b>，只可以當參考。<br>★ 如果 iframe 空白，係對方臨時改 header；按上面 ↗ 開新視窗。</div></div><div class="nxt-block" style="margin-top:14px"><h3>文章庫</h3><style>
+.pb-wrap{font-size:12.5px;line-height:1.75}
+.pb-h{font-size:15px;font-weight:800;margin:0 0 2px}
+.pb-sub{font-size:12.0px;opacity:.6;margin-bottom:10px}
+.pb-h2{font-size:13px;font-weight:800;margin:16px 0 6px;padding-top:10px;border-top:1px solid rgba(148,163,184,.18)}
+.pb-p{margin:7px 0}
+.pb-li{margin:4px 0 4px 14px;position:relative}
+.pb-li:before{content:"·";position:absolute;left:-9px;opacity:.5}
+.pb-n{font-size:12.0px;opacity:.55;margin-top:14px;line-height:1.6}
+.pb-md{font-size:12.5px;line-height:1.75}
+.pb-md h1{font-size:16px;font-weight:800;margin:0 0 4px}
+.pb-md h2{font-size:13.5px;font-weight:800;margin:16px 0 6px;padding-top:10px;border-top:1px solid rgba(148,163,184,.18)}
+.pb-md h3{font-size:12.5px;font-weight:700;margin:12px 0 4px}
+.pb-md p{margin:7px 0}
+.pb-md ul,.pb-md ol{margin:6px 0 6px 18px}
+.pb-md li{margin:3px 0}
+.pb-md blockquote{margin:8px 0;padding:8px 10px;border-left:2px solid #3b82f6;
+  background:rgba(59,130,246,.07);border-radius:0 6px 6px 0;opacity:.95}
+.pb-md table{width:100%;border-collapse:collapse;font-size:12.0px;margin:8px 0}
+.pb-md th,.pb-md td{border-bottom:1px solid rgba(148,163,184,.16);padding:4px 6px;text-align:left}
+.pb-md code{font-size:12.0px;background:rgba(148,163,184,.14);padding:1px 4px;border-radius:3px}
+.pb-md a{color:#1d4ed8;text-decoration:none}
+.pb-md hr{border:0;border-top:1px solid rgba(148,163,184,.18);margin:14px 0}
+.pb-btn{border:1px solid rgba(148,163,184,.3);background:transparent;color:inherit;
+  border-radius:6px;padding:4px 10px;font-size:12.0px;cursor:pointer;margin:0 0 10px}
+</style><div class="pb-wrap">
+<div class="pb-h">Martin Luk 點樣喺冇任何廣度指標下做到 YTD +2,115%</div>
+<div class="pb-sub">James Muninn @Muninn｜X Article 2026-12-08｜繁中全文</div>
+<button class="pb-btn" id="pbFold2">收起全文</button>
+<div id="pbBody2" class="pb-md"><h1>Martin Luk 點樣喺冇任何廣度指標下做到 YTD +2,115%</h1>
+<h2>原文標題：How Martin Luk Made +2,115% YTD Without a Single Breadth Indicator</h2>
+<p><strong>來源作者：</strong> James Muninn（<a href="https://x.com/Muninn">@Muninn</a>）<br />
+<strong>原文帖：</strong> <a href="https://x.com/Muninn/status/2130291713927249949">https://x.com/Muninn/status/2130291713927249949</a><br />
+<strong>X Article：</strong> <a href="https://x.com/i/article/2130246420246437889">https://x.com/i/article/2130246420246437889</a><br />
+<strong>發佈時間：</strong> 2026-12-08 21:21 HKT（UTC 13:21）<br />
+<strong>Playbook：</strong> <a href="https://marketwizardstudy.com/martin-luk">https://marketwizardstudy.com/martin-luk</a><br />
+<strong>封面圖：</strong> https://pbs.twimg.com/media/HZAoJP1WAAEZk63.jpg</p>
+<hr />
+<h2>開場</h2>
+<p>做 swing 最煩嘅，就係同一套圖形：五月輕鬆賺錢，八月連續五次止蝕出場。</p>
+<p>分別唔喺圖形本身，而喺<strong>情景意識（situational awareness）</strong>——簡單講：知而家係邊種市。</p>
+<ul>
+<li>股票突破有跟進 → 加大、加倉、加碼  </li>
+<li>突破持續失敗 → 收手  </li>
+<li>領頭股開始裂開 → 轉現金，或者翻空  </li>
+</ul>
+<p>呢一步做啱，交易其他部分會容易得多。</p>
+<p>示範得最清楚嘅係 <strong>Martin Luk</strong>：贏咗 2025 US Investing Championship（+969.8%），2026 YTD 超過 2,100%（截至十月 +2,115%）。</p>
+<p>提早讀到市況轉折，係佢幾乎贏過人嘅一項技能。但佢都會錯——十二月因為情景意識同紀律差，喺震盪市蝕咗 26%。</p>
+<p>而且佢會用盡「讀方向」嘅能力：好多頂級 swing 喺升市斷裂時轉現金，Martin Luk 反而<strong>翻空</strong>，2026 年接近一半利潤嚟自空頭。全程屏幕上<strong>冇任何市場廣度指標</strong>，亦冇複雜 dashboard。</p>
+<p>本文會講：</p>
+<ol>
+<li>「冇跟進」同「真崩／回撤」嘅分別  </li>
+<li>點解人手 watchlist 可以取代廣度同 AI  </li>
+<li>點解做空領頭股好過做空落後股  </li>
+<li>佢點樣喺 2026 年 5 次主要轉折入面提早睇中 4 次，以及走得太快嘅真實代價  </li>
+<li>同 Qullamaggie、Mark Minervini、Pradeep Bonde、Oliver Kell、Clement Ang、Jeff Sun 點樣比</li>
+</ol>
+<hr />
+<h2>交易反饋 &gt; 市場預測</h2>
+<p>Martin Luk 唔知下星期市去邊，佢自己都咁講。佢唔介意承認自己經常錯、唔預測轉折。佢在意嘅係：<strong>自己嘅交易有冇跟進，然後對價格作出反應。</strong></p>
+<blockquote>
+<p>「唔好問我對單一股票或大市嘅意見，因為我經常錯。我真係好錯。我唔知，可能今日係 fade day，但我唔係喺度預測市場。我只係反應。」<br />
+—— Martin Luk 直播，2026-06-02</p>
+</blockquote>
+<p>影片／片段連結（文中串流剪輯，1080p）：<br />
+- <a href="https://video.twimg.com/amplify_video/2130247260906688512/vid/avc1/1920x1080/5CnGjc1P3su41NZZ.mp4">V1</a>（21s）<br />
+- <a href="https://video.twimg.com/amplify_video/2130247165272297472/vid/avc1/1920x1080/q5tvvysavJ_10Att.mp4">V8</a>（28s）</p>
+<p>因為止蝕好緊，被 stop 係常態。<strong>被 stop，或者冇跟進，本身唔夠理由宣布 rally 完結、開始做空。</strong> 佢會退後，等市場揀方向，而唔係喺震盪入面被斬碎。如果最近 8／10 單入場失敗，<strong>自己嘅 P&amp;L 會早過任何指標叫佢減速</strong>。</p>
+<p>重要分別：一早連串 stop＝<strong>減速訊號</strong>，唔係<strong>開始做空嘅訊號</strong>。</p>
+<p>即使止蝕好緊，震盪仍然傷人。2025 年十二月，低階細價 watchlist（53–65 隻弱圖）令佢過度偏空：74 單得 9 單贏，跌 26.6%，仲錯過 SanDisk（SNDK）1 月 2 日突破（首日 +16.0%，五日 +37.1%）。兩個月後橫行震盪又打中空倉：二月中至三月初 48 單得 8 單贏（−7.59R），SNDK 空倉連 stop 5–7 次，最後跌時佢已經唔喺倉。</p>
+<blockquote>
+<p>「我試過七次做空。今次我唔喺入面。」<br />
+—— Martin Luk 直播，2026-02-26</p>
+</blockquote>
+<p>相關影片：<br />
+- <a href="https://video.twimg.com/amplify_video/2130248237462204417/vid/avc1/1920x1080/K1xUJIl6qZSis8uU.mp4">V2</a>（11s）<br />
+- <a href="https://video.twimg.com/amplify_video/2130248433730506752/vid/avc1/1920x1080/NOsWR_yDPzO7aMjM.mp4">V3</a>（15s）</p>
+<p>緊止蝕令每次試倉都平，即使橫行市先咬你五七次。</p>
+<hr />
+<h2>人手 Watchlist 取代廣度指標</h2>
+<p>驚喺無方向弱市被磨，所以佢唔靠指數做訊號。佢睇<strong>邊個主題喺郁</strong>。覆盤直播可見：主題／大市強度蓋過孤立圖形，比例大約 <strong>4:1</strong>（195 次 vs 50 次例外）。</p>
+<p>冷板塊硬買（例如 2026-07-22 買 RIVN，當時 EV 弱）→ 當日止蝕。</p>
+<p>佢<strong>唔用任何廣度指標</strong>，覺得嘈，全部關。</p>
+<p>每日朝早人手把 watchlist 分成三桶（用 50 同 150 日 EMA），$500M+ 日成交放最上：</p>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>桶</th>
+<th>條件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leading</td>
+<td>價 &gt; 50EMA，且 50EMA &gt; 150EMA</td>
+</tr>
+<tr>
+<td>Lagging</td>
+<td>價 &lt; 50EMA，且 50EMA &lt; 150EMA</td>
+</tr>
+<tr>
+<td>Mediocre</td>
+<td>其餘</td>
+</tr>
+</tbody>
+</table></div>
+<p>Edge 唔係靜態數幾多隻喺每桶。係睇股票<strong>逐隻</strong>由 Leading 滑落 Mediocre／Lagging，睇邊邊有 traction。佢好清楚：<strong>呢份工唔可以外包畀 AI 或自動化。</strong></p>
+<blockquote>
+<p>「其實一張張翻圖都幫你練 pattern recognition。我覺得呢個都係學習過程。我憎將呢啲工交畀 AI。喺交易呢個位，AI 幫唔到我，或者會令我交易更差。」<br />
+—— Martin Luk 直播，2026-10-28</p>
+</blockquote>
+<p>相關影片／圖：<br />
+- <a href="https://video.twimg.com/amplify_video/2130247870078930945/vid/avc1/1920x1080/ZwXMdszej-H6Ef5c.mp4">V4</a>（13s）<br />
+- <a href="https://video.twimg.com/amplify_video/2130247660133113856/vid/avc1/1920x1080/C6_XKcMlOY_5vRcC.mp4">V7</a>（12s）<br />
+- 圖 <a href="https://pbs.twimg.com/media/HZApUpOW0AARFkh.png">P1</a><br />
+- 圖 <a href="https://pbs.twimg.com/media/HZApNemW4AA_FnJ.png">P4</a></p>
+<p>如果腳本代你睇圖，你練唔到資金流向嘅手感。</p>
+<hr />
+<h2>做空最流動嘅前領頭股，唔係細價落後股</h2>
+<p>每日例行令 Martin Luk 永遠喺最熱（或多頭／空頭視乎方向）主題入面嘅最熱／最凍股票。光纖網絡、crypto、quantum 三個主題，佔命名主題淨 R 嘅 <strong>51.0%</strong>（+223.1R，佔交易量 26.1%；即使剔走最大 10 單贏，仍有 63.3%）。</p>
+<ul>
+<li>做多：中位日成交金額 <strong>$1.02B</strong>（同主題 peers 中位 $511M 嘅兩倍）  </li>
+<li>做空：同樣揀流動前領頭；唔怕做空擠擁嘅 MU、SNDK（同傳統「只空落後」相反）</li>
+</ul>
+<p>2026 空倉樣本：中位日成交 <strong>$3.32B</strong>（約同主題 peers $566M 嘅 6 倍）。<strong>40.2%（約 4/10）</strong> 空倉係成個主題最流動嗰隻；<strong>73.7%</strong> 排主題前三。</p>
+<blockquote>
+<p>「我只空落後？絕對唔係。我已經空緊 MU 同 SNDK，呢兩隻絕對唔係落後股。」<br />
+—— Martin Luk 直播，2026-02-11</p>
+</blockquote>
+<p>相關：<br />
+- <a href="https://video.twimg.com/amplify_video/2130248629214457857/vid/avc1/1920x1080/Cqqdb-CHfXZg8yU8.mp4">V5</a>（9s）<br />
+- <a href="https://video.twimg.com/amplify_video/2130248167773872128/vid/avc1/1920x1080/wwltHDP7GjdCgZTN.mp4">V6</a>（9s）<br />
+- 圖 <a href="https://pbs.twimg.com/media/HZApXpVWkAAW3Dj.png">P2</a></p>
+<p>大成交令 1% 緊止蝕可以乾淨成交，少被暴力軋空。</p>
+<p>記憶體股：美股追蹤 SK Hynix（SKHY）前 13 次試空 stop 咗 10 次，之後先捉到大段（16 次合計 +31.2R）。主題在 play 時，隔夜會睇三星／海力士作<strong>背景</strong>，唔係用來猜美股收市。</p>
+<p>反向 ETF 反而拖低賬本。2026 年追蹤 276 單空倉（+174.4R，佔總 +427.2R 嘅 <strong>40.8%</strong>）：</p>
+<ul>
+<li>231 單直接做空股票：<strong>+184.7R</strong>（剔最大 10 單仍 +117.6R）  </li>
+<li>45 單反向／波動 ETF：<strong>−10.2R</strong>（45 單得 8 單贏，勝率 17.8%；其中 38 純反向 −6.1R，7 單 UVXY −4.1R）  </li>
+<li>只有兩隻反向收綠（太空板塊反向 +8.0R、金礦反向 DUST +1.6R），其餘八隻流血  </li>
+</ul>
+<p>闊反向 ETF 把強弱股捆埋，震盪仲衰變；做空裂開嘅流動領頭，風險對準正在 unwind 嗰隻。</p>
+<p>相關影片：<br />
+- <a href="https://video.twimg.com/amplify_video/2130247727132917760/vid/avc1/1920x1080/KATC6qMMIM-OIg5a.mp4">V13</a>（10s）<br />
+- <a href="https://video.twimg.com/amplify_video/2130247797001564160/vid/avc1/1920x1080/Jm_hCgBKrq0UoHE7.mp4">V14</a>（28s）</p>
+<hr />
+<h2>點解 Martin Luk 可以早過 QQQ 幾日翻邊</h2>
+<p>等 QQQ 10／21 日 EMA 交叉＝乾淨但慢。2026 年 QQQ 10/21 EMA 五大轉折（波幅 ≥3%）入面，Martin Luk 追蹤交易嘅淨方向有 <strong>4/5</strong> 次早過 QQQ，中位提早 <strong>4 個交易日</strong>。</p>
+<p>代價係 whipsaw：全年淨多頭↔淨空頭完整翻邊 <strong>11 次</strong>，對住 QQQ 5 次轉折——即六月、七月、八月尾多咗 <strong>6 次</strong> 震盪翻邊。</p>
+<p><strong>六月初：</strong> 約 20 單兩邊都輸（6/1–6/10 共 −11.8R）後，6/10 已經 50% 空、零多頭。兩日後跌勢停、開始彈，佢平晒空，翻成 11 單多頭、保證金約 <strong>250% long</strong>。</p>
+<p><strong>六月 26：</strong> 把光纖領頭 Corning（GLW）當市場強度錨。<br />
+<strong>七月 1：</strong> GLW 跌 13.6%，收喺 9EMA 之下。佢<strong>冇恐慌平晒多頭</strong>——砍 9 單芯片／光纖多頭，保留 4 單仍然企穩嘅軟件／金融科技（HOOD、CRWD、FTNT、NET），再開 3 單弱股新空。</p>
+<p>相關：<br />
+- <a href="https://video.twimg.com/amplify_video/2130248561883254784/vid/avc1/1920x1080/e6aLVqJpBLlL9abK.mp4">V9</a>（12s）<br />
+- <a href="https://video.twimg.com/amplify_video/2130247987024515072/vid/avc1/1920x1080/jDVWcrDBC-V1vZNv.mp4">V10</a>（11s）<br />
+- 圖 <a href="https://pbs.twimg.com/media/HZApjLMWoAA7AeA.png">P3</a><br />
+- 圖 <a href="https://pbs.twimg.com/media/HZApuYdWgAAku9c.png">P5</a></p>
+<p>文中引用串文／帖：<br />
+- https://x.com/i/status/2128860406135337299<br />
+- https://x.com/i/status/2116283480456020179<br />
+- https://x.com/i/status/2120159889955635277<br />
+- https://x.com/i/status/2023771960761545175</p>
+<hr />
+<h2>兩邊都跑得咁快嘅真實代價</h2>
+<p>事後睇好順；震盪市入面，翻邊打得好重。</p>
+<p>八月中大約 <strong>350%</strong> 總保證金後，大約 <strong>25%</strong> 回撤，兩週交返 −52.8R（八月整體 −57.4R，包括三日內 25 次多頭 stop）。8/27 同時握 3 單軟件多頭同 9 單空頭，第二日午後又翻成全空撞上反彈。</p>
+<p>隔夜 gap 對 1% 止蝕更傷。9/17 白銀 ETF（SLV）高開 +3.49%，一次 stop 晒 10 單開倉空頭。四日後刪低階細價名單、建 11 單多頭、月底前全平，九月 USIC 排名 −6.2%。（同一批交易若唔用保證金、trailing 令三單贏家長拿，追蹤顯示九月 +39.7R——同真人持倉時長唔同。）</p>
+<p>十月又翻返：做空下跌浪，62 單追蹤交易入面 <strong>87.1% 係空</strong>，合共 <strong>+112.0R</strong>。10/30 Interactive Brokers 畫面顯示當月 <strong>+150.6%</strong>；五日半導體大跌日複利約 +147.9%，其餘 17 個交易日只加 +1.1%。</p>
+<p>即使最大賺嘅月份，執行仍然亂：10/16 芯片跌前提早平空（SOXX −4.1%，賬戶當日只 +0.9%）；10/28 誤觸 sell-stop，令記憶體空倉誤加倍；直播承認兩邊同時重倉會令大腦短路。</p>
+<blockquote>
+<p>「我處理唔到同時做多做空，尤其有保證金、兩邊暴露都好大。我個腦好似短路，我覺得一定要揀一邊，然後我就決定做空。」<br />
+—— Martin Luk 直播，2026-10-12</p>
+</blockquote>
+<p>相關：<br />
+- <a href="https://video.twimg.com/amplify_video/2130248694008070145/vid/avc1/1920x1080/H0lA3u9yAzsMxl6f.mp4">V11</a>（14s）<br />
+- <a href="https://video.twimg.com/amplify_video/2130248768503046145/vid/avc1/1920x1080/o3NqgDWoMMMw0tGH.mp4">V12</a>（6s）</p>
+<p>作者另有 Shortober +150% 拆解（見文內引用帖）。</p>
+<hr />
+<h2>現金先 vs 翻空：七位頂級交易員點處理回撤</h2>
+<p>因為波幅咁大，好多頂級 swing 選擇企喺場外而唔係翻空。作者用公開直播／訪問／檔案，把 Martin Luk 同六位比較：</p>
+<p><strong>Qullamaggie</strong><br />
+同樣略過古典廣度。睇 QQQ 10／20 日均線；止蝕較闊（作者 1,054 單研究：用 10 日均線 trailing 出場，中位止蝕 <strong>2.40%</strong> vs Martin <strong>1.24%</strong>），贏家更大（平均贏家 +25.9% vs +8.8%）。《Market Wizards: The Next Generation》提到 2021 年 11 月至 2022 年中由約 $105M 高峰回落約 $60M——一半係交返 2021 尾開倉利潤，一半係錯市仲推多頭。</p>
+<blockquote>
+<p>「問題係當你開始專注 breakdown，又喺 breakdown 賺好多錢，通常就係市場轉勢、長線 setup 出現，而你唔夠快適應。」<br />
+—— Qullamaggie 直播，2022-11-03</p>
+</blockquote>
+<p><strong>Mark Minervini</strong><br />
+由下而上：個股→板塊→指數；突破失敗就減倉；除極少數指數空（如 2020 春 DIA）外少用對沖。坐現金＝風險歸零；對沖多頭兩邊都可能蝕。</p>
+<p><strong>Oliver Kell</strong>（2020 USIC +941.1%）<br />
+升勢斷裂就轉現金。</p>
+<p><strong>Pradeep Bonde</strong><br />
+每日廣度（Stockbee Market Monitor）＋盤中硬剎：連續三次突破失敗就停交易。</p>
+<p><strong>Clement Ang</strong>（2025 USIC $1M+ 組 +150%+，同香港）<br />
+緊止蝕、每日人手翻 watchlist、零廣度；利潤約 20–30% 嚟自空頭（包反向 ETF）——風格較近 Martin。</p>
+<p><strong>Jeff Sun</strong><br />
+主題優先、緊止蝕、亦用反向 ETF；但桌上仍保留廣度指標。</p>
+<p>緊止蝕＋每日人手 watchlist，令兩邊交易員可以快速換檔。</p>
+<hr />
+<h2>情景意識背後嘅「四名單」日常</h2>
+<p>Martin Luk 屏幕只留四個 list：</p>
+<ol>
+<li><strong>LONGS</strong> — 開倉多頭  </li>
+<li><strong>SHORTS</strong> — 開倉空頭  </li>
+<li><strong>FOCUS</strong> — 當日準備好嘅 setup  </li>
+<li><strong>TRACKING</strong> — 等下一 setup 嘅觀察名單  </li>
+</ol>
+<p>每日循環：</p>
+<ol>
+<li><strong>日線翻圖：</strong> 人手掃 50／150 EMA 嘅 Leading／Mediocre／Lagging，$500M+ 流動領頭置頂  </li>
+<li><strong>盤前：</strong> 睇 gap 同開倉位  </li>
+<li><strong>開市：</strong> 只交易當日最熱（或多／空視乎邊）主題入面最熱／最凍嗰隻  </li>
+<li><strong>緊風險、快反饋：</strong> 每單約風險股本 <strong>0.2–0.3%</strong>，中位止蝕約 <strong>1.24%</strong>。交易冇跟進就退後，等市場揀方向，唔喺震盪硬入場  </li>
+</ol>
+<hr />
+<h2>三條主 takeaway</h2>
+<ol>
+<li><strong>自己嘅 stop 率同 P&amp;L 係最好嘅市場反饋。</strong> 做 arena 入面嗰個人＝每日自己翻圖，唔外包手感畀 AI 或廣度震盪指標。Stop 成堆時＝踩剎等方向，唔係即刻翻空。  </li>
+<li><strong>在 play 主題＋大流動性，贏過冷板塊靚圖——無論多空。</strong> Edge 係交易活躍主題入面最熱／最凍嘅流動股，唔係細價落後或震盪流血嘅闊反向 ETF。  </li>
+<li><strong>只因為 Martin 40.8% 利潤嚟自空頭就開始做空，唔會令你變賺。</strong> 對佢嚟講，多空嚟自同一流程同 setup，只係方向相反。無論你揀翻空定坐現金，edge 都喺入場之前：跟住市場、知錢流向邊。</li>
+</ol>
+<p>想喺事後看起來「好明顯」之前，先研究真實轉折同震盪：Playbook 收錄 <strong>563+</strong> 單 Martin Luk 交易（圖、止蝕、精確直播剪輯）→ <a href="https://marketwizardstudy.com/martin-luk">https://marketwizardstudy.com/martin-luk</a></p>
+<p>May the trades move in your favor.</p>
+<hr />
+<h2>附件：全部影片直連（1080p mp4）</h2>
+<ol>
+<li>V1（21s）media <code>2130247260906688512</code>：https://video.twimg.com/amplify_video/2130247260906688512/vid/avc1/1920x1080/5CnGjc1P3su41NZZ.mp4</li>
+<li>V2（11s）media <code>2130248237462204417</code>：https://video.twimg.com/amplify_video/2130248237462204417/vid/avc1/1920x1080/K1xUJIl6qZSis8uU.mp4</li>
+<li>V3（15s）media <code>2130248433730506752</code>：https://video.twimg.com/amplify_video/2130248433730506752/vid/avc1/1920x1080/NOsWR_yDPzO7aMjM.mp4</li>
+<li>V4（13s）media <code>2130247870078930945</code>：https://video.twimg.com/amplify_video/2130247870078930945/vid/avc1/1920x1080/ZwXMdszej-H6Ef5c.mp4</li>
+<li>V5（9s）media <code>2130248629214457857</code>：https://video.twimg.com/amplify_video/2130248629214457857/vid/avc1/1920x1080/Cqqdb-CHfXZg8yU8.mp4</li>
+<li>V6（9s）media <code>2130248167773872128</code>：https://video.twimg.com/amplify_video/2130248167773872128/vid/avc1/1920x1080/wwltHDP7GjdCgZTN.mp4</li>
+<li>V7（12s）media <code>2130247660133113856</code>：https://video.twimg.com/amplify_video/2130247660133113856/vid/avc1/1920x1080/C6_XKcMlOY_5vRcC.mp4</li>
+<li>V8（28s）media <code>2130247165272297472</code>：https://video.twimg.com/amplify_video/2130247165272297472/vid/avc1/1920x1080/q5tvvysavJ_10Att.mp4</li>
+<li>V9（12s）media <code>2130248561883254784</code>：https://video.twimg.com/amplify_video/2130248561883254784/vid/avc1/1920x1080/e6aLVqJpBLlL9abK.mp4</li>
+<li>V10（11s）media <code>2130247987024515072</code>：https://video.twimg.com/amplify_video/2130247987024515072/vid/avc1/1920x1080/jDVWcrDBC-V1vZNv.mp4</li>
+<li>V11（14s）media <code>2130248694008070145</code>：https://video.twimg.com/amplify_video/2130248694008070145/vid/avc1/1920x1080/H0lA3u9yAzsMxl6f.mp4</li>
+<li>V12（6s）media <code>2130248768503046145</code>：https://video.twimg.com/amplify_video/2130248768503046145/vid/avc1/1920x1080/o3NqgDWoMMMw0tGH.mp4</li>
+<li>V13（10s）media <code>2130247727132917760</code>：https://video.twimg.com/amplify_video/2130247727132917760/vid/avc1/1920x1080/KATC6qMMIM-OIg5a.mp4</li>
+<li>V14（28s）media <code>2130247797001564160</code>：https://video.twimg.com/amplify_video/2130247797001564160/vid/avc1/1920x1080/Jm_hCgBKrq0UoHE7.mp4</li>
+</ol>
+<h2>附件：圖片直連</h2>
+<ul>
+<li>P_cover：https://pbs.twimg.com/media/HZAoJP1WAAEZk63.jpg</li>
+<li>P1：https://pbs.twimg.com/media/HZApUpOW0AARFkh.png</li>
+<li>P2：https://pbs.twimg.com/media/HZApXpVWkAAW3Dj.png</li>
+<li>P3：https://pbs.twimg.com/media/HZApjLMWoAA7AeA.png</li>
+<li>P4：https://pbs.twimg.com/media/HZApNemW4AA_FnJ.png</li>
+<li>P5：https://pbs.twimg.com/media/HZApuYdWgAAku9c.png</li>
+</ul>
+<h2>原文引用帖（article entities）</h2>
+<ul>
+<li>https://x.com/i/status/2128860406135337299</li>
+<li>https://x.com/i/status/2116283480456020179</li>
+<li>https://x.com/i/status/2120159889955635277</li>
+<li>https://x.com/i/status/2023771960761545175</li>
+</ul>
+<h2>備註（畀 AI 記錄用）</h2>
+<ul>
+<li>本文為 Muninn X Article 繁中譯文＋媒體直連彙編；數字／引文以原文為準。  </li>
+<li>非投資建議；唔自動改動任何已鎖交易閘。  </li>
+<li>原文英文 plain_text 已完整覆蓋上述各節。</li>
+</ul></div>
+</div>
+<script>(function(){var b=document.getElementById('pbFold2'),x=document.getElementById('pbBody2');
+if(!b||!x)return; b.addEventListener('click',function(){var h=x.style.display==='none';
+x.style.display=h?'':'none'; b.textContent=h?'收起全文':'展開全文';});})();</script></div>
 
 <footer>
  所有資料唯讀、研究用途，<b>非買入指令</b>。入場要另行符合 ORH + RVOL 規則；倉位由
@@ -69,7 +335,7 @@ html[data-theme="dark"] .fig-light{display:none}
  ｜交易台 <code>trading-os-lab/dashboard.py</code>
 </footer>
 </div>
-<script>var D={"_generated":"2026-12-08 21:40"};
+<script>var D={"_generated":"2026-12-08 21:50"};
 function q(s,r){return (r||document).querySelector(s);}
 function qa(s,r){return Array.from((r||document).querySelectorAll(s));}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){

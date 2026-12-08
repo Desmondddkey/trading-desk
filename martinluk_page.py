@@ -59,6 +59,12 @@ def build():
              '★ 如果 iframe 空白，係對方臨時改 header；按上面 ↗ 開新視窗。'
              '</div>')
     P.append('</div>')
+    try:
+        import playbook_notes as _pn
+        P.append('<div class="nxt-block" style="margin-top:14px"><h3>文章庫</h3>'
+                 + _pn.html() + '</div>')
+    except Exception as _e_pn:                              # noqa: BLE001
+        P.append(f'<p class="nxt-note">文章庫未載入：{type(_e_pn).__name__}</p>')
     return ("Martin Luk", "".join(P))
 
 
