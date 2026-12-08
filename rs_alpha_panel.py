@@ -44,7 +44,10 @@ CSS = """
 @media(max-width:820px){.ra-cols{grid-template-columns:1fr}}
 @media(max-width:700px){
   .ra-scroll{overflow:visible}
-  .ra-tbl{min-width:0;table-layout:fixed}
+  .ra-tbl{min-width:0;table-layout:auto;font-size:10.5px}
+  .ra-tbl th,.ra-tbl td{padding:3px 3px;white-space:nowrap}
+  .ra-tbl th{font-size:9.5px}
+  .ra-nh{font-size:9px;padding:0 3px;margin-left:2px}
   .ra-tbl th:nth-child(2),.ra-tbl td:nth-child(2){display:none}
   .ra-tbl th,.ra-tbl td{padding:4px 3px;font-size:11px}
   .ra-tbl th:nth-child(1){width:30%}
@@ -52,7 +55,6 @@ CSS = """
   .ra-tbl th:nth-child(4){width:15%}
   .ra-tbl th:nth-child(5){width:20%}
   .ra-tbl th:nth-child(6){width:20%}
-  .ra-t{display:inline-block;max-width:56px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
 }
 """
 
@@ -148,7 +150,7 @@ def html():
                  f"<td>{r.get('d52')}%</td></tr>")
     p.append("</tbody></table></div>")
     p.append(f"<div class='ra-note'>{d.get('as_of')}｜掃 {d.get('scanned')} 隻"
-             f"（剔 {d.get('dropped')} 隻無足夠價格）｜NHBP 先排，再週數，再貼高位</div>")
+             f"（剔 {d.get('dropped')} 隻無足夠價格）｜按 Alpha 週數由高至低排，同週數再按貼 52 週高</div>")
     p.append("</div>")
 
     # 右邊：三個檢查 + 讀法

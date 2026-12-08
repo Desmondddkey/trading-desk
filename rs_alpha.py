@@ -81,7 +81,7 @@ def main():
         hi252 = float(c.tail(252).max())
         d52 = (float(c.iloc[-1]) / hi252 - 1) * 100
         w4 = (float(c.iloc[-1]) / float(c.iloc[-21]) - 1) * 100 if len(c) > 21 else None
-        nhbp = bool(rs_nh and d52 < -0.5)
+        nhbp = bool(rs_nh and d52 < -0.1)
 
         out.append({"t": r["t"], "grp": r.get("industry") or r.get("sector") or "—",
                     "rs": r.get("rs"), "weeks": weeks, "rsline_nh": rs_nh,
@@ -91,9 +91,9 @@ def main():
                     "rsline_above_ma": bool(rsline.iloc[-1] > ma20.iloc[-1])})
 
     # 排序：NHBP 先，再週數多，再貼高位
-    out.sort(key=lambda r: (not r["nhbp"], -r["weeks"], -(r["d52"] if r["d52"] is not None else -99)))
+    out.sort(key=lambda r: (-(r["weeks"] or 0), -(r["d52"] if r["d52"] is not None else -99)))
 
-    in_alpha = [r for r in out if r["alpha"] and (r["rs"] or 0) >= RS_MIN]
+    in_alpha = [r for r in out if r["alpha"]]
     w3 = [r for r in in_alpha if r["weeks"] >= 3]
     nh = [r for r in in_alpha if r["rsline_nh"]]
     est = [r for r in in_alpha if r["d52"] >= -10]
@@ -103,7 +103,7 @@ def main():
         "as_of": d.get("as_of"),
         "scanned": len(out), "dropped": dropped,
         "stats": {"in_alpha": len(in_alpha), "w3": len(w3), "nh": len(nh), "est": len(est)},
-        "defs": {"alpha": "RS 線（股價÷SPY）高於其 20 日平均，且 RS ≥ 80",
+        "defs": {"alpha": "RS 線（股價÷SPY）高於其 20 日平均",
                  "weeks": "連續 Alpha 交易日 ÷ 5（四捨五入至 0.5）",
                  "nh": "RS 線等於最近 20 個交易日最高",
                  "nhbp": "RS 線 20 日新高而價格距 52 週高 > 0.5%",
