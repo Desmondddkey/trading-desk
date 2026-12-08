@@ -1,26 +1,15 @@
 {
- "as_of": "20261204",
+ "as_of": "20261208",
  "limit": 3,
  "rows": [
   {
    "ticker": "ANF",
    "src": "FOCUS",
-   "ref": 184.17,
-   "stop": 178.64,
-   "trim2r": 195.22,
-   "atrx8": 232.53,
-   "e10": 175.55,
-   "new": false,
-   "score": 100
-  },
-  {
-   "ticker": "APPN",
-   "src": "FOCUS",
-   "ref": 56.05,
-   "stop": 54.37,
-   "trim2r": 59.41,
-   "atrx8": 71.51,
-   "e10": 55.35,
+   "ref": 181.4,
+   "stop": 175.95,
+   "trim2r": 192.28,
+   "atrx8": 231.28,
+   "e10": 177.31,
    "new": false,
    "score": 100
   }
