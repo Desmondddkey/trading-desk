@@ -22,8 +22,8 @@ ZMAP = {"action": "action", "strength": "strength", "weak": "weak", "hot": "noty
 
 W, H = 660, 470
 ML, MR, MT, MB = 46, 10, 26, 40
-X0, X1 = -2.0, 5.0
-Y0, Y1 = -2.0, 5.0
+X0, X1 = -2.0, 4.5
+Y0, Y1 = -2.0, 4.5
 
 
 def _z(q):
@@ -66,7 +66,7 @@ def _svg(d):
     p.append('<text x="11" y="%d" fill="#54637a" font-size="6.6" transform="rotate(-90 11 %d)">'
              'WEEKLY EXTENSION (+0 – +4 ATR)</text>' % (H // 2, H // 2))
     p.append('<text x="%d" y="%d" fill="#54637a" font-size="6.8" text-anchor="end">'
-             'PRICE vs THE 21-DAY BAND, WEEKLY（ATR）</text>' % (W - MR, H - 5))
+             '← 21 日線下　距 21 日線（ATR）　線上 →</text>' % (W - MR, H - 5))
 
     placed = []
     for q in sorted(d["pts"], key=lambda r: (_sx(r["x"]), _sy(r["y"]))):
