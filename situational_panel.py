@@ -65,8 +65,8 @@ def html_block():
     r = d["risk"]
     lab = r["label"]
     col = {"RISK ON": "#22c55e", "RISK OFF": "#ef4444"}.get(lab, "#f59e0b")
-    rows = [("距 5 日線", r["g5"]), ("距 10 日線", r["g10"]),
-            ("距 21 日線", r["g21"]), ("距 63 日線", r["g63"])]
+    rows = [("距 5 日", r["g5"]), ("距 10 日", r["g10"]),
+            ("距 21 日", r["g21"]), ("距 63 日", r["g63"])]
     kn = "".join(f'<div class="sa-k"><span>{k}</span><b style="color:{"#22c55e" if v>0 else "#ef4444"}">'
                  f'{v:+.2f}%</b></div>' for k, v in rows)
     extra = []
@@ -85,7 +85,7 @@ def html_block():
 .sa-card b{{display:block;font-size:13px;font-weight:800;color:{col};letter-spacing:.02em}}
 .sa-card span{{font-size:9px;opacity:.65}}
 .sa-ks{{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}}
-.sa-k{{display:flex;justify-content:space-between;font-size:11px;border-bottom:1px solid rgba(148,163,184,.12);padding:2px 0}}
+.sa-k{{display:flex;justify-content:space-between;gap:6px;white-space:nowrap;font-size:11px;border-bottom:1px solid rgba(148,163,184,.12);padding:2px 0}}
 .sa-k b{{font-variant-numeric:tabular-nums}}
 .sa-gs{{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}}
 .sa-g{{border:1px solid rgba(148,163,184,.18);border-radius:8px;padding:6px 8px}}
