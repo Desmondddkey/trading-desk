@@ -107,8 +107,7 @@ def html_block():
 }}
 </style>
 <div class="sa-w">
-<div class="sa-h">Situational Awareness</div>
-<div class="sa-sub">{d['as_of']} · QQQ · 自建指標（非 Alex／Levelup 原指標）</div>
+<div class="sa-sub">QQQ · {d['as_of']} · 自建指標（非 Alex／Levelup 原指標）</div>
 <div class="sa-top">
   <div class="sa-card"><b>{lab}</b><span>綜合分 {r['score']:+d}／5</span></div>
   <div class="sa-ks">{kn}</div>
