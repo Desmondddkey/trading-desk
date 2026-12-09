@@ -495,6 +495,8 @@ def load_methods():
 CSS = """
 *{box-sizing:border-box}
 html{background:#070b16}
+a.nl-aplus,a.nl-aplus:visited{color:#22c55e!important;font-weight:600}
+html[data-theme="light"] a.nl-aplus{color:#15803d!important}
 html[data-theme="light"]{background:#ffffff}
 body{margin:0;background:#070b16;color:#e8eef8;
  font-family:"Segoe UI","Microsoft JhengHei",system-ui,-apple-system,"Noto Sans TC",sans-serif;

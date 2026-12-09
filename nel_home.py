@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -512,18 +513,7 @@ def build():
              '<p class="nxt-note">連蝕 2 單 → 當日停手；10:30 ET 後一律收工。'
              '關鍵球 0.5%（≤0.6%）、非關鍵球 0.2% 探路。</p></div>')
 
-    try:
-        import weekly_block as _wb
-        P.append(_wb.block())
-    except Exception:                                         # noqa: BLE001
-        pass
-    try:
-        import wl_panel as _wl
-        P.append('<div class="nxt-block">' + _wl.build() + '</div>')
-    except Exception as _e:                                    # noqa: BLE001
-        P.append(f'<div class="nxt-block"><p class="nxt-note">WL 清單出唔到：{type(_e).__name__}</p></div>')
-    P.append(_tv_block())
-    P.append(f'<div class="nxt-block"><h3>關鍵球 A+｜{len(ks)} 隻</h3>')
+    P.append(f'<div class="nxt-block"><h3>A+ setup｜{len(ks)} 隻</h3>')
     if ks:
         P.append('<div class="nxt-hscroll"><table class="nxt-tbl"><thead><tr>'
                  '<th>代號</th><th>推移（13週）</th><th>4週</th><th>RS</th><th>EXT</th>'
@@ -544,6 +534,17 @@ def build():
     P.append('<p class="nxt-note"><a href="screener.html">Stock Screener（744 隻）</a>｜'
              '<a href="peg.html">PEG 清單</a>｜<a href="alerts.html">Setup Alert</a>｜'
              '<a href="screenwall.html">Stock Wall</a></p></div>')
+    try:
+        import weekly_block as _wb
+        P.append(_wb.block())
+    except Exception:                                         # noqa: BLE001
+        pass
+    try:
+        import wl_panel as _wl
+        P.append('<div class="nxt-block">' + _wl.build() + '</div>')
+    except Exception as _e:                                    # noqa: BLE001
+        P.append(f'<div class="nxt-block"><p class="nxt-note">WL 清單出唔到：{type(_e).__name__}</p></div>')
+    P.append(_tv_block())
     P.append('</section>')
 
     # ── 工具 ──
@@ -577,6 +578,19 @@ def build():
         P.append(f'<a href="#{_id}" data-tab="{_id}"{_on}>'
                  f'<span>{_n}</span><span class="nxt-dot"></span></a>')
     P.append('</nav>')
+    try:
+        _ap = {r["t"] for r in ks if r.get("t")}
+        if _ap:
+            def _mk(m):
+                t = m.group(2)
+                if t not in _ap or 'nl-aplus' in m.group(1):
+                    return m.group(0)
+                return m.group(1).replace('<a ', '<a class="nl-aplus" ', 1) + t + m.group(3)
+            _h = re.sub(r'(<a[^>]*>)([A-Z]{1,5})(</a>)', _mk, "".join(P))
+            P.clear()
+            P.append(_h)
+    except Exception:                                          # noqa: BLE001
+        pass
     P.append(f"<script>{JS}</script>")
     P.append('</div>')
     return ("交易台 · 今日", "".join(P))
