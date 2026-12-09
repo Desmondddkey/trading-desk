@@ -389,6 +389,17 @@ def build():
     P.append(f'<p class="nxt-note">{br.get("universe","—")}｜狀態 {status}。'
              '呢把係主尺；Stockbee 4% 尺係另一把，唔可以加減。</p></div>')
 
+    # ── Situational Awareness（風險燈／延伸／結構）──
+    try:
+        import situational_panel as _sap
+        _sah = _sap.html_block()
+        if _sah:
+            P.append('<div class="nxt-block"><h3>Situational · 風險狀態</h3>'
+                     + _hint("三條線同一件事：價喺 21 日線上下、距 10 日／10 週線有幾延伸、結構係 HH/HL 定 LH/LL。")
+                     + _sah + '</div>')
+    except Exception as _e_sap:                            # noqa: BLE001
+        pass
+
     # ── Stages（Weinstein 階段分布）──
     try:
         import stages_panel as _stg
