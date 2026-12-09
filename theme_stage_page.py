@@ -394,7 +394,7 @@ def panel_html() -> str:
          '<div id="mlPanel" style="display:none">' + _ml_html + '</div>',
          '<div id="mcPanel" style="display:none">' + _mc_html + '</div>',
          '<div id="raPanel" style="display:none">' + __import__("rs_alpha_panel").html() + '</div>',
-         '<div id="lmPanel" style="display:none">' + __import__("leaders_map_panel").html_block() + '</div>',
+         '<div id="lmPanel" style="display:none">' + __import__("leaders_map_panel2").html_block() + '</div>',
          '<div id="thPanel">',
          perf_html(), head,
          f'<p class="nxt-note" style="margin:0 0 8px">{d.get("as_of", "—")}｜'

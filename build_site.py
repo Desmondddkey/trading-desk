@@ -1200,6 +1200,7 @@ SIDEBAR_LINKS = [
     ("_link", None, "外部數據源", "external.html"),
     ("_link", None, "Martin Luk", "martinluk.html"),
     ("_link", None, "Market Pulse", "levelup.html"),
+    ("_link", None, "Situational", "awareness.html"),
 
     ("_grp", "HERMES"),
     ("_link", None, "Hermes 目錄", "hermesdir.html"),
@@ -2283,6 +2284,13 @@ def build():
         log(f"✓ martinluk.html ({len(_mb2)//1024} KB)")
     except Exception as _exm:                                 # noqa: BLE001
         log(f"⚠ martinluk 頁：{type(_exm).__name__}")
+    try:
+        import awareness_page as _aw
+        _awt, _awb = _aw.build()
+        pages["awareness"] = (_awt, _awb, base)
+        log(f"✓ awareness.html ({len(_awb)//1024} KB)")
+    except Exception as _exaw:                                # noqa: BLE001
+        log(f"⚠ awareness 頁：{type(_exaw).__name__}")
     try:
         import system_map_page as _sm
         _stmt, _smb = _sm.build()
