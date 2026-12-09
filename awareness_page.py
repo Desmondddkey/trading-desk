@@ -96,7 +96,7 @@ def _big(d):
         bot = [(sx(i), sy(min(e21[i], s50[i] or e21[i]))) for i in range(idx1 - 1, idx0 - 1, -1) if s50[i]]
         if len(top) > 1 and len(bot) > 1:
             pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in top + bot)
-            p.append(f'<polygon points="{pts}" fill="#3b82f6" opacity="0.10"/>')
+            p.append(f'<polygon points="{pts}" fill="#3b82f6" opacity="0.045"/>')
 
     band(0, n)
     for i in range(1, n):
@@ -105,6 +105,9 @@ def _big(d):
     for arr, col, wdt in ((e21, BLUE, 1.0), (s50, "#94a3b8", 1.2)):
         pts = " ".join(f"{sx(i):.1f},{sy(v):.1f}" for i, v in enumerate(arr) if v is not None)
         p.append(f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="{wdt}" opacity=".9"/>')
+    for frac in (0.15, 0.5, 0.85):
+        v = lo + (hi - lo) * frac
+        p.append(f'<text x="10" y="{sy(v):.1f}" fill="#54637a" font-size="7">{v:.0f}</text>')
     st = d["structure"]
     if st.get("last_hi"):
         y = sy(st["last_hi"])
@@ -236,7 +239,7 @@ def build():
   </div>
   <div class="awc"><div class="ct">DAILY</div>
     <div class="cs" style="color:{RED if d['daily']['gap']<0 else GREEN}">
-      {'DOWNSIDE EXTENDED' if d['daily']['gap'] < -1 else ('UPSIDE EXTENDED' if d['daily']['gap'] > 1 else 'IN RANGE')}</div>
+      {'DOWNSIDE EXTENDED' if d['daily']['gap'] < -0.5 else ('UPSIDE EXTENDED' if d['daily']['gap'] > 0.5 else 'IN RANGE')}</div>
     {_hist(d['daily']['hist'])}
     <div class="cx">距 10 日 SMA {d['daily']['gap']:+.2f}% · PRICE TIGHTEST {d['daily']['tight_pct']}% IN THE YEAR</div>
   </div>
