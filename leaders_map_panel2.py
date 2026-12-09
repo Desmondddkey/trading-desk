@@ -20,10 +20,10 @@ COL = {"action": "#22c55e", "strength": "#38bdf8", "weak": "#ef4444", "notyet": 
 NAME = {"action": "ACTIONABLE", "strength": "ON STRENGTH", "weak": "ON WEAKNESS", "notyet": "NOT YET"}
 ZMAP = {"action": "action", "strength": "strength", "weak": "weak", "hot": "notyet"}
 
-W, H = 660, 470
+W, H = 660, 380
 ML, MR, MT, MB = 46, 10, 26, 40
-X0, X1 = -2.0, 4.5
-Y0, Y1 = -2.0, 4.5
+X0, X1 = -2.0, 4.2
+Y0, Y1 = -2.0, 4.2
 
 
 def _z(q):
