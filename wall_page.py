@@ -71,7 +71,7 @@ JS = r"""
     'Launchpad':{tag:'Launchpad'},'Launchpad Reclaim':{tag:'Launchpad Reclaim'},
     'Launchpad Shakeout':{tag:'Launchpad Shakeout'},'TSF Uptrend':{tag:'TSF Uptrend'},
     'Jona Momentum':{tag:'Jona Momentum'},'TSF Liquid Leaders':{tag:'TSF Liquid Leaders'},
-    'EMA21 Pullback':{tag:'EMA21 Pullback'},'EMA8 Pullback':{tag:'EMA8 Pullback'},
+    'EMA21 Pullback':{tag:'EMA21 Pullback'},'Liquid Leaders 21EMA':{tag:'Liquid Leaders 21EMA'},'EMA8 Pullback':{tag:'EMA8 Pullback'},
     'Base Builder':{tag:'Base Builder'},'High Tight Flag':{tag:'High Tight Flag'},
     'TSF Tightness':{tag:'TSF Tightness'},'52w High Breakout':{tag:'52w High Breakout'},
     'Daily Gappers':{tag:'Daily Gappers'},'Daily Strength':{tag:'Daily Strength'},

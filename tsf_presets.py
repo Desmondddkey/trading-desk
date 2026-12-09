@@ -80,6 +80,13 @@ def tags(df: pd.DataFrame, dvol_m: float | None = None) -> list[str]:
             if abs(px - e21v) <= float(atr.iloc[-1]):
                 t.append("EMA21 Pullback")
 
+        # ── 7b Liquid Leaders 21EMA（Alex Desjardins / TradersLab）──
+        #    領頭（距 52 週高 ≥−15%）＋ 流動（成交額 ≥$50M）＋ 回調到 EMA21 ±1 ATR
+        if (uptrend and d52 is not None and d52 >= -15 and (dvol_m or 0) >= 50
+                and atr.iloc[-1] == atr.iloc[-1] and atr.iloc[-1] > 0
+                and abs(px - e21v) <= float(atr.iloc[-1])):
+            t.append("Liquid Leaders 21EMA")
+
         # ── 8 Weekly EMA8 Pullback：近 20 日創 52 週高，現價距週線 EMA8 ≤3% ──
         try:
             wk = c.resample("W-FRI").last().dropna()

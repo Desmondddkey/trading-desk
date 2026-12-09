@@ -208,6 +208,7 @@ JS = r"""
     'TSF Uptrend': {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'TSF Uptrend'},
     'Jona Momentum': {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'Jona Momentum'},
     'TSF Liquid Leaders': {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'TSF Liquid Leaders'},
+    'Liquid Leaders 21EMA': {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'Liquid Leaders 21EMA'},
     'EMA21 Pullback': {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'EMA21 Pullback'},
     'EMA8 Pullback': {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'EMA8 Pullback'},
     'Base Builder': {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'Base Builder'},
@@ -413,7 +414,7 @@ def build(snap=None):
         f'｜掃描 {str(d.get("scan_generated") or "")[:10] or "—"}'
         f'｜RS = 本池百分位（基準 SPY）</span></div>')
 
-    presets = ["All", "Weekly Scan", "A+ Candidate", "A+ Setup", "M.E.T.A", "AVWAP52 重疊", "iain 6", "領導", "近突破", "回調", "收縮", "Tight Range", "PEG", "YOYO Ball", "JS Week"] + ['Launchpad', 'Launchpad Reclaim', 'Launchpad Shakeout', 'TSF Uptrend', 'Jona Momentum', 'TSF Liquid Leaders', 'EMA21 Pullback', 'EMA8 Pullback', 'Base Builder', 'High Tight Flag', 'TSF Tightness', '52w High Breakout', 'Daily Gappers', 'Daily Strength', '6-Day Velocity', 'HVE Watchlist', 'HV Watchlist'] + ["新高", "RS新高"]
+    presets = ["All", "Weekly Scan", "A+ Candidate", "A+ Setup", "M.E.T.A", "AVWAP52 重疊", "iain 6", "領導", "近突破", "回調", "收縮", "Tight Range", "PEG", "YOYO Ball", "JS Week"] + ['Launchpad', 'Launchpad Reclaim', 'Launchpad Shakeout', 'TSF Uptrend', 'Jona Momentum', 'TSF Liquid Leaders', 'Liquid Leaders 21EMA', 'EMA21 Pullback', 'EMA8 Pullback', 'Base Builder', 'High Tight Flag', 'TSF Tightness', '52w High Breakout', 'Daily Gappers', 'Daily Strength', '6-Day Velocity', 'HVE Watchlist', 'HV Watchlist'] + ["新高", "RS新高"]
     RS_LEADER = ["領導", "新高", "RS新高", "TSF Uptrend", "Jona Momentum",
                  "TSF Liquid Leaders", "52w High Breakout", "Base Builder", "High Tight Flag"]
     SETUP = [p for p in presets if p not in RS_LEADER and p != "All"]
