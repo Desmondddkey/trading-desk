@@ -40,7 +40,7 @@ def _sy(y):
 
 def _svg(d):
     p = [f'<svg viewBox="0 0 {W} {H}" class="lm-svg" preserveAspectRatio="xMidYMid meet">']
-    p.append('<rect x="0" y="0" width="%d" height="%d" fill="#0a0e14"/>' % (W, H))
+    p.append('<rect class="bg" x="0" y="0" width="%d" height="%d" fill="#0a0e14"/>' % (W, H))
     for g in range(int(Y0), int(Y1) + 1):
         p.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="#1c2430" stroke-width=".7"/>'
                  % (ML, _sy(g), W - MR, _sy(g)))
@@ -141,6 +141,20 @@ def html_block():
 .lm-cb i{{background:#22c55e;display:block}}
 .lm-cb b{{background:#22303f;display:block}}
 .lm-note{{font-size:10px;opacity:.6}}
+html[data-theme="light"] .lm2{{background:#fff;border-color:#e3e8f0;color:#0f172a}}
+html[data-theme="light"] .lm2-h span{{color:#94a3b8}}
+html[data-theme="light"] .lm2-sub{{color:#64748b}}
+html[data-theme="light"] .lm-chip{{background:#f8fafc;border-color:#e3e8f0;color:#334155}}
+html[data-theme="light"] .lm-chip.on{{background:#eff6ff;border-color:#3b82f6}}
+html[data-theme="light"] .lm-svg .bg{{fill:#fff}}
+html[data-theme="light"] .lm-svg line{{stroke:#e8edf4}}
+html[data-theme="light"] .lm-svg text{{fill:#64748b}}
+html[data-theme="light"] .lm-svg text[data-lab]{{fill:#475569}}
+html[data-theme="light"] .lm-rt{{color:#64748b}}
+html[data-theme="light"] .lm-cn{{color:#1e293b}}
+html[data-theme="light"] .lm-cc{{color:#94a3b8}}
+html[data-theme="light"] .lm-cb{{background:#eef2f7}}
+html[data-theme="light"] .lm-cb b{{background:#dbe3ee}}
 @media(max-width:760px){{
  .lm2-body{{display:block}}
  .lm2-right{{margin-top:10px}}

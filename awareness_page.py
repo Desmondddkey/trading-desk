@@ -220,6 +220,16 @@ def build():
 .aw .stats{{display:flex;gap:10px;font-size:9px;margin:6px 0 0;flex-wrap:wrap}}
 .aw .stats span{{color:#6b7b90}}
 .aw .stats b{{font-variant-numeric:tabular-nums}}
+html[data-theme="light"] .aw .awc{{background:#fff;border-color:#e3e8f0}}
+html[data-theme="light"] .aw .c{{background:#f8fafc;border-color:#e3e8f0}}
+html[data-theme="light"] .aw .ct{{color:#64748b}}
+html[data-theme="light"] .aw .cx{{color:#94a3b8}}
+html[data-theme="light"] .aw .kv{{color:#475569}}
+html[data-theme="light"] .aw .hd b{{color:#0f172a}}
+html[data-theme="light"] .aw .hd i{{color:#94a3b8}}
+html[data-theme="light"] .aw .stats span{{color:#94a3b8}}
+html[data-theme="light"] .aw .rl{{color:#94a3b8}}
+html[data-theme="light"] .aw .big text,html[data-theme="light"] .aw .extc text{{fill:#64748b}}
 @media(max-width:900px){{
  .aw .grid5{{grid-template-columns:1fr 1fr}}
  .aw .hd b{{font-size:15px}}
