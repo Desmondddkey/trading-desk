@@ -52,10 +52,13 @@ def _svg(d):
     for q in sorted(d["pts"], key=lambda r: r["z"] == "action"):
         c = COL.get(q["z"], "#94a3b8")
         cx, cy = _sx(q["x"]), _sy(q["y"])
-        p.append('<g><circle cx="%.1f" cy="%.1f" r="3" fill="%s"/>'
-                 '<text x="%.1f" y="%.1f" class="lm-t">%s</text>'
+        lab = (q["z"] == "action" and (q["rs"] or 0) >= 90) or q["z"] == "weak"
+        p.append('<g><circle cx="%.1f" cy="%.1f" r="3" fill="%s"/>%s'
                  '<title>%s · X %+.2f · Y %+.2f · RS %s · 距52高 %s%%</title></g>'
-                 % (cx, cy, c, cx + 4, cy - 3, html.escape(q["t"]), q["t"],
+                 % (cx, cy, c,
+                    ('<text x="%.1f" y="%.1f" class="lm-t">%s</text>'
+                     % (cx + 4, cy - 3, html.escape(q["t"]))) if lab else "",
+                    q["t"],
                     q["x"], q["y"], q["rs"] if q["rs"] is not None else "—",
                     q["d52"] if q["d52"] is not None else "—"))
     p.append("</svg>")
