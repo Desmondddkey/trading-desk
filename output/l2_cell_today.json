@@ -1,15 +1,15 @@
 {
- "as_of": "20261208",
+ "as_of": "20261209",
  "limit": 3,
  "rows": [
   {
-   "ticker": "ANF",
+   "ticker": "APPN",
    "src": "FOCUS",
-   "ref": 181.4,
-   "stop": 175.95,
-   "trim2r": 192.28,
-   "atrx8": 231.28,
-   "e10": 177.31,
+   "ref": 54.66,
+   "stop": 53.02,
+   "trim2r": 57.94,
+   "atrx8": 72.36,
+   "e10": 55.28,
    "new": false,
    "score": 100
   }
