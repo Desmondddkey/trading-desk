@@ -193,12 +193,12 @@ def build():
 
     body = f"""<style>
 .aw{{--bg:#0a0e14;--bd:#1c2430;--fg:#dbe4ef;--dim:#7c8ba1}}
-.aw .grid5{{display:grid;grid-template-columns:1.15fr .9fr .9fr .9fr 1fr;gap:8px}}
-.aw .card{{background:#0d131b;border:1px solid var(--bd);border-radius:8px;padding:8px}}
-.aw .c{{background:#0d131b;border:1px solid var(--bd);border-radius:6px;padding:5px 6px}}
-.aw .ct{{font-size:7.5px;letter-spacing:.08em;color:#8fa1b6}}
-.aw .cs{{font-size:10px;font-weight:700;margin:1px 0 2px}}
-.aw .cx{{font-size:7px;color:#6b7b90}}
+.aw .grid5{{display:grid;grid-template-columns:1.35fr .85fr .85fr .85fr .95fr;gap:8px;align-items:start}}
+.aw .awc{{background:#0d131b;border:1px solid var(--bd);border-radius:8px;padding:7px}}
+.aw .c{{background:#0d1520;border:1px solid var(--bd);border-radius:5px;padding:4px 5px}}
+.aw .ct{{font-size:7px;letter-spacing:.06em;color:#8fa1b6;line-height:1.2}}
+.aw .cs{{font-size:9px;font-weight:700;margin:1px 0 2px;line-height:1.15}}
+.aw .cx{{font-size:6.6px;color:#6b7b90;line-height:1.25}}
 .aw .kv{{display:flex;justify-content:space-between;font-size:9px;color:#93a4ba;padding:1px 0}}
 .aw .kv b{{font-variant-numeric:tabular-nums}}
 .aw .sp{{width:100%;height:18px;display:block;margin:2px 0}}
@@ -225,7 +225,7 @@ def build():
 <div class="aw">
 <div class="hd"><b>Situational Awareness</b><i>{d['as_of']} · EVENING LAG REPORT · 自建指標</i></div>
 <div class="grid5">
-  <div class="card">
+  <div class="awc">
     <div style="border:1px solid {risk_col}66;border-radius:6px;padding:5px 6px;background:{risk_col}12">
       <div style="font-size:7.5px;letter-spacing:.08em;color:#8fa1b6">MARKET RISK</div>
       <div style="font-size:13px;font-weight:800;color:{risk_col};letter-spacing:.04em">{risk_lab}</div>
@@ -234,24 +234,24 @@ def build():
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:5px">{subs}</div>
   </div>
-  <div class="card"><div class="ct">DAILY</div>
+  <div class="awc"><div class="ct">DAILY</div>
     <div class="cs" style="color:{RED if d['daily']['gap']<0 else GREEN}">
       {'DOWNSIDE EXTENDED' if d['daily']['gap'] < -1 else ('UPSIDE EXTENDED' if d['daily']['gap'] > 1 else 'IN RANGE')}</div>
     {_hist(d['daily']['hist'])}
     <div class="cx">距 10 日 SMA {d['daily']['gap']:+.2f}% · PRICE TIGHTEST {d['daily']['tight_pct']}% IN THE YEAR</div>
   </div>
-  <div class="card"><div class="ct">WEEKLY</div>
+  <div class="awc"><div class="ct">WEEKLY</div>
     <div class="cs" style="color:{RED if d['weekly']['gap']<0 else GREEN}">
       {'DOWNSIDE EXTENDED' if d['weekly']['gap'] < -2 else ('UPSIDE EXTENDED' if d['weekly']['gap'] > 2 else 'IN RANGE')}</div>
     {_hist(d['weekly']['hist'])}
     <div class="cx">距 10 週 SMA {d['weekly']['gap']:+.2f}%</div>
   </div>
-  <div class="card"><div class="ct">STRUCTURE</div>
+  <div class="awc"><div class="ct">STRUCTURE</div>
     <div class="cs" style="color:{GREEN if st_lab=='HH' else RED}">{'HIGHER HIGHS · HIGHER LOWS' if st_lab=='HH' else ('LOWER HIGHS · LOWER LOWS' if 'LL' in st_lab else 'MIXED')}</div>
     {_structure(d)}
     <div class="cx">LAST SWING HIGH {d['structure'].get('last_hi','—')}｜LOW {d['structure'].get('last_lo','—')}</div>
   </div>
-  <div class="card"><div class="ct">BREADTH</div>
+  <div class="awc"><div class="ct">BREADTH</div>
     <div class="cs" style="color:{RED if (br.get('d5') or 0)<0 else GREEN}">
       {'LOWER HIGHS · LOWER LOWS' if (br.get('d5') or 0) < 0 else 'HIGHER HIGHS · HIGHER LOWS'}</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px 6px">
@@ -263,7 +263,7 @@ def build():
   </div>
 </div>
 
-<div class="card" style="margin-top:8px">
+<div class="awc" style="margin-top:8px">
   <div class="ct">QQQ vs 21EMA &amp; 50SMA · 1 YEAR</div>
   {_big(d)}
   <div class="stats">
