@@ -22,8 +22,8 @@ ZMAP = {"action": "action", "strength": "strength", "weak": "weak", "hot": "noty
 
 W, H = 660, 380
 ML, MR, MT, MB = 46, 10, 26, 40
-X0, X1 = -2.0, 4.2
-Y0, Y1 = -2.0, 4.2
+X0, X1 = -2.0, 3.8
+Y0, Y1 = -2.0, 4.0
 
 
 def _z(q):
@@ -103,8 +103,8 @@ def _cluster(d):
         qs_sorted = sorted(qs, key=lambda q: -(q["rs"] or 0))
         chips = "".join(
             f'<span class="lm-tk" style="color:{COL[_z(q)]};opacity:{1 if _z(q)=="action" else .62}">'
-            f'{html.escape(q["t"])}<i>{int(q["rs"]) if q["rs"] is not None else "—"}</i></span>'
-            for q in qs_sorted[:10])
+            f'{html.escape(q["t"])} <i>{int(q["rs"]) if q["rs"] is not None else "—"}</i></span>'
+            for q in qs_sorted[:14])
         out.append(
             f'<div class="lm-th"><div class="lm-tt"><span>{html.escape(th)}</span><b>{a}/{n}</b></div>'
             f'<div class="lm-tb"><i style="width:{a/mx*100:.1f}%"></i><u style="width:{(n-a)/mx*100:.1f}%"></u></div>'
@@ -146,7 +146,8 @@ def html_block():
 .lm-tb i{{background:#22c55e;display:block}}
 .lm-tb u{{background:#22303f;display:block}}
 .lm-tks{{display:flex;flex-wrap:wrap;gap:0 6px;font-size:7.2px;letter-spacing:.02em;line-height:1.3}}
-.lm-tks .lm-tk i{{font-style:normal;opacity:.75;margin-left:2px;font-size:6.6px}}
+.lm-tks .lm-tk i{{font-style:normal;opacity:.7;margin-left:3px;font-size:6.4px}}
+.lm-tks .lm-tk{{white-space:nowrap}}
 .lm-cr{{display:block;margin:0 0 5px;font-size:8.5px;line-height:1.25}}
 .lm-cn{{color:#b9c6d6;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .lm-cc{{float:right;color:#5b6b80;font-variant-numeric:tabular-nums}}
