@@ -1,15 +1,15 @@
 {
  "status": "OK",
- "gmi": 0,
+ "gmi": 1,
  "gmi_max": 6,
- "gmi2": 5,
+ "gmi2": 2,
  "gmi2_max": 9,
- "t2108": 41.0,
- "color": null,
- "qqq_day": 32,
+ "t2108": 39.0,
+ "color": "RED",
+ "qqq_day": 39,
  "qqq_dir": "down",
- "title": "Day 32 of $QQQ short term down-trend; GMI=0; QQQ and major indexes remain in BWR down-trends, see daily Guppy chart for QQQ.",
- "published": "Tue, 01 Dec 2026 02:10:16 +0000",
+ "title": "Day 39 of $QQQ short term down-trend; I&#8217;m back after TC2000 outage for Macs. Totally in cash (US treasuries) with major indexes in daily BWR down-trends. ",
+ "published": "Thu, 10 Dec 2026 02:36:02 +0000",
  "source": "https://wishingwealthblog.com/feed/",
- "_ts": 1796868876.7202733
+ "_ts": 1796884911.2671125
 }

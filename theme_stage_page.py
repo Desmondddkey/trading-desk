@@ -388,7 +388,7 @@ def panel_html() -> str:
              '<button class="ml-b on" data-ml="0">主題</button>'
              '<button class="ml-b" data-ml="1" title="Market Leadership">Leadership</button>'
              '<button class="ml-b" data-ml="2" title="Market Conditions">Conditions</button>'
-             '<button class="ml-b" data-ml="3">RS Alpha</button><button class="ml-b" data-ml="4">位置</button><button class="ml-b" data-ml="5">高低</button></div>')
+             '<button class="ml-b" data-ml="3">RS Alpha</button><button class="ml-b" data-ml="4">位置</button><button class="ml-b" data-ml="5">高低</button><button class="ml-b" data-ml="6">JS RS</button></div>')
     h = ['<section class="nxt-panel" id="panel-theme">',
          '<style>' + _mlp.CSS + '</style>',
          '<div id="mlPanel" style="display:none">' + _ml_html + '</div>',
@@ -396,6 +396,7 @@ def panel_html() -> str:
          '<div id="raPanel" style="display:none">' + __import__("rs_alpha_panel").html() + '</div>',
          '<div id="lmPanel" style="display:none">' + __import__("leaders_map_panel2").html_block() + '</div>',
          '<div id="hlPanel" style="display:none">' + __import__("highlow_panel").html_block() + '</div>',
+         '<div id="jsrsPanel" style="display:none">' + __import__("jsrs_panel").html_block() + '</div>',
          '<div id="thPanel">',
          perf_html(), head,
          f'<p class="nxt-note" style="margin:0 0 8px">{d.get("as_of", "—")}｜'
@@ -433,7 +434,7 @@ def panel_html() -> str:
          '<script>document.addEventListener("click",function(e){'
          'var b=e.target.closest?e.target.closest(".ml-b"):null; if(!b) return;'
          'var k=b.dataset?b.dataset.ml:null; if(k===null||k===undefined) return;'
-         'var ids=["thPanel","mlPanel","mcPanel","raPanel","lmPanel","hlPanel"];'
+         'var ids=["thPanel","mlPanel","mcPanel","raPanel","lmPanel","hlPanel","jsrsPanel"];'
          'ids.forEach(function(id,i){var el=document.getElementById(id);'
          'if(el) el.style.display=(String(i)===String(k))?"":"none";});'
          'document.querySelectorAll(".ml-b").forEach(function(x){'
