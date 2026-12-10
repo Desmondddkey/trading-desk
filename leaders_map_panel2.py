@@ -168,6 +168,10 @@ html[data-theme="light"] .lm-cn{{color:#1e293b}}
 html[data-theme="light"] .lm-cc{{color:#94a3b8}}
 html[data-theme="light"] .lm-cb{{background:#eef2f7}}
 html[data-theme="light"] .lm-cb b{{background:#dbe3ee}}
+html[data-theme="light"] .lm-tb{{background:#eef2f7}}
+html[data-theme="light"] .lm-tb u{{background:#dbe3ee}}
+html[data-theme="light"] .lm-tt{{color:#1e293b}}
+html[data-theme="light"] .lm-tt b{{color:#64748b}}
 @media(max-width:760px){{
  .lm2-body{{display:block}}
  .lm2-right{{margin-top:10px}}
@@ -180,7 +184,7 @@ html[data-theme="light"] .lm-cb b{{background:#dbe3ee}}
  <div class="lm2-chips">{chips}</div>
  <div class="lm2-body">
   <div class="lm2-left" id="lm2c">{_svg(d)}</div>
-  <div class="lm2-right"><div class="lm-rt">Where they cluster</div>{_cluster(d)}</div>
+  <div class="lm2-right"><div class="lm-rt">Where they cluster<br><span style="font-size:7px;opacity:.6">BY LEADERS IN THEME · SET UP / TOTAL</span></div>{_cluster(d)}</div>
  </div>
 </div>
 <script>(function(){{
