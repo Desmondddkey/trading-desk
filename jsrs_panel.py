@@ -10,36 +10,37 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data", "jsrs.json")
 
 
-def _pct_cell(v, dark=True):
+def _pct_cell(v):
     if v is None:
         return '<td class="n">—</td>'
-    a = min(abs(v) / 8, 1)
-    if v >= 0:
-        bg = f"rgba(34,197,94,{0.10 + a * 0.45:.2f})"
-        col = "#dcfce7" if dark else "#14532d"
-    else:
-        bg = f"rgba(239,68,68,{0.10 + a * 0.45:.2f})"
-        col = "#fee2e2" if dark else "#7f1d1d"
-    return f'<td style="background:{bg};color:{col}">{v:+.1f}%</td>'
+    lvl = min(int(abs(v) / 8 * 5) + 1, 6)
+    cls = f"p{'u' if v >= 0 else 'd'}{lvl}"
+    return f'<td class="{cls}">{v:+.1f}%</td>'
 
 
 def _score_cell(v):
     if v is None:
         return '<td class="n">—</td>'
-    col = "#22c55e" if v >= 60 else ("#ef4444" if v < 40 else "#94a3b8")
-    return f'<td style="color:{col};font-weight:600">{v:.1f}%</td>'
+    cls = "sc-hi" if v >= 60 else ("sc-lo" if v < 40 else "sc-mid")
+    return f'<td class="{cls}">{v:.1f}%</td>'
 
 
 def _hist(vals):
+    """21 日相對回報，中線上下分叉柱（同原圖一致）。"""
     if not vals:
         return '<td class="n">—</td>'
+    W, H, mid, step = 66, 16, 8.0, 3.1
     bars = []
-    for v in vals:
-        h = min(abs(v) * 14, 11)
-        col = "#22c55e" if v > 0 else "#ef4444"
-        bars.append(f'<i style="height:{max(1.2,h):.1f}px;background:{col};'
-                    f'align-self:{"flex-end" if v>0 else "flex-start"}"></i>')
-    return f'<td class="hc"><span class="hh">{"".join(bars)}</span></td>'
+    for i, v in enumerate(vals[-21:]):
+        h = min(abs(v) * 2.4, 7.2)
+        x = i * step + 0.6
+        if v >= 0:
+            bars.append(f'<rect x="{x:.1f}" y="{mid-h:.1f}" width="1.9" height="{h:.1f}" fill="#22c55e"/>')
+        else:
+            bars.append(f'<rect x="{x:.1f}" y="{mid:.1f}" width="1.9" height="{h:.1f}" fill="#ef4444"/>')
+    return (f'<td class="hc"><svg class="jrsv" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
+            f'<line x1="0" y1="{mid}" x2="{W}" y2="{mid}" stroke="currentColor" stroke-opacity=".25" '
+            f'stroke-width=".6"/>{"".join(bars)}</svg></td>')
 
 
 def html_block():
@@ -78,9 +79,39 @@ def html_block():
 .jrs tr.grp td{{background:#111823;color:#8fa1b6;font-size:7.8px;letter-spacing:.06em;
  text-align:left;padding:4px 5px;font-weight:700}}
 .jrs td.n{{color:#3f4c5e}}
-.jrs td.hc{{width:92px}}
-.jrs .hh{{display:inline-flex;align-items:center;gap:.7px;height:12px}}
-.jrs .hh i{{width:2.2px;border-radius:1px;display:block}}
+.jrs td.hc{{width:70px}}
+.jrs svg.jrsv{{display:block;color:#94a3b8}}
+.jrs td.sc-hi{{color:#22c55e;font-weight:600}}
+.jrs td.sc-mid{{color:#94a3b8;font-weight:600}}
+.jrs td.sc-lo{{color:#ef4444;font-weight:600}}
+.jrs td.pu1{{background:rgba(34,197,94,0.17);color:#e8fbef}}
+.jrs td.pu2{{background:rgba(34,197,94,0.25);color:#e8fbef}}
+.jrs td.pu3{{background:rgba(34,197,94,0.32);color:#e8fbef}}
+.jrs td.pu4{{background:rgba(34,197,94,0.40);color:#e8fbef}}
+.jrs td.pu5{{background:rgba(34,197,94,0.47);color:#e8fbef}}
+.jrs td.pu6{{background:rgba(34,197,94,0.55);color:#e8fbef}}
+.jrs td.pd1{{background:rgba(239,68,68,0.17);color:#fdeaea}}
+.jrs td.pd2{{background:rgba(239,68,68,0.25);color:#fdeaea}}
+.jrs td.pd3{{background:rgba(239,68,68,0.32);color:#fdeaea}}
+.jrs td.pd4{{background:rgba(239,68,68,0.40);color:#fdeaea}}
+.jrs td.pd5{{background:rgba(239,68,68,0.47);color:#fdeaea}}
+.jrs td.pd6{{background:rgba(239,68,68,0.55);color:#fdeaea}}
+html[data-theme="light"] .jrs td.sc-hi{{color:#15803d}}
+html[data-theme="light"] .jrs td.sc-mid{{color:#475569}}
+html[data-theme="light"] .jrs td.sc-lo{{color:#b91c1c}}
+html[data-theme="light"] .jrs td.n{{color:#94a3b8}}
+html[data-theme="light"] .jrs td.pu1{{background:rgba(34,197,94,0.11);color:#14532d}}
+html[data-theme="light"] .jrs td.pu2{{background:rgba(34,197,94,0.17);color:#14532d}}
+html[data-theme="light"] .jrs td.pu3{{background:rgba(34,197,94,0.23);color:#14532d}}
+html[data-theme="light"] .jrs td.pu4{{background:rgba(34,197,94,0.28);color:#14532d}}
+html[data-theme="light"] .jrs td.pu5{{background:rgba(34,197,94,0.34);color:#14532d}}
+html[data-theme="light"] .jrs td.pu6{{background:rgba(34,197,94,0.39);color:#14532d}}
+html[data-theme="light"] .jrs td.pd1{{background:rgba(239,68,68,0.11);color:#7f1d1d}}
+html[data-theme="light"] .jrs td.pd2{{background:rgba(239,68,68,0.17);color:#7f1d1d}}
+html[data-theme="light"] .jrs td.pd3{{background:rgba(239,68,68,0.23);color:#7f1d1d}}
+html[data-theme="light"] .jrs td.pd4{{background:rgba(239,68,68,0.28);color:#7f1d1d}}
+html[data-theme="light"] .jrs td.pd5{{background:rgba(239,68,68,0.34);color:#7f1d1d}}
+html[data-theme="light"] .jrs td.pd6{{background:rgba(239,68,68,0.39);color:#7f1d1d}}
 .jrs-note{{font-size:10px;opacity:.6}}
 html[data-theme="light"] .jrs{{background:#fff;border-color:#e3e8f0;color:#0f172a}}
 html[data-theme="light"] .jrs th{{color:#94a3b8;border-color:#e8edf4}}
