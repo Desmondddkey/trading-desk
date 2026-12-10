@@ -1,5 +1,5 @@
 {
- "mri": 43,
+ "mri": 44,
  "asof": "2026-12-10",
  "state": "防守／風險關閉",
  "state_col": "dn",
@@ -8,11 +8,11 @@
  "diff": "Hard Penny",
  "opp": "風險：假突破機率高，避免新 Long",
  "delta": null,
- "mmtw": 39.26,
+ "mmtw": 39.75,
  "mmtw_rising": false,
  "oversold": false,
- "mmfi": 37.14,
- "mmfi_n": 5086,
+ "mmfi": 35.03,
+ "mmfi_n": 5087,
  "mmfi_asof": "2026-12-10",
  "delta_txt": "昨日資料建立中",
  "rows": [
@@ -27,8 +27,8 @@
    "n": 2,
    "name": "MMTW 寬度",
    "w": 20,
-   "s": 6.4,
-   "d": "39.3%"
+   "s": 6.6,
+   "d": "39.8%"
   },
   {
    "n": 3,
@@ -66,5 +66,5 @@
    "d": "12 月 +1.0%｜季節順風"
   }
  ],
- "updated": "22:45"
+ "updated": "23:00"
 }
