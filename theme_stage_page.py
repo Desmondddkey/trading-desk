@@ -386,8 +386,8 @@ def panel_html() -> str:
     _mc_html = _mcp.html()
     _tabs = ('<div class="ml-tabs">'
              '<button class="ml-b on" data-ml="0">主題</button>'
-             '<button class="ml-b" data-ml="1" title="Market Leadership">Leadership</button>'
-             '<button class="ml-b" data-ml="2" title="Market Conditions">Conditions</button>'
+             '<button class="ml-b" data-ml="1" title="Market Leadership">Lead</button>'
+             '<button class="ml-b" data-ml="2" title="Market Conditions">Cond</button>'
              '<button class="ml-b" data-ml="3">RS Alpha</button><button class="ml-b" data-ml="4">位置</button><button class="ml-b" data-ml="5">高低</button><button class="ml-b" data-ml="6">JS RS</button></div>')
     h = ['<section class="nxt-panel" id="panel-theme">',
          '<style>' + _mlp.CSS + '</style>',
