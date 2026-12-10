@@ -102,8 +102,9 @@ def _cluster(d):
         a = sum(1 for q in qs if _z(q) == "action")
         qs_sorted = sorted(qs, key=lambda q: -(q["rs"] or 0))
         chips = "".join(
-            f'<span class="lm-tk" style="color:{COL[_z(q)]};opacity:{1 if _z(q)=="action" else .62}">'
-            f'{html.escape(q["t"])} <i>{int(q["rs"]) if q["rs"] is not None else "—"}</i></span>'
+            f'<a class="lm-tk" href="https://www.tradingview.com/chart/?symbol={q["t"]}" target="_blank"'
+            f' rel="noopener" style="color:{COL[_z(q)]};opacity:{1 if _z(q)=="action" else .62}">'
+            f'{html.escape(q["t"])} <i>{int(q["rs"]) if q["rs"] is not None else "—"}</i></a>'
             for q in qs_sorted[:14])
         out.append(
             f'<div class="lm-th"><div class="lm-tt"><span>{html.escape(th)}</span><b>{a}/{n}</b></div>'
@@ -147,7 +148,8 @@ def html_block():
 .lm-tb u{{background:#22303f;display:block}}
 .lm-tks{{display:flex;flex-wrap:wrap;gap:0 6px;font-size:7.2px;letter-spacing:.02em;line-height:1.3}}
 .lm-tks .lm-tk i{{font-style:normal;opacity:.7;margin-left:3px;font-size:6.4px}}
-.lm-tks .lm-tk{{white-space:nowrap}}
+.lm-tks .lm-tk{{white-space:nowrap;text-decoration:none}}
+.lm-tks a.lm-tk:hover{{text-decoration:underline}}
 .lm-cr{{display:block;margin:0 0 5px;font-size:8.5px;line-height:1.25}}
 .lm-cn{{color:#b9c6d6;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .lm-cc{{float:right;color:#5b6b80;font-variant-numeric:tabular-nums}}
