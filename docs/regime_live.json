@@ -8,10 +8,10 @@
  "diff": "Hard Penny",
  "opp": "風險：假突破機率高，避免新 Long",
  "delta": null,
- "mmtw": 32.2,
+ "mmtw": 32.09,
  "mmtw_rising": false,
  "oversold": false,
- "mmfi": 31.13,
+ "mmfi": 30.28,
  "mmfi_n": 5089,
  "mmfi_asof": "2026-12-11",
  "delta_txt": "昨日資料建立中",
@@ -27,8 +27,8 @@
    "n": 2,
    "name": "MMTW 寬度",
    "w": 20,
-   "s": 4.1,
-   "d": "32.2%"
+   "s": 4.0,
+   "d": "32.1%"
   },
   {
    "n": 3,
@@ -49,7 +49,7 @@
    "name": "VIX 風險",
    "w": 10,
    "s": 4.0,
-   "d": "26.3｜SCALE IN 分段加倉"
+   "d": "26.2｜SCALE IN 分段加倉"
   },
   {
    "n": 6,
@@ -66,5 +66,5 @@
    "d": "12 月 +1.0%｜季節順風"
   }
  ],
- "updated": "05:15"
+ "updated": "05:30"
 }
