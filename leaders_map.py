@@ -56,10 +56,21 @@ def _wema(c, d, span=10):
 
 def build():
     bars = json.load(io.open(BARS, encoding="utf-8"))["tickers"]
-    sec = {}
+    sec, ind = {}, {}
+    thr, ind2th = {}, {}
+    try:
+        import theme_perf as _tp
+        for _name, _inds, _tks in _tp.THEMES:
+            for _t in _tks:
+                thr[_t] = _name
+            for _i in _inds:
+                ind2th[_i] = _name
+    except Exception:                                            # noqa: BLE001
+        pass
     try:
         scr = json.load(io.open(SCR, encoding="utf-8"))["rows"]
         sec = {r["t"]: (r.get("sector") or r.get("sec") or "其他") for r in scr}
+        ind = {r["t"]: (r.get("industry") or "") for r in scr}
         rmap = {r["t"]: r.get("rs") for r in scr}
     except Exception:                                            # noqa: BLE001
         pass
@@ -91,7 +102,9 @@ def build():
             pts.append({"t": t, "x": round(x, 2), "y": round(y, 2),
                         "rs": rmap.get(t),
                         "rsline": (b.get("rs") or [None])[-1],
-                        "sec": sec.get(t, "其他"), "z": z,
+                        "sec": sec.get(t, "其他"),
+                        "theme": thr.get(t) or ind2th.get(ind.get(t, "")) or sec.get(t, "其他"),
+                        "z": z,
                         "d52": round(d52, 1) if d52 is not None else None,
                         "px": round(px, 2)})
         except Exception:                                        # noqa: BLE001
