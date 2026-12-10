@@ -26,12 +26,12 @@ C_LEAD, C_MID, C_LAG = "#3b82f6", "#94a3b8", "#ec4899"
 MIN_N = 5
 
 CSS = """
-.ml-tabs{display:flex;gap:4px;margin:10px 0 0;overflow-x:auto;white-space:nowrap;
+.ml-tabs{gap:2px;display:flex;gap:4px;margin:10px 0 0;overflow-x:auto;white-space:nowrap;
   -webkit-overflow-scrolling:touch;scrollbar-width:none;
   position:sticky;bottom:calc(60px + env(safe-area-inset-bottom));z-index:40;
   background:rgba(148,163,184,.10);backdrop-filter:blur(10px);padding:6px 4px;border-radius:10px;
   border:1px solid rgba(148,163,184,.25)}
-.ml-b{flex:0 0 auto;white-space:nowrap;padding:3px 7px;font-size:10.5px;border-radius:7px;border:1px solid rgba(148,163,184,.35);
+.ml-b{flex:0 0 auto;white-space:nowrap;padding:3px 6px;font-size:10px;border-radius:7px;border:1px solid rgba(148,163,184,.35);
   background:transparent;color:inherit;font-size:12px;cursor:pointer}
 .ml-b.on{background:#2563eb;border-color:#2563eb;color:#fff}
 .ml-sum{display:flex;gap:16px;font-size:12px;margin:0 0 12px;flex-wrap:wrap}
