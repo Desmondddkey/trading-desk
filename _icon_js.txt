@@ -1,0 +1,24 @@
+THEME_ICON_JS = """
+(function(){
+  var SUN = String.fromCodePoint(0x2600, 0xFE0F), MOON = String.fromCodePoint(0x1F319);
+  function sync(){
+    var light = document.documentElement.getAttribute('data-theme') === 'light';
+    var b = document.getElementById('themebtn2');
+    if (b) b.textContent = light ? SUN : MOON;
+  }
+  function flip(){
+    var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var nxt = cur === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', nxt);
+    try { localStorage.setItem('desk-theme', JSON.stringify(nxt)); } catch(e) {}
+    sync();
+  }
+  function boot(){
+    var b = document.getElementById('themebtn2');
+    if (b) b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); flip(); });
+    sync();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+"""
+

@@ -740,6 +740,30 @@ html[data-theme="light"] .neg{color:#dc2626}
 html[data-theme="light"] svg text{fill:#334155}
 """
 
+THEME_ICON_JS = """
+(function(){
+  var SUN = String.fromCodePoint(0x2600, 0xFE0F), MOON = String.fromCodePoint(0x1F319);
+  function sync(){
+    var light = document.documentElement.getAttribute('data-theme') === 'light';
+    var b = document.getElementById('themebtn2');
+    if (b) b.textContent = light ? SUN : MOON;
+  }
+  function flip(){
+    var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var nxt = cur === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', nxt);
+    try { localStorage.setItem('desk-theme', JSON.stringify(nxt)); } catch(e) {}
+    sync();
+  }
+  function boot(){
+    var b = document.getElementById('themebtn2');
+    if (b) b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); flip(); });
+    sync();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+"""
+
 DESK_THEME_JS = """
 (function(){
   function store(k,f){try{return JSON.parse(localStorage.getItem('desk-'+k))??f;}catch(e){return f;}}
@@ -1374,7 +1398,7 @@ def inject_nav(html):
 
     inject = (f'<style>{DESK_LIGHT_CSS}{SIDEBAR_CSS}</style>'
               + sidebar_html("desk.html") +
-              f'<script>{DESK_THEME_JS}</script>'
+              f'<script>{THEME_ICON_JS}</script><script>{DESK_THEME_JS}</script>'
               f'<script>{SIDEBAR_JS}</script>')
     marker = "<body>"
     if marker in html:
@@ -1582,7 +1606,7 @@ function HSCROLL(){{document.querySelectorAll('.hscroll').forEach(function(e){{e
 document.addEventListener('DOMContentLoaded',function(){{ if(window.PAGE) PAGE(); HSCROLL(); }});
 window.addEventListener('resize',HSCROLL);
 window.addEventListener('load',HSCROLL);</script>
-<script>{THEME_LANG_JS}</script>
+<script>{THEME_ICON_JS}</script><script>{THEME_LANG_JS}</script>
 <script>{SIDEBAR_JS}</script>
 <script>{tvhover.TVHOVER_JS}</script>
 <style>
