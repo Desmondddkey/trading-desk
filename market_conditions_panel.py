@@ -23,11 +23,12 @@ CSS = """
   color:#8b9bb0;margin:14px 0 6px}
 .mc-q{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
 .mc-qc{border:1px solid rgba(148,163,184,.22);border-radius:8px;padding:7px 9px}
-.mc-qt{font-weight:800;font-size:12.5px}
+.mc-qt{text-decoration:none;color:inherit;font-weight:800;font-size:12.5px}
 .mc-qr{font-variant-numeric:tabular-nums;font-size:11.5px}
 .mc-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .mc-li{border:1px solid rgba(148,163,184,.22);border-radius:8px;padding:8px 10px}
 .mc-lh{font-size:11px;opacity:.6;margin-bottom:4px}
+.mc-lr a.mc-ln{text-decoration:none;color:inherit}
 .mc-lr{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums;padding:1px 0}
 .mc-note{font-size:11px;opacity:.55;margin-top:12px;line-height:1.6}
 @media(max-width:700px){.mc-grid{grid-template-columns:repeat(2,1fr)}}
@@ -135,7 +136,7 @@ def html():
             side = "21EMA 上" if q.get("above21") else "21EMA 下"
             vr = q.get("vol_ratio")
             vrs = "" if vr is None else f' · 量 {vr:+.1f}%'
-            p.append(f'<div class="mc-qc"><div class="mc-qt">{q["t"]}</div>'
+            p.append(f'<div class="mc-qc"><a class="mc-qt" href="https://www.tradingview.com/chart/?symbol={q["t"]}" target="_blank" rel="noopener">{q["t"]}</a>'
                      f'<div class="mc-qr">{q.get("px")}</div>'
                      f'<div class="mc-qr" style="color:{col}">{s}</div>'
                      f'<div class="mc-d">{side}{vrs}</div></div>')
@@ -151,7 +152,7 @@ def html():
             if not rows:
                 continue
             inner = "".join(
-                f'<div class="mc-lr"><span>{r["t"]}</span>'
+                f'<div class="mc-lr"><a class="mc-ln" href="https://www.tradingview.com/chart/?symbol={r["t"]}" target="_blank" rel="noopener">{r["t"]}</a>'
                 f'<span style="color:{(C_UP if (r.get("1d") or 0) > 0 else C_DN)}">'
                 f'{(r.get("1d") if key.startswith("d") else r.get("1w")):+.2f}%</span></div>'
                 for r in rows)
@@ -162,7 +163,7 @@ def html():
     if mv:
         p.append('<div class="mc-sec">Market Movers（升幅）</div><div class="mc-list"><div class="mc-li">')
         for r in mv:
-            p.append(f'<div class="mc-lr"><span>{r["t"]}</span>'
+            p.append(f'<div class="mc-lr"><a class="mc-ln" href="https://www.tradingview.com/chart/?symbol={r["t"]}" target="_blank" rel="noopener">{r["t"]}</a>'
                      f'<span style="color:{C_UP}">{r.get("chg", 0):+.2f}%</span></div>')
         p.append('</div></div>')
 

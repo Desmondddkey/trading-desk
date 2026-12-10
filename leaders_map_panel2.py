@@ -150,6 +150,7 @@ def html_block():
 .lm-tks .lm-tk i{{font-style:normal;opacity:.7;margin-left:3px;font-size:6.4px}}
 .lm-tks .lm-tk{{white-space:nowrap;text-decoration:none}}
 .lm-tks a.lm-tk:hover{{text-decoration:underline}}
+html[data-theme="light"] .lm-tks .lm-tk{{filter:brightness(.55) saturate(1.15)}}
 .lm-cr{{display:block;margin:0 0 5px;font-size:8.5px;line-height:1.25}}
 .lm-cn{{color:#b9c6d6;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .lm-cc{{float:right;color:#5b6b80;font-variant-numeric:tabular-nums}}
