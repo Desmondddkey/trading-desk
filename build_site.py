@@ -748,10 +748,13 @@ DESK_THEME_JS = """
   function apply(){
     document.documentElement.setAttribute('data-theme',THEME);
     var tb=document.getElementById('themebtn'); if(tb) tb.textContent = THEME==='light'?'🌙 深色':'☀️ 淺色';
+    var t2=document.getElementById('themebtn2'); if(t2) t2.textContent = THEME==='light'?'☀️':'🌙';
   }
   function boot(){
     var tb=document.getElementById('themebtn');
     if(tb) tb.addEventListener('click',function(){THEME=THEME==='light'?'dark':'light';save('theme',THEME);apply();});
+    var t2=document.getElementById('themebtn2');
+    if(t2) t2.addEventListener('click',function(){THEME=THEME==='light'?'dark':'light';save('theme',THEME);apply();});
     apply();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
@@ -855,6 +858,13 @@ body.sb-collapsed #sbtoggle{left:62px}
   background:#0b1220ee;color:#e8eef8;font-size:20px;cursor:pointer;
   align-items:center;justify-content:center;line-height:1}
 html[data-theme="light"] #navtoggle{background:#ffffffee;border-color:#dbe2ec;color:#1a2433}
+#themebtn2{display:none;position:fixed;left:58px;top:10px;z-index:9100;
+  width:42px;height:42px;border-radius:10px;border:1px solid #2a3346;
+  background:#0b1220ee;color:#e8eef8;font-size:17px;cursor:pointer;
+  align-items:center;justify-content:center;line-height:1;padding:0}
+html[data-theme="light"] #themebtn2{background:#ffffffee;border-color:#dbe2ec;color:#1a2433}
+@media(max-width:900px){#themebtn2{display:flex}}
+#sb #themebtn{display:none}
 #navoverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:8999}
 #navoverlay.show{display:block}
 /* 桌面：內容右移 */
@@ -1325,6 +1335,7 @@ def sidebar_html(active=""):
             '<div class="gl">' + "".join(links) + '</div></details>')
     # ★ 深淺色選項移到標題下面（原本喺最底，要捲到底才撳到）
     return ('<button id="navtoggle" aria-label="選單" aria-expanded="false">☰</button>'
+            '<button id="themebtn2" aria-label="深淺色主題" title="深淺色">🌙</button>'
             '<div id="navoverlay"></div>'
             '<button id="sbtoggle" title="收合側欄">&lsaquo;</button>'
             '<aside id="sb">'
@@ -1614,10 +1625,13 @@ THEME_LANG_JS = """
     document.documentElement.setAttribute('data-theme',THEME);
     var tb=document.getElementById('themebtn');
     if(tb) tb.textContent = THEME==='light'?'🌙 深色':'☀️ 淺色';
+    var t2b=document.getElementById('themebtn2'); if(t2b) t2b.textContent = THEME==='light'?'☀️':'🌙';
   }
   function boot(){
     var tb=document.getElementById('themebtn');
     if(tb) tb.addEventListener('click',function(){THEME=THEME==='light'?'dark':'light';save('theme',THEME);apply();});
+    var t2=document.getElementById('themebtn2');
+    if(t2) t2.addEventListener('click',function(){THEME=THEME==='light'?'dark':'light';save('theme',THEME);apply();});
     apply();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
