@@ -388,7 +388,7 @@ def panel_html() -> str:
              '<button class="ml-b on" data-ml="0">主題</button>'
              '<button class="ml-b" data-ml="1" title="Market Leadership">Leadership</button>'
              '<button class="ml-b" data-ml="2" title="Market Conditions">Conditions</button>'
-             '<button class="ml-b" data-ml="3">RS Alpha</button><button class="ml-b" data-ml="4">位置圖</button><button class="ml-b" data-ml="5">Highs/Lows</button></div>')
+             '<button class="ml-b" data-ml="3">RS Alpha</button><button class="ml-b" data-ml="4">位置</button><button class="ml-b" data-ml="5">高低</button></div>')
     h = ['<section class="nxt-panel" id="panel-theme">',
          '<style>' + _mlp.CSS + '</style>',
          '<div id="mlPanel" style="display:none">' + _ml_html + '</div>',
