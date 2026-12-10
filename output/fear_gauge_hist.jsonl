@@ -35,3 +35,4 @@
 {"date": "2026-12-07", "score": 1, "verdict": "留意", "vix": 23.37, "vix_ratio": 0.979, "breadth": 34.0, "fg": 31.9, "pc": 0.8}
 {"date": "2026-12-08", "score": 1, "verdict": "留意", "vix": 21.52, "vix_ratio": 0.951, "breadth": 36.0, "fg": 30.7, "pc": 0.823}
 {"date": "2026-12-09", "score": 1, "verdict": "留意", "vix": 20.92, "vix_ratio": 0.941, "breadth": 38.0, "fg": 28.4, "pc": 0.839}
+{"date": "2026-12-10", "score": 3, "verdict": "接近投降", "vix": 25.97, "vix_ratio": 1.013, "breadth": 32.7, "fg": 24.7, "pc": 0.861}
