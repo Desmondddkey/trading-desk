@@ -1,15 +1,15 @@
 {
- "as_of": "20261210",
+ "as_of": "20261211",
  "limit": 3,
  "rows": [
   {
    "ticker": "ATRC",
    "src": "FOCUS",
-   "ref": 57.53,
-   "stop": 55.8,
-   "trim2r": 60.98,
-   "atrx8": 83.57,
-   "e10": 58.38,
+   "ref": 60.07,
+   "stop": 58.27,
+   "trim2r": 63.67,
+   "atrx8": 83.04,
+   "e10": 58.9,
    "new": false,
    "score": 100
   }
