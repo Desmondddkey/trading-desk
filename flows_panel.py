@@ -82,9 +82,11 @@ html[data-theme="light"] .fl-t.s{{color:#6d28d9}}
 html[data-theme="light"] .fl-t.c{{color:#0369a1}}
 .fl-t{{margin-left:3px}}
 @media(max-width:760px){{
- .fl-tbl{{min-width:430px;font-size:10px}}
+ .fl-tbl{{min-width:340px;font-size:10px}}
  .fl-tbl th:nth-child(6),.fl-tbl td:nth-child(6),
  .fl-tbl th:nth-child(7),.fl-tbl td:nth-child(7){{display:none}}
+ .fl-tbl th:nth-child(4),.fl-tbl td:nth-child(4){{display:none}}
+ .fl-tbl td.tg{{white-space:normal;max-width:64px}}
  .fl-tbl th,.fl-tbl td{{padding:3px 4px}}
 }}
 </style>
