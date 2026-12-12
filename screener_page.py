@@ -128,7 +128,7 @@ JS = r"""
     'Top D': 'Independent liquid universe; at least one 30% advance over 20 sessions in the past year. Ranked by power, smoothness, 10/20-day respect and upside participation versus RSP. Defaults: $250M average dollar volume, 1M shares and 5% ADR. Must beat RSP in at least 60% of positive RSP weeks, with at least 12 observations. Highest-ranked 25 matching stocks only.'
   };
   function mapName(p){ return p.indexOf('NELL')===0?'NELL':(p.indexOf('OSB')===0?'OSB':(p==='Top D'?'Top D':'')); }
-  var WS=window.WS||{}, wsOn=false, top2On=false, nelOn=false, osbOn=false, topdOn=false, a50On=false;
+  var WS=window.WS||{}, a50On=true, wsOn=false, top2On=false, nelOn=false, osbOn=false, topdOn=false, a50On=false;
   function num(id,dflt){var v=parseFloat(($(id).value||'').trim());return isNaN(v)?dflt:v}
   function txt(id){return ($(id).value||'').trim().toLowerCase()}
   function apply(){
@@ -246,7 +246,7 @@ JS = r"""
   function mountChart(box, sym){
     if(!window.TradingView) return;
     new window.TradingView.widget({
-      container_id: box.id, symbol: ((window.SCR_EXCH&&window.SCR_EXCH[sym])||'NASDAQ')+':'+sym, interval:'1D', range:'1M', timezone:'America/New_York',
+      container_id: box.id, symbol: ((window.SCR_EXCH&&window.SCR_EXCH[sym])||'NASDAQ')+':'+sym, interval:'D', range:'1M', timezone:'America/New_York',
       theme:'dark', style:'1', locale:'zh_Hant', toolbar_bg:'#131722', hide_side_toolbar:true,
       hide_top_toolbar:true, hide_legend:true, hide_symbol_header:true, hide_volume:false,
       withdateranges:false, allow_symbol_change:false, save_image:false, autosize:true,
