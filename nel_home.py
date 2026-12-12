@@ -433,6 +433,13 @@ def build():
         P.append('<div class="nxt-block">' + _mcp.html() + '</div>')
     except Exception:                                          # noqa: BLE001
         pass
+    try:
+        import breadth_env_panel as _bep
+        P.append('<div class="nxt-block"><h3>Environment · 市場內部'
+                 '<span style="font-size:10px;opacity:.5;font-weight:400">　自建（NEL 原公式未公開）</span></h3>'
+                 + _bep.html_block() + '</div>')
+    except Exception:                                          # noqa: BLE001
+        pass
     P.append(_ix.block())
 
     ix = ins.get("indices") or {}
@@ -481,11 +488,6 @@ def build():
     P.append(_mb.block())
     P.append(_thrust_block(th20))
     P.append(_mmtw_block(th20))
-    try:
-        import breadth_env_panel as _bep
-        P.append(_bep.html_block())
-    except Exception:                                          # noqa: BLE001
-        pass
     P.append('<div class="nxt-block"><h3>主尺 · 廣度</h3>'
              + _hint("ADL 同新高新低淨值同時 > 0 = 健康；一正一負 = 背離，減注。"))
     for k, v in [("Regime／Posture",
