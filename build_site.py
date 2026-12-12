@@ -881,12 +881,12 @@ body.sb-collapsed #sbtoggle{left:62px}
   background:#0b1220ee;color:#e8eef8;font-size:20px;cursor:pointer;
   align-items:center;justify-content:center;line-height:1}
 html[data-theme="light"] #navtoggle{background:#ffffffee;border-color:#dbe2ec;color:#1a2433}
-#themebtn2{display:none;position:fixed;left:58px;top:10px;z-index:9100;
+#themebtn2{display:flex;position:fixed;left:58px;top:10px;z-index:9100;
   width:42px;height:42px;border-radius:10px;border:1px solid #2a3346;
   background:#0b1220ee;color:#e8eef8;font-size:17px;cursor:pointer;
   align-items:center;justify-content:center;line-height:1;padding:0}
 html[data-theme="light"] #themebtn2{background:#ffffffee;border-color:#dbe2ec;color:#1a2433}
-@media(max-width:900px){#themebtn2{display:flex}}
+@media(min-width:901px){#themebtn2{left:auto;right:18px;top:10px}}
 #sb #themebtn{display:none}
 #navoverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:8999}
 #navoverlay.show{display:block}

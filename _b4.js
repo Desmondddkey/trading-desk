@@ -109,14 +109,19 @@
   function mountChart(box, sym){
     if(!window.TradingView) return;
     new window.TradingView.widget({
-      container_id: box.id, symbol: ((window.SCR_EXCH&&window.SCR_EXCH[sym])||'NASDAQ')+':'+sym, interval:'D', timezone:'America/New_York',
+      container_id: box.id, symbol: ((window.SCR_EXCH&&window.SCR_EXCH[sym])||'NASDAQ')+':'+sym, interval:'D', range:'3M', timezone:'America/New_York',
       theme:'dark', style:'1', locale:'zh_Hant', toolbar_bg:'#131722', hide_side_toolbar:true,
       hide_top_toolbar:true, hide_legend:true, hide_symbol_header:true, hide_volume:false,
       withdateranges:false, allow_symbol_change:false, save_image:false, autosize:true,
-      studies:['MAExp@tv-basicstudies','Volume@tv-basicstudies'],
+      studies:['MAExp@tv-basicstudies'],
       studies_overrides:{'moving average exponential.length':9,
                          'moving average exponential.plot.color':'#ffffff',
-                         'moving average exponential.plot.linewidth':2},
+                         'moving average exponential.plot.linewidth':3,
+                         'moving average exponential.ma.color':'#ffffff',
+                         'moving average exponential.ma.linewidth':2,
+                         'EMA.ma.color':'#ffffff','EMA.ma.linewidth':3,
+                         'EMA.plot.color':'#ffffff','EMA.plot.linewidth':2,
+                         'volume.volume.transparency':70},
       overrides:{'paneProperties.background':'#131722','paneProperties.backgroundType':'solid',
                  'paneProperties.gridProperties.color':'#1f2430',
                  'mainSeriesProperties.candleStyle.upColor':'#3fb950',
@@ -135,11 +140,12 @@
       var M=(window.SCR_META||{})[t]||{};
       var f=function(v){return (v===null||v===undefined)?'—':(v>0?'+':'')+Number(v).toFixed(1)+'%';};
       var cls=function(v){return v>0?'up':(v<0?'dn':'');};
-      return '<article class="scr-cchart"><div class="hd"><div class="l"><a href="https://www.tradingview.com/chart/?symbol='+t+'" target="_blank" rel="noopener">'+t+'</a><small>'+((M.ind)||'')+'</small></div><div class="st"><span>1M <b class="'+cls(M.m1)+'">'+f(M.m1)+'</b></span><span>3M <b class="'+cls(M.m3)+'">'+f(M.m3)+'</b></span><span>6M <b class="'+cls(M.m6)+'">'+f(M.m6)+'</b></span><span>EXT <b>'+((M.ext===null||M.ext===undefined)?'—':Number(M.ext).toFixed(2)+'\u00d7')+'</b></span></div></div><div class="tvbox" id="tv'+i+'" data-sym="'+t+'"></div></article>';
+      return '<article class="scr-cchart"><div class="hd"><a class="tk" href="https://www.tradingview.com/chart/?symbol='+t+'" target="_blank" rel="noopener">'+t+'</a><div class="st"><span>1M <b class="'+cls(M.m1)+'">'+f(M.m1)+'</b></span><span>3M <b class="'+cls(M.m3)+'">'+f(M.m3)+'</b></span><span>6M <b class="'+cls(M.m6)+'">'+f(M.m6)+'</b></span><span>EXT <b>'+((M.ext===null||M.ext===undefined)?'—':Number(M.ext).toFixed(2)+'\u00d7')+'</b></span><span>RS <b>'+(M.rs==null?'—':Math.round(M.rs))+'</b></span></div></div><div class="ind">'+((M.ind)||'')+'</div><div class="tvbox" id="tv'+i+'" data-sym="'+t+'"></div></article>';
     }).join('');
     if(noteEl){
       noteEl.hidden=false;
-      noteEl.textContent = vis.cut.length+' of '+vis.all.length+' shown'+(vis.all.length>vis.cut.length?'（收窄篩選睇其餘）':'');
+      var _on=document.querySelector('.scr-btn.on'), _pn=(_on&&_on.textContent.trim()!=='All')?_on.textContent.trim():'';
+      noteEl.textContent = vis.cut.length+' of '+vis.all.length+' '+(_pn?_pn+' ':'')+'shown'+(vis.all.length>vis.cut.length?'（收窄篩選睇其餘）':'');
     }
     loadTV().then(function(){
       var boxes=[].slice.call(chartsEl.querySelectorAll('.tvbox'));

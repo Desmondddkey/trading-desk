@@ -47,14 +47,13 @@ CSS = """
 .scr-seg .scr-btn.on{background:rgba(148,163,184,.22)}
 .scr-charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;padding:2px 0 10px}
 .scr-cchart{background:#131722;border:1px solid rgba(148,163,184,.18);border-radius:10px;overflow:hidden}
-.scr-cchart .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:7px 9px 4px;font-size:11.5px;flex-wrap:wrap}
-.scr-cchart .hd .l{display:flex;flex-direction:column;gap:1px;min-width:0}
-.scr-cchart .hd .l small{font-size:9.5px;opacity:.55;font-weight:400}
-.scr-cchart .hd .st{display:flex;gap:7px;font-size:9.5px;opacity:.9;font-variant-numeric:tabular-nums;flex-wrap:wrap}
-.scr-cchart .hd .st b{font-weight:600}
+.scr-cchart .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 10px 0;flex-wrap:nowrap}
+.scr-cchart .hd .tk{font-size:18px;font-weight:800;letter-spacing:.2px;text-decoration:none;color:#eef2f8!important;white-space:nowrap}
+html[data-theme="light"] .scr-cchart .hd .tk{color:#eef2f8!important}
+.scr-cchart .hd .st{display:flex;gap:7px;font-size:10px;opacity:.92;font-variant-numeric:tabular-nums;flex-wrap:wrap;justify-content:flex-end;row-gap:2px;overflow:visible;color:#c9d3e0}
+.scr-cchart .hd .st b{font-weight:700}
 .scr-cchart .hd .st b.up{color:#3fb950} .scr-cchart .hd .st b.dn{color:#f472b6}
-.scr-cchart .hd a{font-weight:700;color:inherit;text-decoration:none}
-.scr-cchart .hd span{opacity:.65;font-variant-numeric:tabular-nums}
+.scr-cchart .ind{padding:1px 10px 7px;font-size:10px;opacity:.55;font-weight:400;color:#9aa8bb}
 .scr-cchart .tvbox{height:300px}
 .scr-hint{font-size:10.5px;opacity:.6;margin:4px 0 8px}
 @media(max-width:700px){.scr-charts{grid-template-columns:1fr}.scr-cchart .tvbox{height:320px}}
@@ -229,10 +228,10 @@ JS = r"""
       studies:['MAExp@tv-basicstudies'],
       studies_overrides:{'moving average exponential.length':9,
                          'moving average exponential.plot.color':'#ffffff',
-                         'moving average exponential.plot.linewidth':2,
+                         'moving average exponential.plot.linewidth':3,
                          'moving average exponential.ma.color':'#ffffff',
                          'moving average exponential.ma.linewidth':2,
-                         'EMA.ma.color':'#ffffff','EMA.ma.linewidth':2,
+                         'EMA.ma.color':'#ffffff','EMA.ma.linewidth':3,
                          'EMA.plot.color':'#ffffff','EMA.plot.linewidth':2,
                          'volume.volume.transparency':70},
       overrides:{'paneProperties.background':'#131722','paneProperties.backgroundType':'solid',
@@ -253,11 +252,12 @@ JS = r"""
       var M=(window.SCR_META||{})[t]||{};
       var f=function(v){return (v===null||v===undefined)?'—':(v>0?'+':'')+Number(v).toFixed(1)+'%';};
       var cls=function(v){return v>0?'up':(v<0?'dn':'');};
-      return '<article class="scr-cchart"><div class="hd"><div class="l"><a href="https://www.tradingview.com/chart/?symbol='+t+'" target="_blank" rel="noopener">'+t+'</a><small>'+((M.ind)||'')+'</small></div><div class="st"><span>1M <b class="'+cls(M.m1)+'">'+f(M.m1)+'</b></span><span>3M <b class="'+cls(M.m3)+'">'+f(M.m3)+'</b></span><span>6M <b class="'+cls(M.m6)+'">'+f(M.m6)+'</b></span><span>EXT <b>'+((M.ext===null||M.ext===undefined)?'—':Number(M.ext).toFixed(2)+'\u00d7')+'</b></span></div></div><div class="tvbox" id="tv'+i+'" data-sym="'+t+'"></div></article>';
+      return '<article class="scr-cchart"><div class="hd"><a class="tk" href="https://www.tradingview.com/chart/?symbol='+t+'" target="_blank" rel="noopener">'+t+'</a><div class="st"><span>1M <b class="'+cls(M.m1)+'">'+f(M.m1)+'</b></span><span>3M <b class="'+cls(M.m3)+'">'+f(M.m3)+'</b></span><span>6M <b class="'+cls(M.m6)+'">'+f(M.m6)+'</b></span><span>EXT <b>'+((M.ext===null||M.ext===undefined)?'—':Number(M.ext).toFixed(2)+'\u00d7')+'</b></span><span>RS <b>'+(M.rs==null?'—':Math.round(M.rs))+'</b></span></div></div><div class="ind">'+((M.ind)||'')+'</div><div class="tvbox" id="tv'+i+'" data-sym="'+t+'"></div></article>';
     }).join('');
     if(noteEl){
       noteEl.hidden=false;
-      noteEl.textContent = vis.cut.length+' of '+vis.all.length+' shown'+(vis.all.length>vis.cut.length?'（收窄篩選睇其餘）':'');
+      var _on=document.querySelector('.scr-btn.on'), _pn=(_on&&_on.textContent.trim()!=='All')?_on.textContent.trim():'';
+      noteEl.textContent = vis.cut.length+' of '+vis.all.length+' '+(_pn?_pn+' ':'')+'shown'+(vis.all.length>vis.cut.length?'（收窄篩選睇其餘）':'');
     }
     loadTV().then(function(){
       var boxes=[].slice.call(chartsEl.querySelectorAll('.tvbox'));
@@ -700,7 +700,8 @@ def build(snap=None):
             _p = _r.get("perf") or {}
             _meta[_r.get("t")] = {
                 "m1": _p.get("1m"), "m3": _p.get("3m"), "m6": _p.get("6m"),
-                "ext": _r.get("atrx"), "ind": _r.get("industry") or _r.get("sector") or "",
+                "ext": _r.get("atrx"), "rs": _r.get("rs"),
+                "ind": _r.get("industry") or _r.get("sector") or "",
             }
         body.append('<script>window.SCR_META=' + json.dumps(_meta) + ';</script>')
         _ex = _load(os.path.join(HERE, "data", "exchanges.json"), {}) or {}
