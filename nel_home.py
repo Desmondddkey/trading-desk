@@ -475,6 +475,11 @@ def build():
     P.append(_mb.block())
     P.append(_thrust_block(th20))
     P.append(_mmtw_block(th20))
+    try:
+        import breadth_env_panel as _bep
+        P.append(_bep.html_block())
+    except Exception:                                          # noqa: BLE001
+        pass
     P.append('<div class="nxt-block"><h3>主尺 · 廣度</h3>'
              + _hint("ADL 同新高新低淨值同時 > 0 = 健康；一正一負 = 背離，減注。"))
     for k, v in [("Regime／Posture",
