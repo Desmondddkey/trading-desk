@@ -78,7 +78,6 @@ TABS = [
     ("cycle", "", "成長週期", None),
     ("setups", "", "Setups", None),
     ("regime", "", "Setup×Regime", None),
-    ("regime_mri", "", "MARKET REGIME", None),
     ("rocketstock", "", "RocketStock", None),
     ("livefeeds", "", "外部即時數據", None),
     ("mm", "", "Market Monitor", None),
@@ -1144,7 +1143,6 @@ SIDEBAR_LINKS = [
     ("_pinned", "", "使用手冊", "howto.html"),
 
     ("_grp", "市場"),
-    ("_link", None, "MARKET REGIME", "regime_mri.html"),
     ("_link", None, "App", "app.html"),
     ("_link", None, "Setup Edge", "setupedge.html"),
     ("_link", None, "環境熱力圖", "regimeheat.html"),

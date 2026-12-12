@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """nel_home.py — 交易台首頁（Desmond 2026-11-16 手機設計稿 × 我哋數據層）。
 
-4 個 panel＋底部固定 tab：今日 / 大市 / 名單 / 工具
+5 個 panel＋底部固定 tab：FOCUS / Market / Theme / Scan / 工具
 數據邏輯全部 import 自 nel.py（單一實作），呢個模組只負責呈現。
 """
 from __future__ import annotations
@@ -538,6 +538,15 @@ def build():
         P.append('<div class="nxt-block"><h3>Positioning</h3>'
                  '<p class="nxt-note" style="margin:0">DATA_UNAVAILABLE — 未跑 positioning.py</p></div>')
 
+    # ── Market Regime MRI（Desmond 2026-12-12：MARKET REGIME 整頁搬入「大市」分頁）──
+    try:
+        import market_regime as _mrg
+        _mrb = _mrg.build()[1]
+        P.append('<div class="nxt-block"><h3>Market Regime · MRI 0–100</h3>'
+                 + _mrb + '</div>')
+    except Exception as _e_mr:                                  # noqa: BLE001
+        P.append(f'<div class="nxt-block"><p class="nxt-note">Market Regime 出唔到：'
+                 f'{type(_e_mr).__name__}</p></div>')
     P.append('</section>')
 
     # ── 主題（四階段 S1–S4）──
@@ -548,6 +557,55 @@ def build():
                  '<div class="nxt-block"><h3>主題 · 四階段</h3>'
                  f'<p class="nxt-note" style="margin:0">— 渲染失敗：{type(_e_th).__name__}</p>'
                  '</div></section>')
+
+    # ── Scan（Desmond 2026-12-12：Theme 同 工具 中間加一個 Scan）──
+    P.append('<section class="nxt-panel" id="panel-scan">')
+    _scn = [r for r in rows if r.get("_ohlc") and r.get("rs") is not None]
+    _scn.sort(key=lambda r: (r.get("rs") or 0, r.get("tight") or 0), reverse=True)
+    _n_scan = len(_scn)
+    _n_a50 = sum(1 for r in _scn if (r.get("above50") or 0) > 0)
+    _n_hi = sum(1 for r in _scn if (r.get("newhi") or 0) > 0)
+    _n_tight = sum(1 for r in _scn if (r.get("tight") or 0) >= 70)
+    P.append('<div class="nxt-block"><h3>掃描 · 今日</h3>')
+    for _k, _v in [("掃描總數", f"{_n_scan} 隻"),
+                   ("站上 50MA", f"{_n_a50}／{_n_scan}"),
+                   ("創新高", f"{_n_hi} 隻"),
+                   ("TIGHT ≥70（可做突破）", f"{_n_tight} 隻")]:
+        P.append(f'<div class="nxt-kv"><span class="k">{_k}</span><span class="v">{_v}</span></div>')
+    P.append(f'<p class="nxt-note">掃描時間 {scr.get("as_of", "—")}｜價格至 {day}。'
+             'TIGHT 低過 40 = 鬆圖，唔做突破。</p></div>')
+
+    P.append(f'<div class="nxt-block"><h3>RS 前 20</h3>')
+    if _scn:
+        P.append('<div class="nxt-hscroll"><table class="nxt-tbl"><thead><tr>'
+                 '<th>代號</th><th>RS</th><th>ATRX</th><th>TIGHT</th>'
+                 '<th>距52高</th><th>距pivot</th><th>1M</th></tr></thead><tbody>')
+        for r in _scn[:20]:
+            _perf = (r.get("perf") or {}).get("1m")
+            P.append(f'<tr><td><a href="https://www.tradingview.com/chart/?symbol={r["t"]}"'
+                     f' target="_blank" rel="noopener">{r["t"]}</a></td>'
+                     f'<td>{int(r["rs"])}</td>'
+                     f'<td>{_f(r.get("atrx"), 1)}</td>'
+                     f'<td>{_f(r.get("tight"), 0)}</td>'
+                     f'<td>{_f(r.get("d52w", r.get("off52_tv")), 1)}%</td>'
+                     f'<td>{_f(r.get("dist_pivot"), 1)}%</td>'
+                     f'<td>{_f(_perf, 1)}%</td></tr>')
+        P.append('</tbody></table></div>')
+        P.append('<p class="nxt-note">按 RS 排。RS 高分 ≠ 可入；入場要 <a href="#panel-list">'
+                 'A+ 名單</a> 嗰套（RS≥90、ATRX 0–4、距52高 ≥−10、TIGHT ≥45）。</p>')
+    else:
+        P.append('<p class="nxt-note" style="margin:0">今日冇掃描數據（顯示 —，唔會當 0）。</p>')
+    P.append('</div>')
+
+    P.append('<div class="nxt-block"><h3>掃描工具</h3><div class="nxt-pills">'
+             + "".join(f'<a class="nxt-pill" href="{h}">{n}</a>' for n, h in [
+                 ("Stock Screener", "screener.html"), ("Stock Wall", "screenwall.html"),
+                 ("Daily Scan", "dailyscan.html"), ("Setup Alert", "alerts.html"),
+                 ("RS 新高", "rsnewhigh.html"), ("Tight Range", "tightscan.html"),
+                 ("RS Pullback", "cm.html"), ("Weekly MM", "week.html"),
+                 ("財報日曆", "earningscal.html")])
+             + '</div></div>')
+    P.append('</section>')
 
     # ── 名單 ──
     P.append('<section class="nxt-panel on" id="panel-list">')
@@ -618,8 +676,8 @@ def build():
     P.append('</section>')
 
     P.append('<nav class="nxt-tabs">')
-    for _id, _n in [("list", "FOCUS"), ("market", "大市"), ("theme", "主題"),
-                    ("tools", "工具")]:
+    for _id, _n in [("list", "FOCUS"), ("market", "Market"), ("theme", "Theme"),
+                    ("scan", "Scan"), ("tools", "工具")]:
         _on = ' class="on"' if _id == "list" else ""
         P.append(f'<a href="#{_id}" data-tab="{_id}"{_on}>'
                  f'<span>{_n}</span><span class="nxt-dot"></span></a>')
