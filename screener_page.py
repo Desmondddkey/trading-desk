@@ -171,6 +171,7 @@ JS = r"""
     }
     msg.textContent='顯示 '+shown+' / '+rows.length+' 隻';
     shares();
+    if(a50On) sortByRS();          // ALL：50MA 上、RS 高→低
   }
   function sortByRS(){
     var tb=document.querySelector('table.scr-tbl tbody'); if(!tb) return;
