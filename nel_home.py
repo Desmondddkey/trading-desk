@@ -73,8 +73,8 @@ html[data-theme="light"] .nxt-top{background:rgba(246,248,251,.95)}
 .nxt-pos{color:#3ddc97}.nxt-neg{color:#ff8b8b}
 .nxt-hscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -15px;padding:0 15px}
 .nxt-tabs{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:760px;
-  box-sizing:border-box;z-index:60;display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  box-sizing:border-box;z-index:60;display:grid;grid-auto-flow:column;
+  grid-auto-columns:minmax(0,1fr);
   background:rgba(8,13,26,.97);backdrop-filter:blur(12px);
   border-top:1px solid rgba(148,163,184,.25)}
 @media(min-width:768px){
@@ -99,13 +99,25 @@ html[data-theme="light"] .nxt-tabs{background:rgba(246,248,251,.97)}
 .nxt-tabs a.on,.nxt-tabs button.on{opacity:1}
 .nxt-dot{display:block;width:4px;height:4px;border-radius:50%;background:transparent}
 .nxt-tabs a.on .nxt-dot,.nxt-tabs button.on .nxt-dot{background:#f5c542}
+/* 成長週期嵌入 Market 分頁（2026-12-12）：收細內文，避免同其他 block 唔一致 */
+.cyc-embed h2{font-size:16px;margin:0 0 6px;line-height:1.3}
+.cyc-embed h2 small{font-size:11.5px;opacity:.6}
+.cyc-embed h3{font-size:13px;margin:14px 0 6px;letter-spacing:0;opacity:.85}
+.cyc-embed .crumb{font-size:11px;opacity:.6;margin:0 0 8px}
+.cyc-embed .card{margin:0 0 10px}
+.cyc-embed .pf-note{font-size:11.5px;opacity:.55;line-height:1.6;margin:8px 0 0}
+.cyc-embed table{width:100%;border-collapse:collapse;font-size:12px}
+.cyc-embed th,.cyc-embed td{padding:4px 6px;text-align:left;vertical-align:top}
+.cyc-embed th.n,.cyc-embed td.n{text-align:right;font-variant-numeric:tabular-nums}
 """
 
 JS = """
 (function(){
-  var ok={market:1,theme:1,list:1,tools:1};
+  // ★ 2026-12-12 修：原本有 var ok={market,theme,list,tools} 白名單，
+  //   加咗 panel-scan 之後唔記得加落白名單 → 撳 Scan 永遠跳返 FOCUS（子頁開唔到）。
+  //   白名單本身係多餘：下面一句 document.getElementById 已經驗證存在。
   function show(id){
-    if(!ok[id] || !document.getElementById('panel-'+id)) id='list';
+    if(!document.getElementById('panel-'+id)) id='list';
     document.querySelectorAll('.nxt-panel').forEach(function(p){
       p.classList.toggle('on', p.id==='panel-'+id);});
     document.querySelectorAll('.nxt-tabs a,.nxt-tabs button').forEach(function(b){
@@ -547,6 +559,16 @@ def build():
     except Exception as _e_mr:                                  # noqa: BLE001
         P.append(f'<div class="nxt-block"><p class="nxt-note">Market Regime 出唔到：'
                  f'{type(_e_mr).__name__}</p></div>')
+
+    # ── 成長週期（Desmond 2026-12-12：「將成長週期放返入去 FOCUS 既 Market 子頁」）──
+    #   整頁搬入「大市」分頁，唔再喺工具分頁／側欄重複入口。
+    try:
+        import cycle_page as _cyc
+        _cyb = _cyc.build()[1]
+        P.append('<div class="nxt-block cyc-embed">' + _cyb + '</div>')
+    except Exception as _e_cy:                                  # noqa: BLE001
+        P.append(f'<div class="nxt-block"><p class="nxt-note">成長週期出唔到：'
+                 f'{type(_e_cy).__name__}</p></div>')
     P.append('</section>')
 
     # ── 主題（四階段 S1–S4）──
@@ -659,7 +681,7 @@ def build():
                       ("Daily Scan", "dailyscan.html"), ("RS 新高", "rsnewhigh.html"),
                       ("財報日曆", "earningscal.html")]),
             ("大市", [("環境熱力圖", "regimeheat.html"), ("市場簡報", "briefing.html"),
-                      ("Market Monitor", "mm.html"), ("成長週期", "cycle.html"),
+                      ("Market Monitor", "mm.html"),
                       ("Put/Call", "putcall.html"), ("投降儀表", "feargauge.html")]),
             ("成績", [("Review", "review.html"), ("覆盤（R／期望值）", "review2.html"),
                       ("Think in R", "thinkinr.html"), ("Backtest", "backtest.html"),

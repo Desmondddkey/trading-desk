@@ -1203,7 +1203,12 @@ SIDEBAR_LINKS = [
     ("_link", None, "倉位計算機", "calculator.html"),
 
     ("_grp", "PLAYBOOK"),
-    ("_link", None, "1CM Playbook", "cmplaybook.html"),
+    # ★ 2026-12-12 Desmond：「將 方法>Setup Factory 呢個放返去 1CM Playbook 入面」
+    #   Setup Factory 本來就係蒸餾 1ChartMaster 策略站，所以歸入 1CM Playbook 摺疊。
+    ("_fold", "", "1CM Playbook", "cmplaybook.html", [
+        ("全文", "cmplaybook.html"),
+        ("Setup Factory", "setupfactory.html"),
+    ]),
     ("_link", None, "50/80 規律", "m5080.html"),
     ("_link", None, "Luk 手冊", "lukplaybook.html"),
     ("_link", None, "Qullamaggie 手冊", "qmb.html"),
@@ -1215,11 +1220,10 @@ SIDEBAR_LINKS = [
     ("_ext", "", "Alex Desjardins 方法", "https://qullamaggie.net/alex-desjardinss-method/"),
 
     # ★ 2026-10-29 Desmond：「將方法既內容全部移入 PLAYBOOK 內」
+    #   2026-12-12：Setup Factory → 1CM Playbook；成長週期 → FOCUS 嘅 Market 子頁
     ("_fold", "", "方法", "vantharp.html", [
         ("Van Tharp 五法", "vantharp.html"),
         ("優化帳本", "optledger.html"),
-        ("Setup Factory", "setupfactory.html"),
-        ("成長週期", "cycle.html"),
     ]),
 
     # ★ 2026-10-28 Desmond：MODEL BOOK 放喺 PLAYBOOK 同外部數據中間，唔要 emoji
@@ -1313,8 +1317,12 @@ def sidebar_html(active=""):
             groups.append(cur)
         elif kind == "_ext":
             _, icon, label, href = row
+            # ★ 2026-12-12 Desmond：「將佢地全部靠左」——
+            #   之前 icon 係空字串但仍然佔 .i 嘅 18px + gap 9px，令外部連結
+            #   整行縮入 27px，同其他連結對唔齊。冇 icon 就唔出 span。
+            ic = f'<span class="i">{icon}</span>' if icon else ""
             html = (f'<a href="{href}" target="_blank" rel="noopener" '
-                    f'class="ext-link"><span class="i">{icon}</span>'
+                    f'class="ext-link">{ic}'
                     f'<span class="lbl">{label}</span></a>')
             (cur[1] if cur else head).append(html)
         elif kind == "_fold":
@@ -1329,7 +1337,7 @@ def sidebar_html(active=""):
                    esc(l[:2]), esc(l))
                 for l, h in kids)
             fold_html = (f'<details class="gw pinfold"{" open" if is_open else ""}>'
-                         f'<summary class="grp">{icon} {esc(label)}</summary>'
+                         f'<summary class="grp">{esc(icon + " " if icon else "")}{esc(label)}</summary>'
                          f'<div class="gl">{gl}</div></details>')
             # ★ 2026-10-24：_fold 唔再永遠擺最頂 ——
             #   喺分組入面就擺喺該分組（跟 SIDEBAR_LINKS 位置），否則擺 head。
