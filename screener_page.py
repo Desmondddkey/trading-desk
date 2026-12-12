@@ -46,13 +46,18 @@ CSS = """
 .scr-seg .scr-btn{border:0;border-radius:0;padding:4px 10px}
 .scr-seg .scr-btn.on{background:rgba(148,163,184,.22)}
 .scr-charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;padding:2px 0 10px}
-.scr-cchart{background:rgba(148,163,184,.06);border:1px solid rgba(148,163,184,.18);border-radius:8px;overflow:hidden}
-.scr-cchart .hd{display:flex;justify-content:space-between;align-items:center;padding:5px 8px;font-size:11.5px}
+.scr-cchart{background:#131722;border:1px solid rgba(148,163,184,.18);border-radius:10px;overflow:hidden}
+.scr-cchart .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:7px 9px 4px;font-size:11.5px;flex-wrap:wrap}
+.scr-cchart .hd .l{display:flex;flex-direction:column;gap:1px;min-width:0}
+.scr-cchart .hd .l small{font-size:9.5px;opacity:.55;font-weight:400}
+.scr-cchart .hd .st{display:flex;gap:7px;font-size:9.5px;opacity:.9;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.scr-cchart .hd .st b{font-weight:600}
+.scr-cchart .hd .st b.up{color:#3fb950} .scr-cchart .hd .st b.dn{color:#f472b6}
 .scr-cchart .hd a{font-weight:700;color:inherit;text-decoration:none}
 .scr-cchart .hd span{opacity:.65;font-variant-numeric:tabular-nums}
-.scr-cchart .tvbox{height:170px}
+.scr-cchart .tvbox{height:300px}
 .scr-hint{font-size:10.5px;opacity:.6;margin:4px 0 8px}
-@media(max-width:700px){.scr-charts{grid-template-columns:1fr}}
+@media(max-width:700px){.scr-charts{grid-template-columns:1fr}.scr-cchart .tvbox{height:320px}}
 .scr-wrap{max-height:calc(100vh - 196px);overflow:auto;overscroll-behavior:contain;
   border-top:1px solid rgba(148,163,184,.22);scroll-margin-top:125px}
 .scr-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;table-layout:auto}
@@ -113,7 +118,7 @@ JS = r"""
   var rows=[].slice.call(root.querySelectorAll('tbody tr'));
   var $=function(id){return document.getElementById(id)};
   var msg=$('scrCount');
-  var WS=window.WS||{}, wsOn=false;
+  var WS=window.WS||{}, wsOn=false, top2On=false;
   function num(id,dflt){var v=parseFloat(($(id).value||'').trim());return isNaN(v)?dflt:v}
   function txt(id){return ($(id).value||'').trim().toLowerCase()}
   function apply(){
@@ -136,6 +141,13 @@ JS = r"""
       if(ok && dv!==null && (d.dvol==='' || parseFloat(d.dvol)<dv)) ok=false;
       if(ok && avw && d.avw!==avw) ok=false;
       if(ok && wsOn && !WS[d.t]) ok=false;
+      if(ok && top2On){
+        var T=window.SCR_TOP2||{};
+        var m1=parseFloat(d.m1), m3=parseFloat(d.m3), m6=parseFloat(d.m6);
+        if(T.m1!=null && (isNaN(m1)||m1<T.m1)) ok=false;
+        if(ok && T.m3!=null && (isNaN(m3)||m3<T.m3)) ok=false;
+        if(ok && T.m6!=null && (isNaN(m6)||m6<T.m6)) ok=false;
+      }
       r.style.display=ok?'':'none';
       if(ok) shown++;
     }
@@ -211,12 +223,21 @@ JS = r"""
     if(!window.TradingView) return;
     new window.TradingView.widget({
       container_id: box.id, symbol: ((window.SCR_EXCH&&window.SCR_EXCH[sym])||'NASDAQ')+':'+sym, interval:'D', timezone:'America/New_York',
-      theme:'dark', style:'1', locale:'zh_Hant', toolbar_bg:'#0b1220', hide_side_toolbar:true,
-      withdateranges:false, allow_symbol_change:false, save_image:false, hide_legend:true,
-      studies:['MAExp@tv-basicstudies'], autosize:true,
-      overrides:{'paneProperties.background':'#0b1220','paneProperties.backgroundType':'solid',
-                 'mainSeriesProperties.candleStyle.upColor':'#3b82f6',
-                 'mainSeriesProperties.candleStyle.downColor':'#ec4899'}
+      theme:'dark', style:'1', locale:'zh_Hant', toolbar_bg:'#131722', hide_side_toolbar:true,
+      hide_top_toolbar:true, hide_legend:true, hide_symbol_header:true, hide_volume:false,
+      withdateranges:false, allow_symbol_change:false, save_image:false, autosize:true,
+      studies:['MAExp@tv-basicstudies','Volume@tv-basicstudies'],
+      studies_overrides:{'moving average exponential.length':9,
+                         'moving average exponential.plot.color':'#ffffff',
+                         'moving average exponential.plot.linewidth':2},
+      overrides:{'paneProperties.background':'#131722','paneProperties.backgroundType':'solid',
+                 'paneProperties.gridProperties.color':'#1f2430',
+                 'mainSeriesProperties.candleStyle.upColor':'#3fb950',
+                 'mainSeriesProperties.candleStyle.downColor':'#f472b6',
+                 'mainSeriesProperties.candleStyle.borderUpColor':'#3fb950',
+                 'mainSeriesProperties.candleStyle.borderDownColor':'#f472b6',
+                 'mainSeriesProperties.candleStyle.wickUpColor':'#3fb950',
+                 'mainSeriesProperties.candleStyle.wickDownColor':'#f472b6'}
     });
   }
   function renderCharts(){
@@ -224,13 +245,14 @@ JS = r"""
     var vis=visibleTickers(30);
     if(!vis.cut.length){chartsEl.innerHTML='<p class="scr-hint">冇符合篩選嘅股票。</p>';return;}
     chartsEl.innerHTML=vis.cut.map(function(t,i){
-      return '<article class="scr-cchart"><div class="hd"><a href="https://www.tradingview.com/chart/?symbol='+t+'" target="_blank" rel="noopener">'+t+'</a><span>D · EMA9</span></div><div class="tvbox" id="tv'+i+'" data-sym="'+t+'"></div></article>';
+      var M=(window.SCR_META||{})[t]||{};
+      var f=function(v){return (v===null||v===undefined)?'—':(v>0?'+':'')+Number(v).toFixed(1)+'%';};
+      var cls=function(v){return v>0?'up':(v<0?'dn':'');};
+      return '<article class="scr-cchart"><div class="hd"><div class="l"><a href="https://www.tradingview.com/chart/?symbol='+t+'" target="_blank" rel="noopener">'+t+'</a><small>'+((M.ind)||'')+'</small></div><div class="st"><span>1M <b class="'+cls(M.m1)+'">'+f(M.m1)+'</b></span><span>3M <b class="'+cls(M.m3)+'">'+f(M.m3)+'</b></span><span>6M <b class="'+cls(M.m6)+'">'+f(M.m6)+'</b></span><span>EXT <b>'+((M.ext===null||M.ext===undefined)?'—':Number(M.ext).toFixed(2)+'\u00d7')+'</b></span></div></div><div class="tvbox" id="tv'+i+'" data-sym="'+t+'"></div></article>';
     }).join('');
     if(noteEl){
       noteEl.hidden=false;
-      noteEl.textContent = vis.all.length>vis.cut.length
-        ? '顯示首 '+vis.cut.length+' 張（共 '+vis.all.length+' 隻）；收窄篩選睇其餘。'
-        : '共 '+vis.all.length+' 張圖。';
+      noteEl.textContent = vis.cut.length+' of '+vis.all.length+' shown'+(vis.all.length>vis.cut.length?'（收窄篩選睇其餘）':'');
     }
     loadTV().then(function(){
       var boxes=[].slice.call(chartsEl.querySelectorAll('.tvbox'));
@@ -292,6 +314,7 @@ JS = r"""
 
   var PRESETS={
     'All':       {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:''},
+    'NELL 非延伸領導': {fRs:'',fAtrx:'4',fTight:'',fD52:'',fDvol:'30',fTag:'',top2:1},
     'A+ Candidate': {fRs:'80',fAtrx:'4',fTight:'40',fD52:'-15',fDvol:'30',fTag:''},
     'Weekly Scan':{fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'',ws:1},
     'A+ Setup':  {fRs:'90',fAtrx:'4',fTight:'45',fD52:'-10',fDvol:'',fTag:''},
@@ -335,6 +358,7 @@ JS = r"""
       var p=PRESETS[b.dataset.p]||{};
       Object.keys(p).forEach(function(k){ var e=$(k); if(e) e.value=p[k]; });
       wsOn = !!p.ws;                     // 單選：只有 Weekly Scan 會開
+      top2On = !!p.top2;                 // 單選：NELL 用 top-2% 三重過濾
       btns.forEach(function(x){x.classList.remove('on')});
       b.classList.add('on');
       apply();
@@ -517,7 +541,7 @@ def build(snap=None):
         f'｜掃描 {str(d.get("scan_generated") or "")[:10] or "—"}'
         f'｜RS = 本池百分位（基準 SPY）</span></div>')
 
-    presets = ["All", "Weekly Scan", "A+ Candidate", "A+ Setup", "M.E.T.A", "AVWAP52 重疊", "iain 6", "領導", "近突破", "回調", "收縮", "Tight Range", "PEG", "YOYO Ball", "JS Week"] + ['Launchpad', 'Launchpad Reclaim', 'Launchpad Shakeout', 'TSF Uptrend', 'Jona Momentum', 'TSF Liquid Leaders', 'Liquid Leaders 21EMA', 'EMA21 Pullback', 'EMA8 Pullback', 'Base Builder', 'High Tight Flag', 'TSF Tightness', '52w High Breakout', 'Daily Gappers', 'Daily Strength', '6-Day Velocity', 'HVE Watchlist', 'HV Watchlist'] + ["新高", "RS新高", "RS Before Price"]
+    presets = ["All", "NELL 非延伸領導", "Weekly Scan", "A+ Candidate", "A+ Setup", "M.E.T.A", "AVWAP52 重疊", "iain 6", "領導", "近突破", "回調", "收縮", "Tight Range", "PEG", "YOYO Ball", "JS Week"] + ['Launchpad', 'Launchpad Reclaim', 'Launchpad Shakeout', 'TSF Uptrend', 'Jona Momentum', 'TSF Liquid Leaders', 'Liquid Leaders 21EMA', 'EMA21 Pullback', 'EMA8 Pullback', 'Base Builder', 'High Tight Flag', 'TSF Tightness', '52w High Breakout', 'Daily Gappers', 'Daily Strength', '6-Day Velocity', 'HVE Watchlist', 'HV Watchlist'] + ["新高", "RS新高", "RS Before Price"]
     RS_LEADER = ["領導", "新高", "RS新高", "RS Before Price", "TSF Uptrend", "Jona Momentum",
                  "TSF Liquid Leaders", "52w High Breakout", "Base Builder", "High Tight Flag"]
     SETUP = [p for p in presets if p not in RS_LEADER and p != "All"]
@@ -633,6 +657,9 @@ def build(snap=None):
             f' data-tight="{_blank(r.get("tight"))}" data-atrp="{_blank(r.get("atr_pct"))}"'
             f' data-rvol="{_blank(r.get("rvol"))}" data-d52="{_blank(d52)}"'
             f' data-dvol="{_blank(r.get("dvol_m"))}" data-tags="{tags_txt}"'
+            f' data-m1="{_blank((r.get("perf") or {}).get("1m"))}"'
+            f' data-m3="{_blank((r.get("perf") or {}).get("3m"))}"'
+            f' data-m6="{_blank((r.get("perf") or {}).get("6m"))}"'
             f' data-avw="{(r.get("_avw") or {}).get("state") or ""}"'
             f' data-avwd="{(r.get("_avw") or {}).get("d_atr") if (r.get("_avw") or {}).get("d_atr") is not None else ""}">'
             f'<td>{_n(rs, 0)}</td>'
@@ -657,6 +684,20 @@ def build(snap=None):
             f'<td data-v="{(r.get("_avw") or {}).get("d_atr") if (r.get("_avw") or {}).get("d_atr") is not None else ""}">{_avw_cell(r.get("_avw"))}</td></tr>')
     body.append('</tbody></table></div>')
     try:
+        def _p98(key):
+            vals = sorted(v for v in ((_r.get("perf") or {}).get(key) for _r in rows)
+                          if isinstance(v, (int, float)))
+            return round(vals[int(len(vals) * 0.98)], 1) if len(vals) > 20 else None
+        body.append('<script>window.SCR_TOP2=' + json.dumps(
+            {"m1": _p98("1m"), "m3": _p98("3m"), "m6": _p98("6m")}) + ';</script>')
+        _meta = {}
+        for _r in rows:
+            _p = _r.get("perf") or {}
+            _meta[_r.get("t")] = {
+                "m1": _p.get("1m"), "m3": _p.get("3m"), "m6": _p.get("6m"),
+                "ext": _r.get("atrx"), "ind": _r.get("industry") or _r.get("sector") or "",
+            }
+        body.append('<script>window.SCR_META=' + json.dumps(_meta) + ';</script>')
         _ex = _load(os.path.join(HERE, "data", "exchanges.json"), {}) or {}
         body.append('<script>window.SCR_EXCH=' + json.dumps(_ex) + ';</script>')
     except Exception:                                          # noqa: BLE001
