@@ -401,6 +401,15 @@ def build():
     except Exception as _e_sap:                            # noqa: BLE001
         pass
 
+    # ── Flow · 機構資金（@mmonis 三步重建）──
+    try:
+        import flows_panel as _flp
+        _fh = _flp.html_block()
+        if _fh:
+            P.append(_fh)
+    except Exception as _e_flp:                            # noqa: BLE001
+        pass
+
     # ── Stages（Weinstein 階段分布）──
     try:
         import stages_panel as _stg
