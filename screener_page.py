@@ -669,7 +669,8 @@ def build(snap=None):
     body.append(f"<style>{CSS}{_hide_css}</style>")
     th = "".join(f'<th title="{t}">{h}</th>' for h, t in heads)
 
-    rows = sorted(rows, key=lambda r: -(r.get("rs") if r.get("rs") is not None else -1))
+    # 預設按 EDGE（訊號數量）大至小，同分再按 RS
+    rows = sorted(rows, key=lambda r: (-len(r.get("tags") or []), -(r.get("rs") if r.get("rs") is not None else -1)))
     body.append('<div class="scr-wrap"><table class="scr-tbl num" data-colctl="1" data-ownscroll="1"><thead><tr>' + th + '</tr></thead><tbody>')
     for r in rows:
         perf = r.get("perf") or {}
