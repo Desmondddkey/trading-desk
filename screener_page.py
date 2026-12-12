@@ -239,7 +239,7 @@ JS = r"""
   function mountChart(box, sym){
     if(!window.TradingView) return;
     new window.TradingView.widget({
-      container_id: box.id, symbol: ((window.SCR_EXCH&&window.SCR_EXCH[sym])||'NASDAQ')+':'+sym, interval:'D', range:'1M', timezone:'America/New_York',
+      container_id: box.id, symbol: ((window.SCR_EXCH&&window.SCR_EXCH[sym])||'NASDAQ')+':'+sym, interval:'1D', range:'1M', timezone:'America/New_York',
       theme:'dark', style:'1', locale:'zh_Hant', toolbar_bg:'#131722', hide_side_toolbar:true,
       hide_top_toolbar:true, hide_legend:true, hide_symbol_header:true, hide_volume:false,
       withdateranges:false, allow_symbol_change:false, save_image:false, autosize:true,
