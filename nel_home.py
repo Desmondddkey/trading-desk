@@ -139,7 +139,9 @@ def _thrust_block(t):
             c = "#3ddc97" if v >= 0 else "#ff6b6b"
             parts.append(f'<rect x="{i*(w+1):.0f}" y="{16-h:.1f}" width="{w}" height="{h:.1f}" '
                          f'fill="{c}" opacity=".85"/>')
-        bars = (f'<svg width="{len(net)*(w+1):.0f}" height="16" style="display:block;margin:6px 0">'
+        W = len(net) * (w + 1)
+        bars = (f'<svg viewBox="0 0 {W:.0f} 16" preserveAspectRatio="none" '
+                f'style="display:block;width:100%;height:16px;margin:6px 0;overflow:hidden">'
                 f'{"".join(parts)}</svg>')
     return (f'<div class="nxt-block"><h3>20% 廣度（5 日）</h3>'
             + _hint("5 日升／跌 20% 家數。極端偏空 → 之後多數反彈；極端偏多 → 之後多數回調。")
@@ -156,6 +158,40 @@ def _thrust_block(t):
             f'<p class="nxt-note">資料 {t.get("asOf","—")}｜池 {t.get("pool","—")} 隻'
             f'（本地流動池，唔係全美股，只可同自己歷史比較）</p></div>')
 
+
+
+def _mmtw_block(t):
+    """MMTW 縮圖（Stockbee Market Monitor：5 日升 ≥25% 佔比），自建、可覆核。"""
+    m = (t or {}).get("mmtw") or {}
+    ser = m.get("series") or []
+    if not ser:
+        return ""
+    ma = m.get("ma_series") or []
+    W, H = 300, 46
+    mx = max(ser + [1])
+    step = W / max(1, len(ser))
+    bars = []
+    for i, v in enumerate(ser):
+        hh = max(0.8, (H - 6) * v / mx)
+        bars.append(f'<rect x="{i*step:.1f}" y="{H-hh:.1f}" width="{max(1.2, step*0.62):.1f}" '
+                    f'height="{hh:.1f}" fill="#38bdf8" opacity=".55"/>')
+    line = ""
+    if ma:
+        pts = " ".join(f"{i*step + step/2:.1f},{H - (H-6)*v/mx:.1f}" for i, v in enumerate(ma))
+        line = f'<polyline points="{pts}" fill="none" stroke="#f59e0b" stroke-width="1.4"/>'
+    cur = m.get("pct")
+    ma10 = m.get("ma10")
+    col = "#22c55e" if (cur is not None and ma10 is not None and cur >= ma10) else "#ef4444"
+    return (f'<div class="nxt-block"><h3>MMTW · 25% 動能廣度</h3>'
+            + _hint("Stockbee Market Monitor：5 日內升 ≥25% 嘅股票佔比。高＝動能廣；跌穿 10 日均線＝動能收縮。")
+            + f'<div style="display:flex;align-items:baseline;gap:10px;margin:0 0 2px">'
+              f'<span style="font-size:22px;font-weight:800;color:{col};font-variant-numeric:tabular-nums">'
+              f'{cur:.2f}%</span>'
+              f'<span style="font-size:10.5px;opacity:.65">10MA {ma10:.2f}%</span></div>'
+            + f'<svg viewBox="0 0 {W} {H}" preserveAspectRatio="none" style="display:block;width:100%;'
+              f'height:46px;margin:4px 0 2px;overflow:hidden">{line}{"".join(bars)}</svg>'
+            + f'<p class="nxt-note">自建：本地池 {t.get("pool","—")} 隻 · {t.get("asOf","")} · '
+              f'唔可以同 Stockbee 全美股數字直接比較</p></div>')
 
 def _spark(vals, pos4=""):
     """Jeff Sun 風格 13 週 mini bars：最後一根藍色。"""
@@ -377,6 +413,7 @@ def build():
     P.append(_cr_block(cr))
     P.append(_hw_block(hw))
     P.append(_thrust_block(th20))
+    P.append(_mmtw_block(th20))
     P.append('<div class="nxt-block"><h3>主尺 · 廣度</h3>'
              + _hint("ADL 同新高新低淨值同時 > 0 = 健康；一正一負 = 背離，減注。"))
     for k, v in [("Regime／Posture",

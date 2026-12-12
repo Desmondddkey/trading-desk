@@ -67,6 +67,12 @@ def main():
     else:
         sig, note = "中性", "兩邊都唔極端；跟隨趨勢與個股設置"
 
+    # MMTW（Stockbee Market Monitor）：5 日內升 ≥25% 嘅股票佔比（%），配 10 日均線
+    pct25 = (pct5 >= 0.25).mean(axis=1) * 100
+    pct25 = pct25.reindex(df.index).dropna()
+    df["mmtw"] = pct25
+    df["mmtw_ma"] = df["mmtw"].rolling(10, min_periods=5).mean()
+
     tail = df.tail(120)
     payload = {
         "asOf": str(df.index[-1])[:10],
@@ -79,6 +85,12 @@ def main():
             "up_pctile": up_pct, "dn_pctile": dn_pct,
         },
         "signal": sig, "note": note,
+        "mmtw": {
+            "pct": round(float(df["mmtw"].iloc[-1]), 2) if "mmtw" in df and df["mmtw"].notna().any() else None,
+            "ma10": round(float(df["mmtw_ma"].iloc[-1]), 2) if "mmtw_ma" in df and df["mmtw_ma"].notna().any() else None,
+            "series": [round(float(x), 2) for x in tail["mmtw"].fillna(0)] if "mmtw" in tail else [],
+            "ma_series": [round(float(x), 2) for x in tail["mmtw_ma"].fillna(0)] if "mmtw_ma" in tail else [],
+        },
         "series": {
             "dates": [str(x)[:10] for x in tail.index],
             "up": [int(x) for x in tail["up"]],
