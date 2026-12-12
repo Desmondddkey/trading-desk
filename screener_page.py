@@ -556,7 +556,7 @@ def build(snap=None):
         opts = "".join(f'<option value="{p}">{p}</option>' for p in items)
         return (f'<select id="{sid}" class="scr-sel"><option value="">{label} ▾</option>'
                 f'{opts}</select>')
-    pbtn = (_b("All", True) + _b("Weekly Scan")
+    pbtn = (_b("All", True) + _b("NELL 非延伸領導") + _b("Weekly Scan")
             + _sel("scrSelSetup", "Setup 類", SETUP)
             + _sel("scrSelRS", "RS Leader 類", RS_LEADER)
             + '<span style="display:none">' + "".join(_b(p) for p in SETUP + RS_LEADER) + '</span>')
