@@ -425,7 +425,7 @@ def build():
     #   bar 排最後才 sticky 貼住底部 nav 跟住 scroll 走。
     P.append('<section class="nxt-panel" id="panel-market">')
 
-    # ① 大市 — 指數卡、指數 vs 均線、MRI、成長週期
+    # ① 大市 —（最頂）紅黃綠燈 hero → 指數卡、指數 vs 均線、MRI、成長週期
     P.append(_sn.pane_open("m1", on=True))
     P.append(_ix.block())
 
