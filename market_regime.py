@@ -783,26 +783,6 @@ def build():
         f'　｜　as of {r.get("mmfi_asof") or "—"}</div>'
         '</div></div>')
 
-    # ★ TradingView 圖表（Desmond 要求保留）
-    parts.append(
-        '<div class="card" style="padding:0;overflow:hidden">'
-        '<div style="padding:10px 14px;background:rgba(128,128,128,.08);'
-        'display:flex;align-items:center;gap:10px;flex-wrap:wrap">'
-        '<b style="font-size:12.5px">TradingView</b>'
-        '<span style="font-size:11.5px;opacity:.6">SPY 日線</span>'
-        '<span style="margin-left:auto;font-size:11.5px">'
-        '<a href="https://www.tradingview.com/chart/h6bQ6ADj/" '
-        'target="_blank" rel="noopener noreferrer">↗ 你嘅私有 chart</a>'
-        '</span></div>'
-        '<iframe src="https://s.tradingview.com/widgetembed/?'
-        'symbol=AMEX%3ASPY&interval=D&hidesidetoolbar=1&symboledit=0&'
-        'saveimage=0&toolbarbg=rgba(0,0,0,0)&studies=[]&theme=dark&style=1&'
-        'timezone=America%2FNew_York&withdateranges=1&hide_side_toolbar=1&'
-        'allow_symbol_change=0&details=0&hotlist=0&calendar=0" '
-        'style="width:100%;height:460px;border:0;display:block" '
-        'allowfullscreen loading="lazy" '
-        'referrerpolicy="no-referrer-when-downgrade"></iframe></div>')
-
     return ("MARKET REGIME", "".join(parts))
 
     mri = r["mri"]
