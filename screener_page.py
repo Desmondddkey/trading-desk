@@ -31,6 +31,7 @@ CSS = """
 #themebtn2{position:fixed;left:58px;top:10px;z-index:9100;width:42px;height:42px;border-radius:10px;border:1px solid #2a3346;background:#0b1220ee;color:#e8eef8;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;padding:0}
 html[data-theme="light"] #themebtn2,html[data-theme="light"] #navtoggle{background:#ffffffee;border-color:#dbe2ec;color:#1a2433}
 @media(min-width:901px){#themebtn2{left:auto;right:18px}}
+.scr-mo{margin:0 0 10px;flex-basis:100%;width:100%;padding:8px 10px;border-left:2px solid #2a3346;background:rgba(148,163,184,.07);font-size:11px;line-height:1.55;color:#9fb0c6;border-radius:0 6px 6px 0}
 .scr-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;margin:12px 0 8px}
 .scr-f{display:flex;flex-direction:column;gap:2px}
 .scr-f label{font-size:10px;opacity:.55;letter-spacing:.03em;white-space:nowrap}
@@ -54,7 +55,7 @@ html[data-theme="light"] #themebtn2,html[data-theme="light"] #navtoggle{backgrou
 .scr-cchart .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 10px 0;flex-wrap:nowrap}
 .scr-cchart .hd .tk{font-size:18px;font-weight:800;letter-spacing:.2px;text-decoration:none;color:#eef2f8!important;white-space:nowrap}
 html[data-theme="light"] .scr-cchart .hd .tk{color:#eef2f8!important}
-.scr-cchart .hd .st{display:flex;gap:7px;font-size:10px;opacity:.92;font-variant-numeric:tabular-nums;flex-wrap:wrap;justify-content:flex-end;row-gap:2px;overflow:visible;color:#c9d3e0}
+.scr-cchart .hd .st{display:grid;grid-template-columns:repeat(3,auto);gap:1px 6px;justify-content:end;font-size:9px;opacity:.92;font-variant-numeric:tabular-nums;color:#c9d3e0}
 .scr-cchart .hd .st b{font-weight:700}
 .scr-cchart .hd .st b.up{color:#3fb950} .scr-cchart .hd .st b.dn{color:#f472b6}
 .scr-cchart .ind{padding:1px 10px 7px;font-size:10px;opacity:.55;font-weight:400;color:#9aa8bb}
@@ -121,7 +122,13 @@ JS = r"""
   var rows=[].slice.call(root.querySelectorAll('tbody tr'));
   var $=function(id){return document.getElementById(id)};
   var msg=$('scrCount');
-  var WS=window.WS||{}, wsOn=false, top2On=false;
+  var METHOD={
+    'NELL': '$30M average dollar volume and 350K average shares. Top 2% in 1M, 3M and 6M performance, combined without duplicates (union of the three lists, not the overlap).',
+    'OSB': '$30M average dollar volume and 350K average shares. Top 10% in trailing 1Y performance, then the weakest 25% over 3M.',
+    'Top D': 'Independent liquid universe; at least one 30% advance over 20 sessions in the past year. Ranked by power, smoothness, 10/20-day respect and upside participation versus RSP. Defaults: $250M average dollar volume, 1M shares and 5% ADR. Must beat RSP in at least 60% of positive RSP weeks, with at least 12 observations. Highest-ranked 25 matching stocks only.'
+  };
+  function mapName(p){ return p.indexOf('NELL')===0?'NELL':(p.indexOf('OSB')===0?'OSB':(p==='Top D'?'Top D':'')); }
+  var WS=window.WS||{}, wsOn=false, top2On=false, nelOn=false, osbOn=false, topdOn=false;
   function num(id,dflt){var v=parseFloat(($(id).value||'').trim());return isNaN(v)?dflt:v}
   function txt(id){return ($(id).value||'').trim().toLowerCase()}
   function apply(){
@@ -144,13 +151,20 @@ JS = r"""
       if(ok && dv!==null && (d.dvol==='' || parseFloat(d.dvol)<dv)) ok=false;
       if(ok && avw && d.avw!==avw) ok=false;
       if(ok && wsOn && !WS[d.t]) ok=false;
-      if(ok && top2On){
-        var T=window.SCR_TOP2||{};
-        var m1=parseFloat(d.m1), m3=parseFloat(d.m3), m6=parseFloat(d.m6);
-        if(T.m1!=null && (isNaN(m1)||m1<T.m1)) ok=false;
-        if(ok && T.m3!=null && (isNaN(m3)||m3<T.m3)) ok=false;
-        if(ok && T.m6!=null && (isNaN(m6)||m6<T.m6)) ok=false;
+      if(ok && (nelOn||osbOn)){
+        var P=(window.SCR_PCT||{})[d.t]||[0,0,0,0];
+        var adv=parseFloat(d.dvol)||0, px=parseFloat(d.c)||0;
+        var shM=px>0?adv/px:0;                       // 百萬股 = $M / 價
+        var base=adv>=30 && shM>=0.35;               // $30M ADV + 350K 股
+        if(nelOn){
+          // top 2% in 1M / 3M / 6M，三者 union（唔係交集）
+          if(!(base && (P[0]>=98 || P[1]>=98 || P[2]>=98))) ok=false;
+        } else if(osbOn){
+          // top 10% 1Y，然後 3M 最弱 25%
+          if(!(base && P[3]>=90 && P[1]<=25)) ok=false;
+        }
       }
+      if(ok && topdOn){ if(!(window.SCR_TOPD||{})[d.t]) ok=false; }
       r.style.display=ok?'':'none';
       if(ok) shown++;
     }
@@ -225,7 +239,7 @@ JS = r"""
   function mountChart(box, sym){
     if(!window.TradingView) return;
     new window.TradingView.widget({
-      container_id: box.id, symbol: ((window.SCR_EXCH&&window.SCR_EXCH[sym])||'NASDAQ')+':'+sym, interval:'D', range:'3M', timezone:'America/New_York',
+      container_id: box.id, symbol: ((window.SCR_EXCH&&window.SCR_EXCH[sym])||'NASDAQ')+':'+sym, interval:'D', range:'1M', timezone:'America/New_York',
       theme:'dark', style:'1', locale:'zh_Hant', toolbar_bg:'#131722', hide_side_toolbar:true,
       hide_top_toolbar:true, hide_legend:true, hide_symbol_header:true, hide_volume:false,
       withdateranges:false, allow_symbol_change:false, save_image:false, autosize:true,
@@ -325,7 +339,9 @@ JS = r"""
 
   var PRESETS={
     'All':       {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:''},
-    'NELL 非延伸領導': {fRs:'',fAtrx:'4',fTight:'',fD52:'',fDvol:'30',fTag:'',top2:1},
+    'NELL · Non-extended Liquid Leaders': {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'',nel:1},
+    'OSB · Oversold Bounce': {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'',osb:1},
+    'Top D': {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'',topd:1},
     'A+ Candidate': {fRs:'80',fAtrx:'4',fTight:'40',fD52:'-15',fDvol:'30',fTag:''},
     'Weekly Scan':{fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'',ws:1},
     'A+ Setup':  {fRs:'90',fAtrx:'4',fTight:'45',fD52:'-10',fDvol:'',fTag:''},
@@ -369,7 +385,10 @@ JS = r"""
       var p=PRESETS[b.dataset.p]||{};
       Object.keys(p).forEach(function(k){ var e=$(k); if(e) e.value=p[k]; });
       wsOn = !!p.ws;                     // 單選：只有 Weekly Scan 會開
-      top2On = !!p.top2;                 // 單選：NELL 用 top-2% 三重過濾
+      top2On = !!p.top2;
+      nelOn = !!p.nel; osbOn = !!p.osb; topdOn = !!p.topd;
+      var mo=document.getElementById('scrMethodo');
+      if(mo){ var MT=METHOD[mapName(b.dataset.p)]; mo.textContent = MT?('Methodology: '+MT):''; mo.hidden=!MT; }
       btns.forEach(function(x){x.classList.remove('on')});
       b.classList.add('on');
       apply();
@@ -562,10 +581,11 @@ def build(snap=None):
         opts = "".join(f'<option value="{p}">{p}</option>' for p in items)
         return (f'<select id="{sid}" class="scr-sel"><option value="">{label} ▾</option>'
                 f'{opts}</select>')
-    pbtn = (_b("All", True) + _b("NELL 非延伸領導") + _b("Weekly Scan")
+    pbtn = (_b("All", True) + _b("NELL · Non-extended Liquid Leaders") + _b("OSB · Oversold Bounce") + _b("Top D") + _b("Weekly Scan")
             + _sel("scrSelSetup", "Setup 類", SETUP)
             + _sel("scrSelRS", "RS Leader 類", RS_LEADER)
-            + '<span style="display:none">' + "".join(_b(p) for p in SETUP + RS_LEADER) + '</span>')
+            + '<span style="display:none">' + "".join(_b(p) for p in SETUP + RS_LEADER) + '</span>'
+            + '<p class="scr-mo" id="scrMethodo" hidden></p>')
     days = _hist_days()
     cur = (d.get("as_of") or "")[:10]
     dsel = ""
@@ -695,12 +715,21 @@ def build(snap=None):
             f'<td data-v="{(r.get("_avw") or {}).get("d_atr") if (r.get("_avw") or {}).get("d_atr") is not None else ""}">{_avw_cell(r.get("_avw"))}</td></tr>')
     body.append('</tbody></table></div>')
     try:
-        def _p98(key):
-            vals = sorted(v for v in ((_r.get("perf") or {}).get(key) for _r in rows)
-                          if isinstance(v, (int, float)))
-            return round(vals[int(len(vals) * 0.98)], 1) if len(vals) > 20 else None
-        body.append('<script>window.SCR_TOP2=' + json.dumps(
-            {"m1": _p98("1m"), "m3": _p98("3m"), "m6": _p98("6m")}) + ';</script>')
+        def _ranks(key):
+            pairs = sorted(((v, _r.get("t")) for _r in rows
+                            for v in [(_r.get("perf") or {}).get(key)] if isinstance(v, (int, float))))
+            n = len(pairs)
+            return {t: round(100.0 * (idx + 1) / n) for idx, (v, t) in enumerate(pairs)}
+        _r1, _r3, _r6, _r1y = _ranks("1m"), _ranks("3m"), _ranks("6m"), _ranks("1y")
+        _pcts = {t: [_r1.get(t, 0), _r3.get(t, 0), _r6.get(t, 0), _r1y.get(t, 0)] for t in _r1}
+        body.append('<script>window.SCR_PCT=' + json.dumps(_pcts) + ';</script>')
+        try:
+            _td = json.load(io.open(os.path.join(HERE, "data", "topd.json"), encoding="utf-8"))
+            _td = {t: v for t, v in _td.items() if v.get("ok")}
+            _td = dict(sorted(_td.items(), key=lambda kv: -kv[1].get("p20", 0))[:25])
+        except Exception:                                      # noqa: BLE001
+            _td = {}
+        body.append('<script>window.SCR_TOPD=' + json.dumps(_td) + ';</script>')
         _meta = {}
         for _r in rows:
             _p = _r.get("perf") or {}
@@ -730,7 +759,7 @@ def build(snap=None):
         '④ 訊號 tag：領導／新高／突破／回調／收縮／RS新高／HTF／沙灘球／IAIN6／Pocket。'
         'IAIN6（iain @ohiain 六工具）：收市 > 9EMA > 21EMA > 50MA、距52高 ≥−3%、ADR ≥3%、'
         '成交額 ≥$50M、RS ≥80、ATRX ≤10，而且近 3 日有 Pocket Pivot 或貼住 21EMA（±0.5 ATR）。'
-        '⑤ 日期下拉＝最近 6 個交易日，用同一條尺重算；📊 Stock Wall 會把現時篩選結果排成圖表牆（最多 60 隻）。'
+        '⑤ 日期下拉＝最近 6 個交易日，用同一條尺重算；📊 Charts 會把現時篩選結果排成圖表牆（最多 60 隻）。'
         '⑥ 744 隻嚟自 TV 掃描（成交額 ≥$30M、ADR ≥4%、無 Biotech），唔係全美股。'
         '</p>')
     body.append('</div>')

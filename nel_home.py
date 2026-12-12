@@ -657,7 +657,7 @@ def build():
 
     P.append('<div class="nxt-block"><h3>掃描工具</h3><div class="nxt-pills">'
              + "".join(f'<a class="nxt-pill" href="{h}">{n}</a>' for n, h in [
-                 ("Stock Screener", "screener.html"), ("Stock Wall", "screenwall.html"),
+                 ("Stock Screener", "screener.html"), ("Charts", "screenwall.html"),
                  ("Daily Scan", "dailyscan.html"), ("Setup Alert", "alerts.html"),
                  ("RS 新高", "rsnewhigh.html"), ("Tight Range", "tightscan.html"),
                  ("RS Pullback", "cm.html"), ("Weekly MM", "week.html"),
@@ -695,7 +695,7 @@ def build():
         P.append('<p class="nxt-note" style="margin:0">今日冇 A+ 候選。</p>')
     P.append('<p class="nxt-note"><a href="screener.html">Stock Screener（744 隻）</a>｜'
              '<a href="peg.html">PEG 清單</a>｜<a href="alerts.html">Setup Alert</a>｜'
-             '<a href="screenwall.html">Stock Wall</a></p></div>')
+             '<a href="screenwall.html">Charts</a></p></div>')
     try:
         import weekly_block as _wb
         P.append(_wb.block())
@@ -712,7 +712,7 @@ def build():
     # ── 工具 ──
     P.append('<section class="nxt-panel" id="panel-tools">')
     for g, items in [
-            ("選股", [("Stock Screener", "screener.html"), ("Stock Wall", "screenwall.html"),
+            ("選股", [("Stock Screener", "screener.html"), ("Charts", "screenwall.html"),
                       ("PEG 清單", "peg.html"), ("Setup Alert", "alerts.html"),
                       ("Daily Scan", "dailyscan.html"), ("RS 新高", "rsnewhigh.html"),
                       ("財報日曆", "earningscal.html")]),

@@ -194,7 +194,7 @@ def build():
     P.append(f'<div class="nx-head"><span class="nx-brand">MARKET CONSOLE</span>'
              f'<span class="nx-meta">{day}｜{br.get("_file", "—")}'
              f'｜screener {scr.get("as_of", "—")}</span></div>')
-    _tab_items = [("today", "今日"), ("market", "大市"), ("list", "名單"), ("tools", "工具")]
+    _tab_items = [("market", "大市"), ("today", "今日"), ("list", "名單"), ("tools", "工具")]
     _tab_html = []
     for _h, _n in _tab_items:
         _acl = ' class="on"' if _h == "today" else ""
@@ -329,7 +329,7 @@ def build():
 
     # ── 工具 ────────────────────────────────────────────
     P.append('<div id="tools" class="nx-sec"><h2>工具 <span>內頁入口</span></h2><div class="nx-grid">')
-    groups = [("選股", [("Stock Screener", "screener.html"), ("Stock Wall", "screenwall.html"),
+    groups = [("選股", [("Stock Screener", "screener.html"), ("Charts", "screenwall.html"),
                        ("PEG 清單", "peg.html"), ("Setup Alert", "alerts.html"),
                        ("Daily Scan", "dailyscan.html"), ("RS 新高", "rsnewhigh.html")]),
               ("大市", [("環境熱力圖", "regimeheat.html"), ("市場簡報", "index.html"),

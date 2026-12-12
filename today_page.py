@@ -229,7 +229,7 @@ def build():
              '距52高負數＝離高位幾遠。</p></div>')
 
     # ── 工具 ──────────────────────────────────────────────
-    links = [("選股", [("Stock Screener", "screener.html"), ("Stock Wall", "screenwall.html"),
+    links = [("選股", [("Stock Screener", "screener.html"), ("Charts", "screenwall.html"),
                        ("PEG 清單", "peg.html"), ("Setup Alert", "alerts.html"),
                        ("Daily Scan", "dailyscan.html"), ("RS 新高", "rsnewhigh.html")]),
              ("大市", [("環境熱力圖", "regimeheat.html"), ("市場簡報", "index.html"),

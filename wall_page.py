@@ -369,4 +369,4 @@ def build():
         '</div>',
         f"<script>{JS}</script>",
     ]
-    return ("Stock Wall", "".join(body))
+    return ("Charts", "".join(body))
