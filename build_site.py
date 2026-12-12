@@ -1157,12 +1157,9 @@ SIDEBAR_LINKS = [
     ("_link", None, "投降儀表", "feargauge.html"),
     ("_link", None, "Stage Analysis", "stage.html"),
 
-    # ★ 2026-10-24 Desmond：「加多個主題 放市場下面；RS板改名 RS THEME」
-    ("_grp", "主題"),
-    ("_link", None, "行業輪動", "sectorrot.html"),
-    ("_link", None, "行業輪動 v2", "sectorrot2.html"),
-    ("_link", None, "RS THEME", "rsboard.html"),
-    ("_link", None, "Sectors", "sectors.html"),
+    # ★ 2026-12-12 Desmond：「將呢 4 舊野放埋去主題子分頁」
+    #   行業輪動／行業輪動 v2／RS THEME／Sectors 已經搬去 FOCUS › Theme 嘅子分頁 bar，
+    #   側欄唔再重複（同一件事只出現一次，SOUL §8.26）。
 
     # ★ 2026-10-24 Jeff Sun 決策漏斗：環境→個股→計劃→觸發→風險→edge 庫
     #   原則：計劃先於觸發（pivot/stop/size 寫好先准 Alert）；只做 A+

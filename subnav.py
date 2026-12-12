@@ -31,10 +31,11 @@ CSS = """
   padding:6px 5px;border-radius:10px;border:1px solid rgba(148,163,184,.25)}
 .nx-sub::-webkit-scrollbar{display:none}
 html[data-theme="light"] .nx-sub{background:rgba(241,245,249,.94)}
-.nx-sub button{flex:0 0 auto;padding:4px 11px;font-size:12.5px;line-height:1.3;
+.nx-sub button,.nx-sub a{flex:0 0 auto;padding:4px 11px;font-size:12.5px;line-height:1.3;
   border-radius:8px;border:1px solid rgba(148,163,184,.35);background:transparent;
-  color:inherit;cursor:pointer;font-weight:700}
+  color:inherit;cursor:pointer;font-weight:700;text-decoration:none;white-space:nowrap}
 .nx-sub button.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.nx-sub a:after{content:" ↗";font-size:9.5px;opacity:.5;font-weight:400}
 .nx-pane{display:none}
 .nx-pane.on{display:block}
 """
@@ -84,10 +85,19 @@ def pane_open(key: str, on: bool = False) -> str:
 
 
 def bar(items, on=None) -> str:
-    """items = [(key, label), ...]；on = 預設選中 key（預設第一個）。"""
+    """items = [(key, label)] 或 [(key, label, href)]。
+
+    兩格 = 同一 panel 內嘅分頁（toggle pane）；三格 = **跳去另一頁**嘅連結
+    （唔會 toggle，帶 ↗ 記號）。on = 預設選中 key（預設第一個）。
+    """
     on = on or (items[0][0] if items else "")
-    btns = "".join(
-        f'<button type="button" data-sub="{k}"'
-        + (' class="on"' if k == on else "") + f">{lb}</button>"
-        for k, lb in items)
-    return f'<div class="nx-sub" role="tablist">{btns}</div>'
+    out = []
+    for it in items:
+        k, lb = it[0], it[1]
+        href = it[2] if len(it) > 2 else None
+        if href:
+            out.append(f'<a href="{href}">{lb}</a>')
+        else:
+            out.append(f'<button type="button" data-sub="{k}"'
+                       + (' class="on"' if k == on else "") + f">{lb}</button>")
+    return f'<div class="nx-sub" role="tablist">{"".join(out)}</div>'

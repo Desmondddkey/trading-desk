@@ -386,9 +386,15 @@ def panel_html() -> str:
     _mc_html = _mcp.html()
     import subnav as _sn
     # ★ 2026-12-12：bar 統一用 subnav（唯一實作）；「主題」改返做 Theme，跟返底部 nav。
+    # 2026-12-12 Desmond：「將呢 4 舊野放埋去主題子分頁」→ 側欄「主題」組收埋，
+    #   改為呢條 bar 上面嘅 4 粒連結 pill（三格 tuple = 跳頁，唔 toggle pane）。
     _tabs = _sn.bar([("th", "Theme"), ("ml", "Lead"), ("mc", "Cond"),
                      ("ra", "RS Alpha"), ("lm", "位置"), ("hl", "高低"),
-                     ("jsrs", "JS RS")], on="th")
+                     ("jsrs", "JS RS"),
+                     ("sectorrot", "行業輪動", "sectorrot.html"),
+                     ("sectorrot2", "行業輪動 v2", "sectorrot2.html"),
+                     ("rsboard", "RS THEME", "rsboard.html"),
+                     ("sectors", "Sectors", "sectors.html")], on="th")
     h = ['<section class="nxt-panel" id="panel-theme">',
          '<style>' + _mlp.CSS + _sn.CSS + '</style>',
          _sn.pane("ml", _ml_html),

@@ -76,6 +76,26 @@ class TestSubnav(unittest.TestCase):
         self.assertIn('("th", "Theme")', s, "第一粒 pill 要叫 Theme，跟返底部 nav")
         self.assertNotIn('data-ml="0"', s, "舊嘅位置對應機制應該已經移除")
 
+    def test_link_pill(self):
+        """三格 tuple = 跳頁連結（唔會 toggle），唔可以當 pane key。"""
+        h = subnav.bar([("a", "A"), ("x", "輪動", "sectorrot.html")])
+        self.assertIn('<a href="sectorrot.html">輪動</a>', h)
+        self.assertIn('data-sub="a" class="on"', h)
+        self.assertEqual(h.count("data-sub="), 1, "連結 pill 唔應該有 data-sub")
+
+    def test_theme_has_four_page_links(self):
+        """2026-12-12：行業輪動／行業輪動 v2／RS THEME／Sectors 搬入 Theme 子分頁 bar。"""
+        s = self._src("theme_stage_page.py")
+        for href in ("sectorrot.html", "sectorrot2.html", "rsboard.html", "sectors.html"):
+            self.assertIn(f'"{href}"', s, f"Theme bar 缺 {href}")
+        self.assertNotIn('("sectorrot", "行業輪動")', s)
+
+    def test_sidebar_theme_group_removed(self):
+        """同一件事只出現一次：側欄唔可以再重複嗰 4 個入口。"""
+        bs = self._src("build_site.py")
+        self.assertNotIn('("_link", None, "RS THEME", "rsboard.html")', bs)
+        self.assertNotIn('("_grp", "主題"),', bs)
+
     def test_no_second_toggle_implementation(self):
         """唔准喺個別頁面再寫第二個 toggle（同 sortable.js 同一原則）。"""
         for name in ("nel_home.py", "theme_stage_page.py"):
