@@ -80,6 +80,13 @@ html[data-theme="light"] .fl-tbl td.d.p{{color:#b91c1c}}
 html[data-theme="light"] .fl-t.w{{color:#b45309}}
 html[data-theme="light"] .fl-t.s{{color:#6d28d9}}
 html[data-theme="light"] .fl-t.c{{color:#0369a1}}
+.fl-t{{margin-left:3px}}
+@media(max-width:760px){{
+ .fl-tbl{{min-width:430px;font-size:10px}}
+ .fl-tbl th:nth-child(6),.fl-tbl td:nth-child(6),
+ .fl-tbl th:nth-child(7),.fl-tbl td:nth-child(7){{display:none}}
+ .fl-tbl th,.fl-tbl td{{padding:3px 4px}}
+}}
 </style>
 <div class="nxt-block fl-wrap"><h3>Flow · 機構資金 <span style="font-size:9.5px;opacity:.55">@mmonis 三步重建</span></h3>
 <div class="fl-sum">
