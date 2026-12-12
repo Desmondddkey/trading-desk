@@ -36,7 +36,7 @@ JS = r"""
 <script>
 (function(){
   var D=null, cur=null;
-  var COL={up:'#3b82f6',dn:'#ec4899',e10:'#3b82f6',e20:'#a78bfa',e50:'#94a3b8',rs:'#f5c542'};
+  var COL={up:'#3b82f6',dn:'#ec4899',e10:'#3b82f6',e20:'#3b82f6',e50:'#94a3b8',rs:'#f97316'};
   function $(id){return document.getElementById(id);}
   function fmt(v,d){return (v===null||v===undefined)?'—':Number(v).toFixed(d);}
 
@@ -160,7 +160,7 @@ def build():
   <div class="sv-chart" id="svChart"></div>
   <div class="sv-lg">
     <span><i style="background:#3b82f6"></i>EMA10</span>
-    <span><i style="background:#a78bfa"></i>EMA20</span>
+    <span><i style="background:#3b82f6"></i>EMA20</span>
     <span><i style="background:#94a3b8"></i>EMA50</span>
     <span style="opacity:.6">藍框 = Base（深度% · 週數）</span>
   </div>

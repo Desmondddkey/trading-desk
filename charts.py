@@ -151,8 +151,8 @@ def render_mini(ohlc, n=40, w=58, h=64, spy=None):
                        f'opacity="{op}"/>')
 
     _line(sma50, "#8ea0bf", 1, 0.28)
-    _line(e20, "#a78bfa", 1, 0.85)
-    _line(e10, "#f5c542", 1, 0.95)
+    _line(e20, "#3b82f6", 1, 0.85)
+    _line(e10, "#f97316", 1, 0.95)
     # K 線
     for i in range(len(f)):
         x = X(i)

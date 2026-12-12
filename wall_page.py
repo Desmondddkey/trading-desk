@@ -307,7 +307,7 @@ JS = r"""
         svg.push('<circle cx="'+X(i).toFixed(1)+'" cy="'+dotY+'" r="1.6" fill="#3b82f6"/>');
       }
     }
-    var COLS=['#f5c542','#a78bfa'];
+    var COLS=['#f97316','#3b82f6'];
     es.forEach(function(e,k){
       var d='', started=false;
       e.forEach(function(v,i){

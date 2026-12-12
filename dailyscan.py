@@ -92,7 +92,7 @@ def _mini_wall(sym, w=56, h=22):
     for i, c_ in enumerate(closes):
         ema = c_ if i == 0 else c_ * k + ema * (1 - k)
         pts.append(f"{1 + i * step + step/2:.1f},{Y(ema):.1f}")
-    parts.append('<polyline points="' + " ".join(pts) + '" fill="none" stroke="#f5c542" '
+    parts.append('<polyline points="' + " ".join(pts) + '" fill="none" stroke="#f97316" '
                  'stroke-width="1" opacity=".9"/>')
     return (f'<svg class="ds-mini" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
             f'aria-hidden="true">' + "".join(parts) + "</svg>")

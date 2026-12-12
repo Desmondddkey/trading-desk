@@ -128,7 +128,7 @@ JS = r"""
     'Top D': 'Independent liquid universe; at least one 30% advance over 20 sessions in the past year. Ranked by power, smoothness, 10/20-day respect and upside participation versus RSP. Defaults: $250M average dollar volume, 1M shares and 5% ADR. Must beat RSP in at least 60% of positive RSP weeks, with at least 12 observations. Highest-ranked 25 matching stocks only.'
   };
   function mapName(p){ return p.indexOf('NELL')===0?'NELL':(p.indexOf('OSB')===0?'OSB':(p==='Top D'?'Top D':'')); }
-  var WS=window.WS||{}, wsOn=false, top2On=false, nelOn=false, osbOn=false, topdOn=false;
+  var WS=window.WS||{}, wsOn=false, top2On=false, nelOn=false, osbOn=false, topdOn=false, a50On=false;
   function num(id,dflt){var v=parseFloat(($(id).value||'').trim());return isNaN(v)?dflt:v}
   function txt(id){return ($(id).value||'').trim().toLowerCase()}
   function apply(){
@@ -150,6 +150,7 @@ JS = r"""
       if(ok && d52!==null && (d.d52==='' || parseFloat(d.d52)<d52)) ok=false;
       if(ok && dv!==null && (d.dvol==='' || parseFloat(d.dvol)<dv)) ok=false;
       if(ok && avw && d.avw!==avw) ok=false;
+      if(ok && a50On && (d.atrx==='' || parseFloat(d.atrx)<=0)) ok=false;   // ALL = 只留 50MA 上（EXT>0）
       if(ok && wsOn && !WS[d.t]) ok=false;
       if(ok && (nelOn||osbOn)){
         var P=(window.SCR_PCT||{})[d.t]||[0,0,0,0];
@@ -170,6 +171,12 @@ JS = r"""
     }
     msg.textContent='顯示 '+shown+' / '+rows.length+' 隻';
     shares();
+  }
+  function sortByRS(){
+    var tb=document.querySelector('table.scr-tbl tbody'); if(!tb) return;
+    var trs=[].slice.call(tb.querySelectorAll('tr'));
+    trs.sort(function(a,b){ return (parseFloat(b.dataset.rs)||0)-(parseFloat(a.dataset.rs)||0); });
+    trs.forEach(function(tr){ tb.appendChild(tr); });
   }
   function shares(){
     var acct=parseFloat(($('fAcct').value||'30000'));
@@ -338,7 +345,7 @@ JS = r"""
   };
 
   var PRESETS={
-    'All':       {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:''},
+    'All':       {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'',a50:1},
     'NELL · Non-extended Liquid Leaders': {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'',nel:1},
     'OSB · Oversold Bounce': {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'',osb:1},
     'Top D': {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'',topd:1},
@@ -386,12 +393,13 @@ JS = r"""
       Object.keys(p).forEach(function(k){ var e=$(k); if(e) e.value=p[k]; });
       wsOn = !!p.ws;                     // 單選：只有 Weekly Scan 會開
       top2On = !!p.top2;
-      nelOn = !!p.nel; osbOn = !!p.osb; topdOn = !!p.topd;
+      nelOn = !!p.nel; osbOn = !!p.osb; topdOn = !!p.topd; a50On = !!p.a50;
       var mo=document.getElementById('scrMethodo');
       if(mo){ var MT=METHOD[mapName(b.dataset.p)]; mo.textContent = MT?('Methodology: '+MT):''; mo.hidden=!MT; }
       btns.forEach(function(x){x.classList.remove('on')});
       b.classList.add('on');
       apply();
+      if(a50On) sortByRS();               // ALL = 50MA 上、按 RS 排名
     });
   });
   $('scrReset').addEventListener('click',function(){
