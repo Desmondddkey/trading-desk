@@ -232,6 +232,8 @@ JS = r"""
                          'moving average exponential.ma.color':'#ffffff',
                          'moving average exponential.ma.linewidth':2,
                          'EMA.ma.color':'#ffffff','EMA.ma.linewidth':3,
+                         'MAExp.plot.color':'#ffffff','MAExp.plot.linewidth':3,
+                         'MAExp.ma.color':'#ffffff','MAExp.ma.linewidth':3,
                          'EMA.plot.color':'#ffffff','EMA.plot.linewidth':2,
                          'volume.volume.transparency':70},
       overrides:{'paneProperties.background':'#131722','paneProperties.backgroundType':'solid',
