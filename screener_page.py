@@ -210,7 +210,7 @@ JS = r"""
   function mountChart(box, sym){
     if(!window.TradingView) return;
     new window.TradingView.widget({
-      container_id: box.id, symbol: sym, interval:'D', timezone:'America/New_York',
+      container_id: box.id, symbol: ((window.SCR_EXCH&&window.SCR_EXCH[sym])||'NASDAQ')+':'+sym, interval:'D', timezone:'America/New_York',
       theme:'dark', style:'1', locale:'zh_Hant', toolbar_bg:'#0b1220', hide_side_toolbar:true,
       withdateranges:false, allow_symbol_change:false, save_image:false, hide_legend:true,
       studies:['MAExp@tv-basicstudies'], autosize:true,
@@ -656,6 +656,11 @@ def build(snap=None):
             f'<td class="scr-tags" data-n="{len(tags)}">{tg}</td>'
             f'<td data-v="{(r.get("_avw") or {}).get("d_atr") if (r.get("_avw") or {}).get("d_atr") is not None else ""}">{_avw_cell(r.get("_avw"))}</td></tr>')
     body.append('</tbody></table></div>')
+    try:
+        _ex = _load(os.path.join(HERE, "data", "exchanges.json"), {}) or {}
+        body.append('<script>window.SCR_EXCH=' + json.dumps(_ex) + ';</script>')
+    except Exception:                                          # noqa: BLE001
+        pass
     body.append('<div class="scr-charts" id="scrCharts" hidden></div>')
     body.append('<p class="scr-hint" id="scrChartNote" hidden></p>')
 
