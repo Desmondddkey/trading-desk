@@ -5,11 +5,11 @@
   {
    "ticker": "ATRC",
    "src": "FOCUS",
-   "ref": 60.07,
-   "stop": 58.27,
-   "trim2r": 63.67,
-   "atrx8": 83.04,
-   "e10": 58.9,
+   "ref": 59.67,
+   "stop": 57.88,
+   "trim2r": 63.25,
+   "atrx8": 83.71,
+   "e10": 58.83,
    "new": false,
    "score": 100
   }
