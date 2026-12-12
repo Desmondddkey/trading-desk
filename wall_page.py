@@ -52,6 +52,8 @@ CSS = """
 .wl-gsep{font-size:11px;opacity:.55;margin:0 4px 0 8px;align-self:center}
 .wl-sel{appearance:none;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.3);
   border-radius:6px;padding:3px 8px;font-size:11.5px;color:inherit;font-family:inherit}
+.wl-card.wl-focus{outline:2px solid #f97316;outline-offset:1px}
+.wl-pos{font-size:11px;font-weight:700;color:#f97316;margin:-4px 0 10px;min-height:14px}
 """
 
 JS = r"""
@@ -66,6 +68,7 @@ JS = r"""
   var PR={'All':{},'A+ Candidate':{rs:80,ax:4,tg:40,d52:-15},'A+ Setup':{rs:90,ax:4,tg:45,d52:-10},
     'M.E.T.A':{tag:'META'},
     '領導':{tag:'領導'},'新高':{tag:'新高'},'RS新高':{tag:'RS新高'},
+    'RS Before Price':{tag:'RS Before Price'},
     '近突破':{ax:4,d52:-2},'回調':{tag:'回調'},'收縮':{rs:70,tg:45,d52:-15},
     'Tight Range':{tg:60},'PEG':{tag:'PEG'},'YOYO Ball':{tag:'YOYO'},'JS Week':{tag:'JS Week'},
     'Launchpad':{tag:'Launchpad'},'Launchpad Reclaim':{tag:'Launchpad Reclaim'},
@@ -77,9 +80,13 @@ JS = r"""
     'Daily Gappers':{tag:'Daily Gappers'},'Daily Strength':{tag:'Daily Strength'},
     '6-Day Velocity':{tag:'6-Day Velocity'},'HVE Watchlist':{tag:'HVE Watchlist'},
     'HV Watchlist':{tag:'HV Watchlist'}};
-  var RS_LEADER=['領導','新高','RS新高','TSF Uptrend','Jona Momentum','TSF Liquid Leaders',
+  var RS_LEADER=['領導','新高','RS新高','RS Before Price','TSF Uptrend','Jona Momentum','TSF Liquid Leaders',
                  '52w High Breakout','Base Builder','High Tight Flag'];
   var cur=q.get('p')||'All'; if(cur==='全部') cur='All';
+  function go(k){
+    location.search='?p='+encodeURIComponent(k)
+      +(list.length?('&t='+encodeURIComponent(list.join(','))):'');
+  }
   function okp(o,k){
     var p=PR[k]||{};
     if(p.tag && (o.tags||[]).indexOf(p.tag)<0) return false;
@@ -89,6 +96,55 @@ JS = r"""
     if(p.d52!=null && !(o.d52!=null && o.d52>=p.d52)) return false;
     return true;
   }
+  // ── 鍵盤／滑動導覽（2026-12-12 Desmond）──────────────────────────
+  //   ← → ：上一個／下一個股票（手機向左／右滑一樣）
+  //   ↑ ↓ ：上一個／下一個 preset，只喺「當前組別」內轉（Setup 類 / RS Leader 類）
+  var _cards=[], _fi=-1;
+  var PR_SETUP=Object.keys(PR).filter(function(k){return k!=='All'&&RS_LEADER.indexOf(k)<0;});
+  function focusCard(i){
+    if(!_cards.length) return;
+    i=Math.max(0,Math.min(_cards.length-1,i));
+    if(_fi>=0&&_cards[_fi]) _cards[_fi].classList.remove('wl-focus');
+    _fi=i;
+    var el=_cards[i]; el.classList.add('wl-focus');
+    try{ el.scrollIntoView({block:'center',behavior:'smooth'}); }catch(_e){ el.scrollIntoView(); }
+    var p=document.getElementById('wlPos');
+    if(p) p.textContent=(i+1)+' / '+_cards.length+'　'+(el.dataset.tk||'');
+  }
+  function stepPreset(dir){
+    var inRS=RS_LEADER.indexOf(cur)>=0;
+    var arr=inRS?RS_LEADER:PR_SETUP;
+    var i=arr.indexOf(cur);
+    if(i<0) i=(dir>0?-1:0);
+    var nx=arr[(i+dir+arr.length)%arr.length];
+    if(nx) go(nx);                       // 換 preset 會 reload（同下拉選單一致）
+  }
+  document.addEventListener('keydown',function(e){
+    var tg=(e.target&&e.target.tagName)||'';
+    if(tg==='SELECT'||tg==='INPUT'||tg==='TEXTAREA') return;   // 下拉自己食箭頭
+    if(e.metaKey||e.ctrlKey||e.altKey) return;
+    if(e.key==='ArrowRight'){focusCard(_fi+1);e.preventDefault();}
+    else if(e.key==='ArrowLeft'){focusCard(_fi-1);e.preventDefault();}
+    else if(e.key==='ArrowDown'){stepPreset(1);e.preventDefault();}
+    else if(e.key==='ArrowUp'){stepPreset(-1);e.preventDefault();}
+    else if(e.key==='Enter'&&_fi>=0){
+      var a=_cards[_fi]&&_cards[_fi].querySelector('a.wl-tk');
+      if(a){e.preventDefault();a.click();}
+    }
+  });
+  var _tx=0,_ty=0,_touching=false;
+  document.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1) return;
+    _tx=e.touches[0].clientX; _ty=e.touches[0].clientY; _touching=true;
+  },{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(!_touching) return; _touching=false;
+    var t=e.changedTouches[0]; if(!t) return;
+    var dx=t.clientX-_tx, dy=t.clientY-_ty;
+    if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5) return;  // 豎向唔搶
+    focusCard(_fi+(dx<0?1:-1));
+  },{passive:true});
+
   var ver=q.get('v')||'';
   fetch('wall_series.json'+(ver?('?v='+ver):''),{cache:'no-store'})
    .then(function(r){return r.json()})
@@ -100,10 +156,6 @@ JS = r"""
      var bar=document.getElementById('wlP');
      if(bar && !bar.dataset.done){
        bar.dataset.done='1';
-       function go(k){
-         location.search='?p='+encodeURIComponent(k)
-           +(list.length?('&t='+encodeURIComponent(list.join(','))):'');
-       }
        var all=document.createElement('button');
        all.className='wl-p'+(cur==='All'?' on':''); all.textContent='All';
        all.onclick=function(){go('All');}; bar.appendChild(all);
@@ -155,6 +207,9 @@ JS = r"""
      });
      grid.innerHTML=out.join('');
      head.textContent=cur+'：'+keep.length+' 隻（A+ '+nAPlus+'）｜按 A+ → A → B → C 排｜圖表截至 '+(d.as_of||'—');
+     _cards=[].slice.call(grid.querySelectorAll('.wl-card')); _fi=-1;
+     var _p=document.getElementById('wlPos');
+     if(_p) _p.textContent='← → 上一隻／下一隻｜↑ ↓ 換 preset｜滑動同效';
    })
    .catch(function(e){
      grid.innerHTML='<div class="wl-empty">圖表包讀唔到（wall_series.json）：'+e+'</div>';
@@ -273,7 +328,7 @@ JS = r"""
       var badge=(g<=1)?('<span class="wl-grade wl-g'+g+'">'+gname+'</span>'):'';
       var extv=n(o.ax,2);
       var extcls=(o.ax!==null&&o.ax!==undefined&&o.ax>4)?'wl-hot':'wl-ok';
-      return '<div class="wl-card'+(g===0?' aplus':'')+'">'
+      return '<div class="wl-card'+(g===0?' aplus':'')+'" data-tk="'+tk+'">'
       +'<div class="wl-h"><a class="wl-tk" href="https://www.tradingview.com/chart/?symbol='+tk+'" target="_blank" rel="noopener">'+tk+'</a>'
       +badge
       +(function(){
@@ -309,6 +364,7 @@ def build():
         '&gt;4 紅＝過熱</span>'
         '<a class="wl-back" href="screener.html">← 返 Scan</a></div>',
         '<div class="wl-presets" id="wlP"></div>',
+        '<div class="wl-pos" id="wlPos"></div>',
         '<div class="wl-grid" id="wlGrid"></div>',
         '</div>',
         f"<script>{JS}</script>",

@@ -1,3 +1,4 @@
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
   yfinance 下載 47 隻 OHLC…
   下載完成：47 隻，最後 2026-12-11
   yfinance 下載 1 隻 OHLC…
@@ -23,18 +24,18 @@
 ✓ thinkinr.html (107 KB)
 ✓ datahealth.html（即時 8／過期 2／缺失 1）
 ✓ alerts.html (835 筆)
-✓ logbook.html (235 條)
+✓ logbook.html (236 條)
 ✓ regime_mri.html (14 KB)
-✓ nel.html (786 KB)
+✓ nel.html (744 KB)
 ✓ today.html (7 KB)
 ✓ cmplaybook.html (2 KB)
-✓ movers.html (26 KB)
+✓ movers.html (25 KB)
 ✓ rsnewhigh.html (61 KB)
 ✓ regimeheat.html (4 KB)
-✓ screener.html (582 KB)
+✓ screener.html (584 KB)
 ✓ stock_bars.json (769 KB)
-✓ wall_series.json (774 KB)
-✓ screenwall.html (14 KB)
+✓ wall_series.json (775 KB)
+✓ screenwall.html (17 KB)
   yfinance 下載 86 隻 OHLC…
   下載完成：86 隻，最後 2026-12-11
   yfinance 下載 1 隻 OHLC…
@@ -60,7 +61,7 @@
   yfinance 下載 1 隻 OHLC…
   下載完成：1 隻，最後 2026-12-11
 ✓ dailyscan_2026-12-07.html (749 KB)
-✓ rsscan.html (115 KB)
+✓ rsscan.html (116 KB)
 ✓ rsscan 快照頁 10 個
 ✓ beachball.html (36 KB)
 ✓ feargauge.html (3 KB)
@@ -85,7 +86,7 @@
 ✓ cycle.html（成長週期 v2，23 KB）
 ✓ topwatch.html (4 KB)
 ✓ margin.html (33 KB)
-✓ skills.html (876 KB)
+✓ skills.html (881 KB)
 ✓ lukplaybook.html (35 KB)
 ✓ htf.html (69 KB)
 ✓ stage.html (22 KB)
@@ -121,9 +122,9 @@
 ✓ thinkinr.html (140 KB)
 ✓ datahealth.html (27 KB)
 ✓ alerts.html (188 KB)
-✓ logbook.html (271 KB)
+✓ logbook.html (272 KB)
 ✓ regime_mri.html (38 KB)
-✓ nel.html (821 KB)
+✓ nel.html (779 KB)
 ✓ today.html (29 KB)
 ✓ cmplaybook.html (26 KB)
 ✓ movers.html (50 KB)
@@ -133,14 +134,14 @@
 ✓ app.html (69 KB)
 ✓ setupedge.html (26 KB)
 ✓ regimeheat.html (26 KB)
-✓ screener.html (614 KB)
-✓ screener_2026-12-04.html (602 KB)
-✓ screener_2026-12-07.html (601 KB)
-✓ screener_2026-12-08.html (602 KB)
-✓ screener_2026-12-09.html (602 KB)
-✓ screener_2026-12-10.html (608 KB)
-✓ screener_2026-12-11.html (607 KB)
-✓ screenwall.html (37 KB)
+✓ screener.html (615 KB)
+✓ screener_2026-12-04.html (605 KB)
+✓ screener_2026-12-07.html (603 KB)
+✓ screener_2026-12-08.html (604 KB)
+✓ screener_2026-12-09.html (603 KB)
+✓ screener_2026-12-10.html (609 KB)
+✓ screener_2026-12-11.html (609 KB)
+✓ screenwall.html (40 KB)
 ✓ dailyscan.html (849 KB)
 ✓ dailyscan_2026-12-10.html (960 KB)
 ✓ dailyscan_2026-12-09.html (958 KB)
@@ -149,13 +150,13 @@
 ✓ rsscan.html (140 KB)
 ✓ rsscan_2026-11-30.html (130 KB)
 ✓ rsscan_2026-12-01.html (130 KB)
-✓ rsscan_2026-12-02.html (147 KB)
-✓ rsscan_2026-12-03.html (146 KB)
+✓ rsscan_2026-12-02.html (148 KB)
+✓ rsscan_2026-12-03.html (147 KB)
 ✓ rsscan_2026-12-04.html (168 KB)
 ✓ rsscan_2026-12-07.html (154 KB)
-✓ rsscan_2026-12-08.html (176 KB)
+✓ rsscan_2026-12-08.html (177 KB)
 ✓ rsscan_2026-12-09.html (175 KB)
-✓ rsscan_2026-12-10.html (184 KB)
+✓ rsscan_2026-12-10.html (185 KB)
 ✓ rsscan_2026-12-11.html (140 KB)
 ✓ beachball.html (59 KB)
 ✓ feargauge.html (25 KB)
@@ -185,7 +186,7 @@
 ✓ regime.html (27 KB)
 ✓ topwatch.html (26 KB)
 ✓ margin.html (55 KB)
-✓ skills.html (958 KB)
+✓ skills.html (963 KB)
 ✓ lukplaybook.html (68 KB)
 ✓ htf.html (93 KB)
 ✓ stage.html (45 KB)
@@ -193,4 +194,5 @@
 ✓ putcall.html (211 KB)
 ✓ ntmflow.html (32 KB)
 ✓ index.html（→ nel.html）
-✓ version.json  2026-12-12 18:14
+✓ version.json  2026-12-12 18:39
+rc=0

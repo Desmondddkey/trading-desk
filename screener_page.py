@@ -222,6 +222,7 @@ JS = r"""
     'HV Watchlist': {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'HV Watchlist'},
     '新高':      {fRs:'',fAtrx:'',fTight:'',fD52:'-1',fDvol:'',fTag:'新高'},
     'RS新高':    {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'RS新高'},
+    'RS Before Price': {fRs:'',fAtrx:'',fTight:'',fD52:'',fDvol:'',fTag:'RS Before Price'},
     'iain 6':    {fRs:'80',fAtrx:'10',fTight:'',fD52:'-3',fDvol:'50',fTag:'IAIN6'},
     'AVWAP52 重疊': {fRs:'80',fAtrx:'6',fTight:'',fD52:'-12',fDvol:'30',fTag:'',fAvw:'重疊'}
   };
@@ -345,7 +346,7 @@ def _avw_cell(a):
     return f'<span style="color:{c};font-weight:700">{st} {d:+.2f}</span>'
 
 
-TAGCLS = {"領導": "g", "新高": "g", "RS新高": "b", "突破": "b",
+TAGCLS = {"領導": "g", "新高": "g", "RS新高": "b", "RS Before Price": "b", "突破": "b",
           "回調": "o", "收縮": "o", "HTF": "b", "沙灘球": "o",
           "IAIN6": "g", "Pocket": "b"}
 
@@ -414,8 +415,8 @@ def build(snap=None):
         f'｜掃描 {str(d.get("scan_generated") or "")[:10] or "—"}'
         f'｜RS = 本池百分位（基準 SPY）</span></div>')
 
-    presets = ["All", "Weekly Scan", "A+ Candidate", "A+ Setup", "M.E.T.A", "AVWAP52 重疊", "iain 6", "領導", "近突破", "回調", "收縮", "Tight Range", "PEG", "YOYO Ball", "JS Week"] + ['Launchpad', 'Launchpad Reclaim', 'Launchpad Shakeout', 'TSF Uptrend', 'Jona Momentum', 'TSF Liquid Leaders', 'Liquid Leaders 21EMA', 'EMA21 Pullback', 'EMA8 Pullback', 'Base Builder', 'High Tight Flag', 'TSF Tightness', '52w High Breakout', 'Daily Gappers', 'Daily Strength', '6-Day Velocity', 'HVE Watchlist', 'HV Watchlist'] + ["新高", "RS新高"]
-    RS_LEADER = ["領導", "新高", "RS新高", "TSF Uptrend", "Jona Momentum",
+    presets = ["All", "Weekly Scan", "A+ Candidate", "A+ Setup", "M.E.T.A", "AVWAP52 重疊", "iain 6", "領導", "近突破", "回調", "收縮", "Tight Range", "PEG", "YOYO Ball", "JS Week"] + ['Launchpad', 'Launchpad Reclaim', 'Launchpad Shakeout', 'TSF Uptrend', 'Jona Momentum', 'TSF Liquid Leaders', 'Liquid Leaders 21EMA', 'EMA21 Pullback', 'EMA8 Pullback', 'Base Builder', 'High Tight Flag', 'TSF Tightness', '52w High Breakout', 'Daily Gappers', 'Daily Strength', '6-Day Velocity', 'HVE Watchlist', 'HV Watchlist'] + ["新高", "RS新高", "RS Before Price"]
+    RS_LEADER = ["領導", "新高", "RS新高", "RS Before Price", "TSF Uptrend", "Jona Momentum",
                  "TSF Liquid Leaders", "52w High Breakout", "Base Builder", "High Tight Flag"]
     SETUP = [p for p in presets if p not in RS_LEADER and p != "All"]
     _b = lambda p, on=False: (f'<button class="scr-btn{" on" if on else ""}"'

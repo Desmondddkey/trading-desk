@@ -18,6 +18,7 @@
     $PY -X utf8 -m unittest discover -s tests -p 'test_*.py'
 """
 import io
+import io
 import os
 import re
 import sys
@@ -116,8 +117,14 @@ class TestBuildProducesAllPages(unittest.TestCase):
         self.assertGreaterEqual(len(names), 10,
                                 f"docs/ 只有 {len(names)} 頁 —— 可能 build 中途爆")
         for f in names:
-            self.assertGreater(os.path.getsize(os.path.join(d, f)), 1000,
-                               f"{f} 太細（build 冇寫完）")
+            fp = os.path.join(d, f)
+            if os.path.getsize(fp) > 1000:
+                continue
+            # 689-byte redirect 存根（舊 bookmark 唔會 404）係刻意嘅，
+            # 唔係 build 中斷：有 meta refresh 就當合格。
+            txt = io.open(fp, encoding="utf-8", errors="replace").read()
+            self.assertIn('http-equiv="refresh"', txt,
+                          f"{f} 太細（build 冇寫完）")
 
 
 if __name__ == "__main__":

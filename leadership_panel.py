@@ -26,14 +26,7 @@ C_LEAD, C_MID, C_LAG = "#3b82f6", "#94a3b8", "#ec4899"
 MIN_N = 5
 
 CSS = """
-.ml-tabs{gap:2px;display:flex;gap:4px;margin:10px 0 0;overflow-x:auto;white-space:nowrap;
-  -webkit-overflow-scrolling:touch;scrollbar-width:none;
-  position:sticky;bottom:calc(60px + env(safe-area-inset-bottom));z-index:40;
-  background:rgba(148,163,184,.10);backdrop-filter:blur(10px);padding:6px 4px;border-radius:10px;
-  border:1px solid rgba(148,163,184,.25)}
-.ml-b{flex:0 0 auto;white-space:nowrap;padding:3px 6px;font-size:10px;border-radius:7px;border:1px solid rgba(148,163,184,.35);
-  background:transparent;color:inherit;font-size:12px;cursor:pointer}
-.ml-b.on{background:#2563eb;border-color:#2563eb;color:#fff}
+/* 子分頁 pill bar 已搬去 subnav.py（唯一實作，2026-12-12）；呢度唔再定義 .ml-tabs/.ml-b */
 .ml-sum{display:flex;gap:16px;font-size:12px;margin:0 0 12px;flex-wrap:wrap}
 .ml-sum b{font-size:15px;display:block}
 .ml-g{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;

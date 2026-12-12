@@ -8,7 +8,7 @@
   if(v){try{v=JSON.parse(v);}catch(e){}
     if(v==='dark'||v==='light')document.documentElement.setAttribute('data-theme',v);}
 }catch(e){}})();</script>
-<link rel="stylesheet" href="site.css?v=2026-12-12 18:22"><script src="sortable.js?v=2026-12-12 18:22"></script><script src="colctl.js?v=2026-12-12 18:22"></script>
+<link rel="stylesheet" href="site.css?v=2026-12-12 18:39"><script src="sortable.js?v=2026-12-12 18:39"></script><script src="colctl.js?v=2026-12-12 18:39"></script>
 <style>/* 圖表跟主題（每個頁面自帶，唔靠 site.css 順序） */
 .fig-dark{display:none}
 img.fig-light,img.fig-dark{max-width:100%;height:auto}
@@ -21,7 +21,7 @@ html[data-theme="dark"] .fig-light{display:none}
 /* ★ 自動更新：用返原來網址，頁面發現有新 build 就自己 reload 一次
    唔會迴圈：sessionStorage 記住已 reload 過嘅版本 */
 (function(){
-  var BV="2026-12-12 18:22";
+  var BV="2026-12-12 18:39";
   try{
     if(sessionStorage.getItem('hv')===BV) return;
   }catch(e){}
@@ -42,7 +42,7 @@ html[data-theme="dark"] .fig-light{display:none}
     .catch(function(){});
 })();
 </script>
-<button id="navtoggle" aria-label="選單" aria-expanded="false">☰</button><button id="themebtn2" aria-label="深淺色主題" title="深淺色">🌙</button><div id="navoverlay"></div><button id="sbtoggle" title="收合側欄">&lsaquo;</button><aside id="sb"><a class="brand" href="index.html">HI! Desmond<span class="bld">12-12 18:24</span></a><button id="themebtn">🌙 深色</button><a href="nel.html#list" data-pin="1"><span class="i"></span><span class="lbl">FOCUS</span></a><a href="process.html" data-pin="1"><span class="i"></span><span class="lbl">每日流程</span></a><a href="howto.html" data-pin="1"><span class="i"></span><span class="lbl">使用手冊</span></a><details class="gw"><summary class="grp">市場</summary><div class="gl"><a href="app.html"><span class="ab">Ap</span><span class="lbl">App</span></a><a href="setupedge.html"><span class="ab">Se</span><span class="lbl">Setup Edge</span></a><a href="regimeheat.html"><span class="ab">環境</span><span class="lbl">環境熱力圖</span></a><a href="briefing.html"><span class="ab">市場</span><span class="lbl">市場簡報</span></a><a href="mm.html"><span class="ab">Ma</span><span class="lbl">Market Monitor</span></a><a href="topwatch.html"><span class="ab">頂部</span><span class="lbl">頂部觀察</span></a><a href="qqqstruct.html"><span class="ab">QQ</span><span class="lbl">QQQ 雙結構</span></a><a href="mmmodel.html"><span class="ab">MM</span><span class="lbl">MM Model</span></a><a href="margin.html"><span class="ab">保證</span><span class="lbl">保證金債務</span></a><a href="putcall.html"><span class="ab">Pu</span><span class="lbl">Put/Call</span></a><a href="ntmflow.html"><span class="ab">期權</span><span class="lbl">期權資金流</span></a><a href="feargauge.html"><span class="ab">投降</span><span class="lbl">投降儀表</span></a><a href="stage.html"><span class="ab">St</span><span class="lbl">Stage Analysis</span></a></div></details><details class="gw"><summary class="grp">主題</summary><div class="gl"><a href="sectorrot.html"><span class="ab">行業</span><span class="lbl">行業輪動</span></a><a href="sectorrot2.html"><span class="ab">行業</span><span class="lbl">行業輪動 v2</span></a><a href="rsboard.html"><span class="ab">RS</span><span class="lbl">RS THEME</span></a><a href="sectors.html"><span class="ab">Se</span><span class="lbl">Sectors</span></a></div></details><details class="gw"><summary class="grp">選股</summary><div class="gl"><a href="screener.html"><span class="ab">Sc</span><span class="lbl">Scan</span></a><a href="stock.html"><span class="ab">St</span><span class="lbl">Stock View</span></a><a href="movers.html"><span class="ab">To</span><span class="lbl">Top Movers</span></a><a href="dailyscan.html"><span class="ab">Da</span><span class="lbl">Daily Scan</span></a><a href="alerts.html"><span class="ab">Se</span><span class="lbl">Setup Alert</span></a><a href="leaders.html"><span class="ab">RS</span><span class="lbl">RS Leader</span></a><a href="rsnewhigh.html"><span class="ab">RS</span><span class="lbl">RS 新高領先股</span></a><a href="rsbeforeprice.html"><span class="ab">RS</span><span class="lbl">RS Before Price</span></a><a href="cm.html"><span class="ab">RS</span><span class="lbl">RS Pullback</span></a><a href="week.html"><span class="ab">We</span><span class="lbl">Weekly MM</span></a><a href="rsscan.html"><span class="ab">RS</span><span class="lbl">RS Daily Scan</span></a><a href="fatpitch.html"><span class="ab">A+</span><span class="lbl">A+ 機會掃描（Jeff Sun）</span></a><a href="wave.html"><span class="ab">大市</span><span class="lbl">大市 → 行業 → 個股</span></a><a href="tightscan.html"><span class="ab">Ti</span><span class="lbl">Tight Range</span></a><a href="setups.html"><span class="ab">Th</span><span class="lbl">The Plan</span></a><a href="earningscal.html"><span class="ab">財報</span><span class="lbl">財報日曆</span></a><a href="yoyo_ball.html"><span class="ab">YO</span><span class="lbl">YOYO Ball</span></a><a href="regime.html"><span class="ab">Se</span><span class="lbl">Setup 矩陣</span></a></div></details><details class="gw"><summary class="grp">成績</summary><div class="gl"><a href="thinkinr.html"><span class="ab">Th</span><span class="lbl">Think in R</span></a><a href="backtest.html"><span class="ab">Ba</span><span class="lbl">Backtest</span></a><a href="audit.html"><span class="ab">系統</span><span class="lbl">系統審計</span></a><a href="edgeimprove.html"><span class="ab">Ed</span><span class="lbl">Edge Improving</span></a><a href="positioning.html"><span class="ab">Po</span><span class="lbl">Positioning</span></a><a href="review.html"><span class="ab">Re</span><span class="lbl">Review</span></a><a href="review2.html"><span class="ab">覆盤</span><span class="lbl">覆盤（R／期望值）</span></a><a href="calculator.html"><span class="ab">倉位</span><span class="lbl">倉位計算機</span></a></div></details><details class="gw"><summary class="grp">PLAYBOOK</summary><div class="gl"><details class="gw pinfold"><summary class="grp">1CM Playbook</summary><div class="gl"><a href="cmplaybook.html"><span class="ab">全文</span><span class="lbl">全文</span></a><a href="setupfactory.html"><span class="ab">Se</span><span class="lbl">Setup Factory</span></a></div></details><a href="m5080.html"><span class="ab">50</span><span class="lbl">50/80 規律</span></a><a href="lukplaybook.html"><span class="ab">Lu</span><span class="lbl">Luk 手冊</span></a><a href="qmb.html"><span class="ab">Qu</span><span class="lbl">Qullamaggie 手冊</span></a><a href="room.html"><span class="ab">系統</span><span class="lbl">系統房間</span></a><a href="https://jfsrev.substack.com/p/my-trading-tools-process-routine" target="_blank" rel="noopener" class="ext-link"><span class="lbl">Jeff Sun 工具/流程</span></a><a href="https://traderslab.gitbook.io/primetrading" target="_blank" rel="noopener" class="ext-link"><span class="lbl">PrimeTrading 手冊</span></a><a href="https://qullamaggie.net/" target="_blank" rel="noopener" class="ext-link"><span class="lbl">Qullamaggie</span></a><a href="https://qullamaggie.com/my-3-timeless-setups-that-have-made-me-tens-of-millions/" target="_blank" rel="noopener" class="ext-link"><span class="lbl">QM 3 個 setups</span></a><a href="https://qullamaggie.net/alex-desjardinss-method/" target="_blank" rel="noopener" class="ext-link"><span class="lbl">Alex Desjardins 方法</span></a><details class="gw pinfold"><summary class="grp">方法</summary><div class="gl"><a href="vantharp.html"><span class="ab">Va</span><span class="lbl">Van Tharp 五法</span></a><a href="optledger.html"><span class="ab">優化</span><span class="lbl">優化帳本</span></a></div></details><details class="gw pinfold"><summary class="grp">MODEL BOOK</summary><div class="gl"><a href="modelbook.html"><span class="ab">概覽</span><span class="lbl">概覽</span></a><a href="mb_top250.html"><span class="ab">To</span><span class="lbl">Top 250 US Gainers</span></a><a href="modelbook.html#cases"><span class="ab">量化</span><span class="lbl">量化案例庫</span></a></div></details></div></details><details class="gw"><summary class="grp">外部數據</summary><div class="gl"><a href="external.html"><span class="ab">外部</span><span class="lbl">外部數據源</span></a><a href="martinluk.html"><span class="ab">Ma</span><span class="lbl">Martin Luk</span></a><a href="levelup.html"><span class="ab">Ma</span><span class="lbl">Market Pulse</span></a><a href="awareness.html"><span class="ab">Si</span><span class="lbl">Situational</span></a></div></details><details class="gw"><summary class="grp">HERMES</summary><div class="gl"><a href="hermesdir.html"><span class="ab">He</span><span class="lbl">Hermes 目錄</span></a><a href="skills.html"><span class="ab">He</span><span class="lbl">Hermes 技能</span></a><a href="sysmap.html"><span class="ab">系統</span><span class="lbl">系統地圖</span></a><a href="datahealth.html"><span class="ab">DA</span><span class="lbl">DATABASE</span></a><a href="jobboard.html"><span class="ab">Jo</span><span class="lbl">Job 監控</span></a><a href="finish.html"><span class="ab">收工</span><span class="lbl">收工標準</span></a></div></details><div class="sbbtm"><a href="logbook.html" data-bottom="1"><span class="ab">LO</span><span class="lbl">LOG BOOK</span></a></div></aside>
+<button id="navtoggle" aria-label="選單" aria-expanded="false">☰</button><button id="themebtn2" aria-label="深淺色主題" title="深淺色">🌙</button><div id="navoverlay"></div><button id="sbtoggle" title="收合側欄">&lsaquo;</button><aside id="sb"><a class="brand" href="index.html">HI! Desmond<span class="bld">12-12 18:41</span></a><button id="themebtn">🌙 深色</button><a href="nel.html#list" data-pin="1"><span class="i"></span><span class="lbl">FOCUS</span></a><a href="process.html" data-pin="1"><span class="i"></span><span class="lbl">每日流程</span></a><a href="howto.html" data-pin="1"><span class="i"></span><span class="lbl">使用手冊</span></a><details class="gw"><summary class="grp">市場</summary><div class="gl"><a href="app.html"><span class="ab">Ap</span><span class="lbl">App</span></a><a href="setupedge.html"><span class="ab">Se</span><span class="lbl">Setup Edge</span></a><a href="regimeheat.html"><span class="ab">環境</span><span class="lbl">環境熱力圖</span></a><a href="briefing.html"><span class="ab">市場</span><span class="lbl">市場簡報</span></a><a href="mm.html"><span class="ab">Ma</span><span class="lbl">Market Monitor</span></a><a href="topwatch.html"><span class="ab">頂部</span><span class="lbl">頂部觀察</span></a><a href="qqqstruct.html"><span class="ab">QQ</span><span class="lbl">QQQ 雙結構</span></a><a href="mmmodel.html"><span class="ab">MM</span><span class="lbl">MM Model</span></a><a href="margin.html"><span class="ab">保證</span><span class="lbl">保證金債務</span></a><a href="putcall.html"><span class="ab">Pu</span><span class="lbl">Put/Call</span></a><a href="ntmflow.html"><span class="ab">期權</span><span class="lbl">期權資金流</span></a><a href="feargauge.html"><span class="ab">投降</span><span class="lbl">投降儀表</span></a><a href="stage.html"><span class="ab">St</span><span class="lbl">Stage Analysis</span></a></div></details><details class="gw"><summary class="grp">主題</summary><div class="gl"><a href="sectorrot.html"><span class="ab">行業</span><span class="lbl">行業輪動</span></a><a href="sectorrot2.html"><span class="ab">行業</span><span class="lbl">行業輪動 v2</span></a><a href="rsboard.html"><span class="ab">RS</span><span class="lbl">RS THEME</span></a><a href="sectors.html"><span class="ab">Se</span><span class="lbl">Sectors</span></a></div></details><details class="gw"><summary class="grp">選股</summary><div class="gl"><a href="screener.html"><span class="ab">Sc</span><span class="lbl">Scan</span></a><a href="stock.html"><span class="ab">St</span><span class="lbl">Stock View</span></a><a href="movers.html"><span class="ab">To</span><span class="lbl">Top Movers</span></a><a href="dailyscan.html"><span class="ab">Da</span><span class="lbl">Daily Scan</span></a><a href="alerts.html"><span class="ab">Se</span><span class="lbl">Setup Alert</span></a><a href="leaders.html"><span class="ab">RS</span><span class="lbl">RS Leader</span></a><a href="rsnewhigh.html"><span class="ab">RS</span><span class="lbl">RS 新高領先股</span></a><a href="rsbeforeprice.html"><span class="ab">RS</span><span class="lbl">RS Before Price</span></a><a href="cm.html"><span class="ab">RS</span><span class="lbl">RS Pullback</span></a><a href="week.html"><span class="ab">We</span><span class="lbl">Weekly MM</span></a><a href="rsscan.html"><span class="ab">RS</span><span class="lbl">RS Daily Scan</span></a><a href="fatpitch.html"><span class="ab">A+</span><span class="lbl">A+ 機會掃描（Jeff Sun）</span></a><a href="wave.html"><span class="ab">大市</span><span class="lbl">大市 → 行業 → 個股</span></a><a href="tightscan.html"><span class="ab">Ti</span><span class="lbl">Tight Range</span></a><a href="setups.html"><span class="ab">Th</span><span class="lbl">The Plan</span></a><a href="earningscal.html"><span class="ab">財報</span><span class="lbl">財報日曆</span></a><a href="yoyo_ball.html"><span class="ab">YO</span><span class="lbl">YOYO Ball</span></a><a href="regime.html"><span class="ab">Se</span><span class="lbl">Setup 矩陣</span></a></div></details><details class="gw"><summary class="grp">成績</summary><div class="gl"><a href="thinkinr.html"><span class="ab">Th</span><span class="lbl">Think in R</span></a><a href="backtest.html"><span class="ab">Ba</span><span class="lbl">Backtest</span></a><a href="audit.html"><span class="ab">系統</span><span class="lbl">系統審計</span></a><a href="edgeimprove.html"><span class="ab">Ed</span><span class="lbl">Edge Improving</span></a><a href="positioning.html"><span class="ab">Po</span><span class="lbl">Positioning</span></a><a href="review.html"><span class="ab">Re</span><span class="lbl">Review</span></a><a href="review2.html"><span class="ab">覆盤</span><span class="lbl">覆盤（R／期望值）</span></a><a href="calculator.html"><span class="ab">倉位</span><span class="lbl">倉位計算機</span></a></div></details><details class="gw"><summary class="grp">PLAYBOOK</summary><div class="gl"><details class="gw pinfold"><summary class="grp">1CM Playbook</summary><div class="gl"><a href="cmplaybook.html"><span class="ab">全文</span><span class="lbl">全文</span></a><a href="setupfactory.html"><span class="ab">Se</span><span class="lbl">Setup Factory</span></a></div></details><a href="m5080.html"><span class="ab">50</span><span class="lbl">50/80 規律</span></a><a href="lukplaybook.html"><span class="ab">Lu</span><span class="lbl">Luk 手冊</span></a><a href="qmb.html"><span class="ab">Qu</span><span class="lbl">Qullamaggie 手冊</span></a><a href="room.html"><span class="ab">系統</span><span class="lbl">系統房間</span></a><a href="https://jfsrev.substack.com/p/my-trading-tools-process-routine" target="_blank" rel="noopener" class="ext-link"><span class="lbl">Jeff Sun 工具/流程</span></a><a href="https://traderslab.gitbook.io/primetrading" target="_blank" rel="noopener" class="ext-link"><span class="lbl">PrimeTrading 手冊</span></a><a href="https://qullamaggie.net/" target="_blank" rel="noopener" class="ext-link"><span class="lbl">Qullamaggie</span></a><a href="https://qullamaggie.com/my-3-timeless-setups-that-have-made-me-tens-of-millions/" target="_blank" rel="noopener" class="ext-link"><span class="lbl">QM 3 個 setups</span></a><a href="https://qullamaggie.net/alex-desjardinss-method/" target="_blank" rel="noopener" class="ext-link"><span class="lbl">Alex Desjardins 方法</span></a><details class="gw pinfold"><summary class="grp">方法</summary><div class="gl"><a href="vantharp.html"><span class="ab">Va</span><span class="lbl">Van Tharp 五法</span></a><a href="optledger.html"><span class="ab">優化</span><span class="lbl">優化帳本</span></a></div></details><details class="gw pinfold"><summary class="grp">MODEL BOOK</summary><div class="gl"><a href="modelbook.html"><span class="ab">概覽</span><span class="lbl">概覽</span></a><a href="mb_top250.html"><span class="ab">To</span><span class="lbl">Top 250 US Gainers</span></a><a href="modelbook.html#cases"><span class="ab">量化</span><span class="lbl">量化案例庫</span></a></div></details></div></details><details class="gw"><summary class="grp">外部數據</summary><div class="gl"><a href="external.html"><span class="ab">外部</span><span class="lbl">外部數據源</span></a><a href="martinluk.html"><span class="ab">Ma</span><span class="lbl">Martin Luk</span></a><a href="levelup.html"><span class="ab">Ma</span><span class="lbl">Market Pulse</span></a><a href="awareness.html"><span class="ab">Si</span><span class="lbl">Situational</span></a></div></details><details class="gw"><summary class="grp">HERMES</summary><div class="gl"><a href="hermesdir.html"><span class="ab">He</span><span class="lbl">Hermes 目錄</span></a><a href="skills.html"><span class="ab">He</span><span class="lbl">Hermes 技能</span></a><a href="sysmap.html"><span class="ab">系統</span><span class="lbl">系統地圖</span></a><a href="datahealth.html"><span class="ab">DA</span><span class="lbl">DATABASE</span></a><a href="jobboard.html"><span class="ab">Jo</span><span class="lbl">Job 監控</span></a><a href="finish.html"><span class="ab">收工</span><span class="lbl">收工標準</span></a></div></details><div class="sbbtm"><a href="logbook.html" data-bottom="1"><span class="ab">LO</span><span class="lbl">LOG BOOK</span></a></div></aside>
 <div class="wrap">
 <style>
 .wl-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 10px}
@@ -85,7 +85,9 @@ html[data-theme="dark"] .fig-light{display:none}
 .wl-gsep{font-size:12.0px;opacity:.55;margin:0 4px 0 8px;align-self:center}
 .wl-sel{appearance:none;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.3);
   border-radius:6px;padding:3px 8px;font-size:12.0px;color:inherit;font-family:inherit}
-</style><div class="card" id="wlRoot"><div class="wl-top"><h2>STOCK WALL</h2><span class="wl-meta" id="wlMeta">載入中…</span><span class="wl-legend">EXT ≤4 綠＝未過熱（綠唔等於好，負數＝跌穿 50MA）／&gt;4 紅＝過熱</span><a class="wl-back" href="screener.html">← 返 Scan</a></div><div class="wl-presets" id="wlP"></div><div class="wl-grid" id="wlGrid"></div></div><script>
+.wl-card.wl-focus{outline:2px solid #f97316;outline-offset:1px}
+.wl-pos{font-size:12.0px;font-weight:700;color:#c2410c;margin:-4px 0 10px;min-height:14px}
+</style><div class="card" id="wlRoot"><div class="wl-top"><h2>STOCK WALL</h2><span class="wl-meta" id="wlMeta">載入中…</span><span class="wl-legend">EXT ≤4 綠＝未過熱（綠唔等於好，負數＝跌穿 50MA）／&gt;4 紅＝過熱</span><a class="wl-back" href="screener.html">← 返 Scan</a></div><div class="wl-presets" id="wlP"></div><div class="wl-pos" id="wlPos"></div><div class="wl-grid" id="wlGrid"></div></div><script>
 (function(){
   var q=new URLSearchParams(location.search);
   var list=(q.get('t')||'').split(',').map(function(s){return s.trim().toUpperCase()}).filter(Boolean);
@@ -97,6 +99,7 @@ html[data-theme="dark"] .fig-light{display:none}
   var PR={'All':{},'A+ Candidate':{rs:80,ax:4,tg:40,d52:-15},'A+ Setup':{rs:90,ax:4,tg:45,d52:-10},
     'M.E.T.A':{tag:'META'},
     '領導':{tag:'領導'},'新高':{tag:'新高'},'RS新高':{tag:'RS新高'},
+    'RS Before Price':{tag:'RS Before Price'},
     '近突破':{ax:4,d52:-2},'回調':{tag:'回調'},'收縮':{rs:70,tg:45,d52:-15},
     'Tight Range':{tg:60},'PEG':{tag:'PEG'},'YOYO Ball':{tag:'YOYO'},'JS Week':{tag:'JS Week'},
     'Launchpad':{tag:'Launchpad'},'Launchpad Reclaim':{tag:'Launchpad Reclaim'},
@@ -108,9 +111,13 @@ html[data-theme="dark"] .fig-light{display:none}
     'Daily Gappers':{tag:'Daily Gappers'},'Daily Strength':{tag:'Daily Strength'},
     '6-Day Velocity':{tag:'6-Day Velocity'},'HVE Watchlist':{tag:'HVE Watchlist'},
     'HV Watchlist':{tag:'HV Watchlist'}};
-  var RS_LEADER=['領導','新高','RS新高','TSF Uptrend','Jona Momentum','TSF Liquid Leaders',
+  var RS_LEADER=['領導','新高','RS新高','RS Before Price','TSF Uptrend','Jona Momentum','TSF Liquid Leaders',
                  '52w High Breakout','Base Builder','High Tight Flag'];
   var cur=q.get('p')||'All'; if(cur==='全部') cur='All';
+  function go(k){
+    location.search='?p='+encodeURIComponent(k)
+      +(list.length?('&t='+encodeURIComponent(list.join(','))):'');
+  }
   function okp(o,k){
     var p=PR[k]||{};
     if(p.tag && (o.tags||[]).indexOf(p.tag)<0) return false;
@@ -120,6 +127,55 @@ html[data-theme="dark"] .fig-light{display:none}
     if(p.d52!=null && !(o.d52!=null && o.d52>=p.d52)) return false;
     return true;
   }
+  // ── 鍵盤／滑動導覽（2026-12-12 Desmond）
+  //   ← → ：上一個／下一個股票（手機向左／右滑一樣）
+  //   ↑ ↓ ：上一個／下一個 preset，只喺「當前組別」內轉（Setup 類 / RS Leader 類）
+  var _cards=[], _fi=-1;
+  var PR_SETUP=Object.keys(PR).filter(function(k){return k!=='All'&&RS_LEADER.indexOf(k)<0;});
+  function focusCard(i){
+    if(!_cards.length) return;
+    i=Math.max(0,Math.min(_cards.length-1,i));
+    if(_fi>=0&&_cards[_fi]) _cards[_fi].classList.remove('wl-focus');
+    _fi=i;
+    var el=_cards[i]; el.classList.add('wl-focus');
+    try{ el.scrollIntoView({block:'center',behavior:'smooth'}); }catch(_e){ el.scrollIntoView(); }
+    var p=document.getElementById('wlPos');
+    if(p) p.textContent=(i+1)+' / '+_cards.length+'　'+(el.dataset.tk||'');
+  }
+  function stepPreset(dir){
+    var inRS=RS_LEADER.indexOf(cur)>=0;
+    var arr=inRS?RS_LEADER:PR_SETUP;
+    var i=arr.indexOf(cur);
+    if(i<0) i=(dir>0?-1:0);
+    var nx=arr[(i+dir+arr.length)%arr.length];
+    if(nx) go(nx);                       // 換 preset 會 reload（同下拉選單一致）
+  }
+  document.addEventListener('keydown',function(e){
+    var tg=(e.target&&e.target.tagName)||'';
+    if(tg==='SELECT'||tg==='INPUT'||tg==='TEXTAREA') return;   // 下拉自己食箭頭
+    if(e.metaKey||e.ctrlKey||e.altKey) return;
+    if(e.key==='ArrowRight'){focusCard(_fi+1);e.preventDefault();}
+    else if(e.key==='ArrowLeft'){focusCard(_fi-1);e.preventDefault();}
+    else if(e.key==='ArrowDown'){stepPreset(1);e.preventDefault();}
+    else if(e.key==='ArrowUp'){stepPreset(-1);e.preventDefault();}
+    else if(e.key==='Enter'&&_fi>=0){
+      var a=_cards[_fi]&&_cards[_fi].querySelector('a.wl-tk');
+      if(a){e.preventDefault();a.click();}
+    }
+  });
+  var _tx=0,_ty=0,_touching=false;
+  document.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1) return;
+    _tx=e.touches[0].clientX; _ty=e.touches[0].clientY; _touching=true;
+  },{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(!_touching) return; _touching=false;
+    var t=e.changedTouches[0]; if(!t) return;
+    var dx=t.clientX-_tx, dy=t.clientY-_ty;
+    if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5) return;  // 豎向唔搶
+    focusCard(_fi+(dx<0?1:-1));
+  },{passive:true});
+
   var ver=q.get('v')||'';
   fetch('wall_series.json'+(ver?('?v='+ver):''),{cache:'no-store'})
    .then(function(r){return r.json()})
@@ -131,10 +187,6 @@ html[data-theme="dark"] .fig-light{display:none}
      var bar=document.getElementById('wlP');
      if(bar && !bar.dataset.done){
        bar.dataset.done='1';
-       function go(k){
-         location.search='?p='+encodeURIComponent(k)
-           +(list.length?('&t='+encodeURIComponent(list.join(','))):'');
-       }
        var all=document.createElement('button');
        all.className='wl-p'+(cur==='All'?' on':''); all.textContent='All';
        all.onclick=function(){go('All');}; bar.appendChild(all);
@@ -186,6 +238,9 @@ html[data-theme="dark"] .fig-light{display:none}
      });
      grid.innerHTML=out.join('');
      head.textContent=cur+'：'+keep.length+' 隻（A+ '+nAPlus+'）｜按 A+ → A → B → C 排｜圖表截至 '+(d.as_of||'—');
+     _cards=[].slice.call(grid.querySelectorAll('.wl-card')); _fi=-1;
+     var _p=document.getElementById('wlPos');
+     if(_p) _p.textContent='← → 上一隻／下一隻｜↑ ↓ 換 preset｜滑動同效';
    })
    .catch(function(e){
      grid.innerHTML='<div class="wl-empty">圖表包讀唔到（wall_series.json）：'+e+'</div>';
@@ -304,7 +359,7 @@ html[data-theme="dark"] .fig-light{display:none}
       var badge=(g<=1)?('<span class="wl-grade wl-g'+g+'">'+gname+'</span>'):'';
       var extv=n(o.ax,2);
       var extcls=(o.ax!==null&&o.ax!==undefined&&o.ax>4)?'wl-hot':'wl-ok';
-      return '<div class="wl-card'+(g===0?' aplus':'')+'">'
+      return '<div class="wl-card'+(g===0?' aplus':'')+'" data-tk="'+tk+'">'
       +'<div class="wl-h"><a class="wl-tk" href="https://www.tradingview.com/chart/?symbol='+tk+'" target="_blank" rel="noopener">'+tk+'</a>'
       +badge
       +(function(){
@@ -336,7 +391,7 @@ html[data-theme="dark"] .fig-light{display:none}
  ｜交易台 <code>trading-os-lab/dashboard.py</code>
 </footer>
 </div>
-<script>var D={"_generated":"2026-12-12 18:22"};
+<script>var D={"_generated":"2026-12-12 18:39"};
 function q(s,r){return (r||document).querySelector(s);}
 function qa(s,r){return Array.from((r||document).querySelectorAll(s));}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){

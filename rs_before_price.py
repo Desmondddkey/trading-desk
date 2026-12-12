@@ -89,38 +89,56 @@ def _close(df, t):
 from weekly_gate import w10_info, badge as _wg_badge  # noqa: E402
 
 
-def compute(df):
+def hit(px, bench, rs_n=RS_N, px_min=PX_MIN, px_max=PX_MAX):
+    """單隻股嘅 RS Before Price 判定 —— 唯一實作（2026-12-12 抽出）。
+
+    px    = 該股收市價 Series
+    bench = 基準（SPY）收市價 Series
+    命中 → dict(px, px_hi, px_off, lead, d_rs, d_px)；唔中 → None
+
+    判準（見檔頭）：① RS 創 rs_n 日新高 ② 價距 252 日高 px_min..px_max %
+    screener_extra 加 tag 時叫呢個函數，唔准自己再寫一套（EDGE-036）。
+    """
     import numpy as np
+    px = px.astype(float).dropna().reindex(bench.index).dropna()
+    if len(px) < 120:
+        return None
+    rs = (px / bench.reindex(px.index)).dropna()
+    if len(rs) < rs_n + 5:
+        return None
+
+    rs_now = float(rs.iloc[-1])
+    rs_max = float(rs.iloc[-rs_n:].max())
+    if rs_now < rs_max * 0.999:                 # RS 未創新高
+        return None
+
+    px_now = float(px.iloc[-1])
+    px_hi = float(px.iloc[-252:].max())
+    if not px_hi:
+        return None
+    px_off = (px_now / px_hi - 1) * 100
+    if not (px_min <= px_off <= px_max):        # 太殘 或 已破頂
+        return None
+
+    arr = rs.iloc[-rs_n:].values
+    d_rs = rs_n - 1 - int(np.argmax(arr))
+    parr = px.iloc[-252:].values
+    d_px = min(252, len(px)) - 1 - int(np.argmax(parr))
+    return {"px": px_now, "px_hi": px_hi, "px_off": px_off, "lead": -px_off,
+            "d_rs": d_rs, "d_px": d_px, "px_series": px}
+
+
+def compute(df):
     bench = _close(df, BENCH).astype(float)
     out = []
     for t in sorted({c[0] for c in df.columns}):
         if t == BENCH:
             continue
         try:
-            px = _close(df, t).astype(float).dropna().reindex(bench.index).dropna()
-            if len(px) < 120:
+            h = hit(_close(df, t), bench)
+            if not h:
                 continue
-            rs = (px / bench.reindex(px.index)).dropna()
-            if len(rs) < RS_N + 5:
-                continue
-
-            rs_now = float(rs.iloc[-1])
-            rs_max20 = float(rs.iloc[-RS_N:].max())
-            if rs_now < rs_max20 * 0.999:        # RS 未創 20 日新高
-                continue
-
-            px_now = float(px.iloc[-1])
-            px_hi = float(px.iloc[-252:].max())
-            if not px_hi:
-                continue
-            px_off = (px_now / px_hi - 1) * 100
-            if not (PX_MIN <= px_off <= PX_MAX):
-                continue
-
-            arr = rs.iloc[-RS_N:].values
-            d_rs = RS_N - 1 - int(np.argmax(arr))
-            parr = px.iloc[-252:].values
-            d_px = min(252, len(px)) - 1 - int(np.argmax(parr))
+            px, px_now, px_off = h["px_series"], h["px"], h["px_off"]
 
             vol = df[(t, "Volume")].astype(float).reindex(px.index).dropna()
             v10 = float(vol.iloc[-10:].mean()) if len(vol) >= 10 else 0
@@ -151,9 +169,9 @@ def compute(df):
 
 
             out.append({'_w10': _w10,
-                "t": t, "px": px_now, "px_off": px_off, "lead": -px_off,
-                "d_rs": d_rs, "d_px": d_px, "vr": vr, "adr": adr,
-                "lvl": lvl, "px_hi": px_hi,
+                "t": t, "px": px_now, "px_off": px_off, "lead": h["lead"],
+                "d_rs": h["d_rs"], "d_px": h["d_px"], "vr": vr, "adr": adr,
+                "lvl": lvl, "px_hi": h["px_hi"],
             })
         except Exception:                                    # noqa: BLE001
             continue

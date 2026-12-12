@@ -384,20 +384,20 @@ def panel_html() -> str:
     _ml_html = _mlp.html()
     import market_conditions_panel as _mcp
     _mc_html = _mcp.html()
-    _tabs = ('<div class="ml-tabs">'
-             '<button class="ml-b on" data-ml="0">主題</button>'
-             '<button class="ml-b" data-ml="1" title="Market Leadership">Lead</button>'
-             '<button class="ml-b" data-ml="2" title="Market Conditions">Cond</button>'
-             '<button class="ml-b" data-ml="3">RS Alpha</button><button class="ml-b" data-ml="4">位置</button><button class="ml-b" data-ml="5">高低</button><button class="ml-b" data-ml="6">JS RS</button></div>')
+    import subnav as _sn
+    # ★ 2026-12-12：bar 統一用 subnav（唯一實作）；「主題」改返做 Theme，跟返底部 nav。
+    _tabs = _sn.bar([("th", "Theme"), ("ml", "Lead"), ("mc", "Cond"),
+                     ("ra", "RS Alpha"), ("lm", "位置"), ("hl", "高低"),
+                     ("jsrs", "JS RS")], on="th")
     h = ['<section class="nxt-panel" id="panel-theme">',
-         '<style>' + _mlp.CSS + '</style>',
-         '<div id="mlPanel" style="display:none">' + _ml_html + '</div>',
-         '<div id="mcPanel" style="display:none">' + _mc_html + '</div>',
-         '<div id="raPanel" style="display:none">' + __import__("rs_alpha_panel").html() + '</div>',
-         '<div id="lmPanel" style="display:none">' + __import__("leaders_map_panel2").html_block() + '</div>',
-         '<div id="hlPanel" style="display:none">' + __import__("highlow_panel").html_block() + '</div>',
-         '<div id="jsrsPanel" style="display:none">' + __import__("jsrs_panel").html_block() + '</div>',
-         '<div id="thPanel">',
+         '<style>' + _mlp.CSS + _sn.CSS + '</style>',
+         _sn.pane("ml", _ml_html),
+         _sn.pane("mc", _mc_html),
+         _sn.pane("ra", __import__("rs_alpha_panel").html()),
+         _sn.pane("lm", __import__("leaders_map_panel2").html_block()),
+         _sn.pane("hl", __import__("highlow_panel").html_block()),
+         _sn.pane("jsrs", __import__("jsrs_panel").html_block()),
+         '<div class="nx-pane on" data-sub="th" id="thPanel">',
          perf_html(), head,
          f'<p class="nxt-note" style="margin:0 0 8px">{d.get("as_of", "—")}｜'
          f'覆蓋 {d.get("covered", "—")}/{d.get("universe", "—")} 隻'
@@ -431,16 +431,7 @@ def panel_html() -> str:
          '<br>呢個係按定義自建，唔係 Deepvue 原指標；我哋池係流動股 '
          f'{d.get("universe", "—")} 隻，唔可以同全美股家數直接比。</p></div>',
          '</div>',
-         '<script>document.addEventListener("click",function(e){'
-         'var b=e.target.closest?e.target.closest(".ml-b"):null; if(!b) return;'
-         'var k=b.dataset?b.dataset.ml:null; if(k===null||k===undefined) return;'
-         'var ids=["thPanel","mlPanel","mcPanel","raPanel","lmPanel","hlPanel","jsrsPanel"];'
-         'ids.forEach(function(id,i){var el=document.getElementById(id);'
-         'if(el) el.style.display=(String(i)===String(k))?"":"none";});'
-         'document.querySelectorAll(".ml-b").forEach(function(x){'
-         'x.classList.toggle("on",x===b);});'
-         'window.scrollTo({top:0,behavior:"smooth"});'
-         '});</script>',
+         _sn.SCRIPT,
          _tabs,
          '</section>']
     return "".join(h)

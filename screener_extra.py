@@ -308,6 +308,10 @@ def _tags(r, htf, bb):
         t.append("收縮")
     if r.get("rsline_newhi"):
         t.append("RS新高")
+    # ── 2026-12-12 Desmond：「Scan 加返 RS Before Price」──
+    #   判定唯一實作 = rs_before_price.hit()；main() 已逐隻計好寫落 r["rbp"]。
+    if r.get("rbp"):
+        t.append("RS Before Price")
     # ── 2026-12-05 Desmond：Inside Bar（今日高低都收窄喺昨日之內）──
     if r.get("ib"):
         t.append("IB")
@@ -448,6 +452,26 @@ def main():
     spy_c = spy["Close"] if spy is not None and "Close" in spy else None
     tickers = [r["t"] for r in rows if r.get("t")]
 
+    # ── RS Before Price（rs_before_price.hit = 唯一判定，唔准自己再寫一套）──
+    rbp = set()
+    _rbp = None
+    if spy_c is not None:
+        try:
+            import rs_before_price as _rbp
+        except Exception as _e:                                  # noqa: BLE001
+            _rbp = None
+            log(f"  ⚠ RS Before Price 判定載入失敗：{type(_e).__name__}")
+        if _rbp is not None:
+            for _t, _df in db.items():
+                if _t.startswith("_") or "Close" not in getattr(_df, "columns", []):
+                    continue
+                try:
+                    if _rbp.hit(_df["Close"], spy_c):
+                        rbp.add(_t)
+                except Exception:                                # noqa: BLE001
+                    continue
+        log(f"  RS Before Price {len(rbp)} 隻")
+
     names, msg = _names(tickers)
     log(f"  {msg}")
     htf, bb = _tag_src()
@@ -478,6 +502,7 @@ def main():
                                      and ll.iloc[-1] >= ll.iloc[-2] >= ll.iloc[-3]) else 0
             except (KeyError, IndexError, ValueError):
                 pass
+        r["rbp"] = 1 if r["t"] in rbp else 0
         r["yoyo"] = _yoyo(db.get(r["t"]))
         r["_tsf"] = _tsf.tags(db.get(r["t"]), r.get("dvol_m"))
         r["tags"] = _tags(r, htf, bb)
@@ -531,6 +556,11 @@ def main():
                    "sector": r.get("sector") or "", "industry": r.get("industry") or ""}
             row.update(o)
             row["_rsw"] = _rsw(sub, sc)
+            try:
+                row["rbp"] = 1 if (sc is not None and "Close" in sub
+                                   and _rbp is not None and _rbp.hit(sub["Close"], sc)) else 0
+            except Exception:                                    # noqa: BLE001
+                row["rbp"] = 0
             hrows.append(row)
         if not hrows:
             continue
