@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data", "breadth_env.json")
 
 CSS = """
-.env-wrap{margin:0 0 4px}
+.env-wrap{margin:0 0 4px;scroll-margin-top:70px}
 .env-vd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px}
 .env-vd b{font-size:20px;font-weight:800}
 .env-vd span{font-size:11px;opacity:.55}
@@ -51,8 +51,11 @@ def _tile(k, v, u="", cls="env-n"):
 def _pair(k, up, dn):
     tot = (up or 0) + (dn or 0)
     pct = (100.0 * (up or 0) / tot) if tot else 0
-    cls = "env-up" if pct >= 55 else ("env-dn" if pct <= 45 else "env-n")
-    return _tile(k, f"{up:,}", f"↓ {dn:,}　上升佔 {pct:.0f}%", cls)
+    return (f'<div class="env-m"><div class="k">{k}</div>'
+            f'<div class="v"><span class="env-up">{up:,}</span>'
+            f'<span style="opacity:.35;font-weight:600">/</span>'
+            f'<span class="env-dn">{dn:,}</span></div>'
+            f'<div class="u">升 / 跌　上升佔 {pct:.0f}%</div></div>')
 
 
 def _spark(rows):
