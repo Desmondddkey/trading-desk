@@ -27,6 +27,10 @@ CSS = """
 .scr-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 2px}
 .scr-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:.01em}
 .scr-meta{font-size:11px;opacity:.6}
+#navtoggle{position:fixed;left:12px;top:10px;z-index:9100;width:42px;height:42px;border-radius:10px;border:1px solid #2a3346;background:#0b1220ee;color:#e8eef8;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1}
+#themebtn2{position:fixed;left:58px;top:10px;z-index:9100;width:42px;height:42px;border-radius:10px;border:1px solid #2a3346;background:#0b1220ee;color:#e8eef8;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;padding:0}
+html[data-theme="light"] #themebtn2,html[data-theme="light"] #navtoggle{background:#ffffffee;border-color:#dbe2ec;color:#1a2433}
+@media(min-width:901px){#themebtn2{left:auto;right:18px}}
 .scr-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;margin:12px 0 8px}
 .scr-f{display:flex;flex-direction:column;gap:2px}
 .scr-f label{font-size:10px;opacity:.55;letter-spacing:.03em;white-space:nowrap}
