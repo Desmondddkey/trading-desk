@@ -427,6 +427,12 @@ def build():
 
     # ① 大市 —（最頂）紅黃綠燈 hero → 指數卡、指數 vs 均線、MRI、成長週期
     P.append(_sn.pane_open("m1", on=True))
+    P.append(_hero_html)
+    try:
+        import market_conditions_panel as _mcp
+        P.append('<div class="nxt-block">' + _mcp.html() + '</div>')
+    except Exception:                                          # noqa: BLE001
+        pass
     P.append(_ix.block())
 
     ix = ins.get("indices") or {}
@@ -667,7 +673,6 @@ def build():
 
     # ── 名單 ──
     P.append('<section class="nxt-panel on" id="panel-list">')
-    P.append(_hero_html)
     P.append('<div class="nxt-block"><h3>下一步</h3>'
              f'<p class="nxt-next">配額 {bud.get("quota", "—")}（{bud.get("regime", "—")}）'
              f'｜已用 {bud.get("used", "—")}｜剩 {bud.get("left", "—")}'

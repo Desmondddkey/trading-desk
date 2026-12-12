@@ -382,13 +382,11 @@ def panel_html() -> str:
 
     import leadership_panel as _mlp
     _ml_html = _mlp.html()
-    import market_conditions_panel as _mcp
-    _mc_html = _mcp.html()
     import subnav as _sn
     # ★ 2026-12-12：bar 統一用 subnav（唯一實作）；「主題」改返做 Theme，跟返底部 nav。
     # 2026-12-12 Desmond：「將呢 4 舊野放埋去主題子分頁」→ 側欄「主題」組收埋，
     #   改為呢條 bar 上面嘅 4 粒連結 pill（三格 tuple = 跳頁，唔 toggle pane）。
-    _tabs = _sn.bar([("th", "Theme"), ("ml", "Lead"), ("mc", "Cond"),
+    _tabs = _sn.bar([("th", "Theme"), ("ml", "Lead"),
                      ("ra", "RS Alpha"), ("lm", "位置"), ("hl", "高低"),
                      ("jsrs", "JS RS"),
                      ("sectorrot", "行業輪動", "sectorrot.html"),
@@ -398,7 +396,6 @@ def panel_html() -> str:
     h = ['<section class="nxt-panel" id="panel-theme">',
          '<style>' + _mlp.CSS + _sn.CSS + '</style>',
          _sn.pane("ml", _ml_html),
-         _sn.pane("mc", _mc_html),
          _sn.pane("ra", __import__("rs_alpha_panel").html()),
          _sn.pane("lm", __import__("leaders_map_panel2").html_block()),
          _sn.pane("hl", __import__("highlow_panel").html_block()),
