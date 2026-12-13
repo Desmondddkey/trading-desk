@@ -75,6 +75,7 @@ def _svg(d):
     p.append('<text x="%d" y="%d" fill="#54637a" font-size="6.8" text-anchor="end">'
              '← 21 日線下　距 21 日線（ATR）　線上 →</text>' % (W - MR, H - 5))
 
+    _placed = []
     for q in sorted(d["pts"], key=lambda r: (_sx(r["x"]), _sy(r["y"]))):
         cx, cy = _sx(q["x"]), _sy(q["y"])
         z = _z(q)
@@ -83,8 +84,11 @@ def _svg(d):
                  % (cx, cy, COL[z], z, q["t"], q["x"], q["y"],
                     q["rs"] if q["rs"] is not None else "—",
                     q["d52"] if q["d52"] is not None else "—"))
-        # 每個點都有代號 label（預設只顯示 action，揀分類時切換）
-        p.append('<text x="%.1f" y="%.1f" fill="#93a4ba" font-size="6" data-lab="%s">%s</text>'
+        # 每個點都有代號 label（預設只顯示 action，揀分類時切換）；重疊就跳過
+        if any(abs(cx - lx) < 15 and abs(cy - ly) < 5.5 and lz == z for lx, ly, lz in _placed):
+            continue
+        _placed.append((cx, cy, z))
+        p.append('<text x="%.1f" y="%.1f" fill="#a4b4c8" font-size="7.2" data-lab="%s">%s</text>'
                  % (cx + 3.5, cy - 3, z, html.escape(q["t"])))
     p.append("</svg>")
     return "".join(p)
