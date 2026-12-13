@@ -85,10 +85,10 @@ def _svg(d):
                     q["rs"] if q["rs"] is not None else "—",
                     q["d52"] if q["d52"] is not None else "—"))
         # 每個點都有代號 label（預設只顯示 action，揀分類時切換）；重疊就跳過
-        if any(abs(cx - lx) < 15 and abs(cy - ly) < 5.5 and lz == z for lx, ly, lz in _placed):
+        if any(abs(cx - lx) < 26 and abs(cy - ly) < 9 and lz == z for lx, ly, lz in _placed):
             continue
         _placed.append((cx, cy, z))
-        p.append('<text x="%.1f" y="%.1f" fill="#a4b4c8" font-size="7.2" data-lab="%s">%s</text>'
+        p.append('<text x="%.1f" y="%.1f" fill="#a4b4c8" font-size="11" data-lab="%s">%s</text>'
                  % (cx + 3.5, cy - 3, z, html.escape(q["t"])))
     p.append("</svg>")
     return "".join(p)
