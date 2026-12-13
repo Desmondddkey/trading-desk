@@ -1,13 +1,19 @@
-"""主題 › 位置圖 v2：照 DeepVue「Where each leader sits」版面重做。
+"""主題 › 位置圖 v3（DeepVue「Where each leader sits」版面）。
 
-軸（跟圖上字面）：
-  X = 價格相對「週線 21 日 band」的位置（ATR 單位，週線取樣）
-  Y = 週線延伸（價格相對週線 10EMA，ATR 單位）
-分區：可入場 X∈[0,1.5] ∧ Y∈[0,4]；離線 X<0；過熱 Y>4。
-自建定義（DeepVue 原指標未公開），頁面會標明。
+X = (收市 − EMA21) / ATR14；Y = (收市 − 週線 EMA10) / ATR14
+分類：Actionable（−0.5 ≤ X ≤ 1.5 ∧ 0 ≤ Y ≤ 4 ∧ RS ≥ 80）／On Strength／On Weakness／Not Yet（含過熱）
+
+v3（2026-12-13 Desmond）：
+  1. 預設只亮 Actionable（其餘淡化）
+  2. 日期 ‹ › 切換（讀 data/leaders_map_<date>.json 快照）
+  3. 分類次序 Actionable → On Strength → Not Yet → On Weakness（最右）
+  4. 揀任何分類時，嗰類嘅點會顯示代號
+  5. 刪走 band 中間重複嘅「THE 21-DAY BAND」
+自建定義，DeepVue 原指標未公開。
 """
 from __future__ import annotations
 
+import glob
 import html
 import io
 import json
@@ -15,9 +21,11 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data", "leaders_map.json")
+SNAPDIR = os.path.join(HERE, "data")
 
 COL = {"action": "#22c55e", "strength": "#38bdf8", "weak": "#ef4444", "notyet": "#64748b"}
-NAME = {"action": "ACTIONABLE", "strength": "ON STRENGTH", "weak": "ON WEAKNESS", "notyet": "NOT YET"}
+NAME = {"action": "ACTIONABLE", "strength": "ON STRENGTH", "notyet": "NOT YET", "weak": "ON WEAKNESS"}
+ORDER = ("action", "strength", "notyet", "weak")       # On Weakness 排最右
 ZMAP = {"action": "action", "strength": "strength", "weak": "weak", "hot": "notyet"}
 
 W, H = 660, 380
@@ -55,8 +63,7 @@ def _svg(d):
     p.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#22c55e" fill-opacity=".045" '
              'stroke="#22c55e" stroke-opacity=".38" stroke-dasharray="5 4"/>'
              % (bx, by, _sx(1.5) - bx, _sy(0) - by))
-    p.append('<text x="%.1f" y="%.1f" fill="#22c55e" font-size="7" text-anchor="middle" opacity=".75">'
-             'THE 21-DAY BAND</text>' % (bx + (_sx(1.5) - bx) / 2, by - 4))
+    # zone 標籤（band 中間唔再重複寫 THE 21-DAY BAND）
     p.append('<text x="%.1f" y="%d" fill="#54637a" font-size="6.6" text-anchor="middle">UNDER THE 21-DAY BAND</text>'
              % ((ML + bx) / 2, MT - 9))
     p.append('<text x="%.1f" y="%d" fill="#54637a" font-size="6.6" text-anchor="middle">IN THE 21-DAY BAND</text>'
@@ -68,7 +75,6 @@ def _svg(d):
     p.append('<text x="%d" y="%d" fill="#54637a" font-size="6.8" text-anchor="end">'
              '← 21 日線下　距 21 日線（ATR）　線上 →</text>' % (W - MR, H - 5))
 
-    placed = []
     for q in sorted(d["pts"], key=lambda r: (_sx(r["x"]), _sy(r["y"]))):
         cx, cy = _sx(q["x"]), _sy(q["y"])
         z = _z(q)
@@ -77,19 +83,14 @@ def _svg(d):
                  % (cx, cy, COL[z], z, q["t"], q["x"], q["y"],
                     q["rs"] if q["rs"] is not None else "—",
                     q["d52"] if q["d52"] is not None else "—"))
-        if z not in ("action", "weak"):
-            continue
-        if any(abs(cx - px) < 24 and abs(cy - py) < 7.5 for px, py in placed):
-            continue
-        placed.append((cx + 3.5, cy - 3))
-        p.append('<text x="%.1f" y="%.1f" fill="#93a4ba" font-size="6.2" data-lab="1">%s</text>'
-                 % (cx + 3.5, cy - 3, html.escape(q["t"])))
+        # 每個點都有代號 label（預設只顯示 action，揀分類時切換）
+        p.append('<text x="%.1f" y="%.1f" fill="#93a4ba" font-size="6" data-lab="%s">%s</text>'
+                 % (cx + 3.5, cy - 3, z, html.escape(q["t"])))
     p.append("</svg>")
     return "".join(p)
 
 
 def _cluster(d):
-    """按主題分組（同 DeepVue「Where they cluster」）：主題名 / set-up 數 / 進度條 / 成員代號＋RS。"""
     groups = {}
     for q in d["pts"]:
         th = q.get("theme") or q.get("sec") or "其他"
@@ -113,22 +114,54 @@ def _cluster(d):
     return "".join(out)
 
 
+def _snapshots():
+    """最近 15 個本地快照（由舊到新）。"""
+    out = []
+    for f in sorted(glob.glob(os.path.join(SNAPDIR, "leaders_map_2*.json")))[-15:]:
+        try:
+            d = json.load(io.open(f, encoding="utf-8"))
+            if d.get("pts"):
+                out.append(d)
+        except (OSError, ValueError):
+            continue
+    return out
+
+
 def html_block():
-    try:
-        d = json.load(io.open(DATA, encoding="utf-8"))
-    except Exception as e:                                       # noqa: BLE001
-        return f'<p class="lm-note">位置圖未載入：{type(e).__name__}</p>'
+    snaps = _snapshots()
+    if not snaps:
+        try:
+            snaps = [json.load(io.open(DATA, encoding="utf-8"))]
+        except Exception as e:                                   # noqa: BLE001
+            return f'<p class="lm-note">位置圖未載入：{type(e).__name__}</p>'
+    cur = snaps[-1]
     cnt = {"action": 0, "strength": 0, "weak": 0, "notyet": 0}
-    for q in d["pts"]:
+    for q in cur["pts"]:
         cnt[_z(q)] += 1
+
     chips = "".join(
         f'<button class="lm-chip" data-z="{k}"><i style="background:{COL[k]}"></i>'
-        f'{NAME[k]} <b>{cnt[k]}</b></button>' for k in ("action", "strength", "weak", "notyet"))
+        f'{NAME[k]} <b>{cnt[k]}</b></button>' for k in ORDER)
+
+    panes, dates = [], []
+    for i, d in enumerate(snaps):
+        dates.append(d.get("as_of", "—"))
+        panes.append(f'<div class="lm-pane" data-i="{i}" style="display:{"block" if i == len(snaps)-1 else "none"}">'
+                     f'<div class="lm2-sub">{d.get("as_of", "—")} · {d.get("n", 0)} 隻 · 自建定義（DeepVue 原指標未公開）'
+                     f'：X = 距 21 日 EMA、Y = 距週線 10EMA，全部 ATR 單位</div>'
+                     f'<div class="lm2-body"><div class="lm2-left" id="lm2c{i}">{_svg(d)}</div>'
+                     f'<div class="lm2-right"><div class="lm-rt">Where they cluster<br>'
+                     f'<span style="font-size:7px;opacity:.6">BY LEADERS IN THEME · SET UP / TOTAL</span></div>'
+                     f'{_cluster(d)}</div></div></div>')
+
     return f"""<style>
 .lm2{{margin-top:10px;background:#0a0e14;border:1px solid #1c2430;border-radius:10px;padding:10px;color:#dbe4ef}}
-.lm2-h{{display:flex;justify-content:space-between;align-items:baseline}}
+.lm2-h{{display:flex;justify-content:space-between;align-items:baseline;gap:8px}}
 .lm2-h b{{font-size:13px;font-weight:700}}
-.lm2-h span{{font-size:8.5px;color:#6b7b90;letter-spacing:.06em}}
+.lm2-nav{{display:flex;align-items:center;gap:6px;font-size:10px;color:#8fa1b6}}
+.lm2-nav button{{background:#101823;border:1px solid #1c2430;color:#c3cfdd;border-radius:5px;
+ padding:2px 7px;font-size:11px;cursor:pointer}}
+.lm2-nav button:disabled{{opacity:.3;cursor:default}}
 .lm2-sub{{font-size:9px;color:#6b7b90;margin:2px 0 7px}}
 .lm2-chips{{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}}
 .lm-chip{{display:inline-flex;align-items:center;gap:4px;background:#101823;border:1px solid #1c2430;
@@ -151,29 +184,16 @@ def html_block():
 .lm-tks .lm-tk{{white-space:nowrap;text-decoration:none}}
 .lm-tks a.lm-tk:hover{{text-decoration:underline}}
 html[data-theme="light"] .lm-tks .lm-tk{{filter:brightness(.55) saturate(1.15)}}
-.lm-cr{{display:block;margin:0 0 5px;font-size:8.5px;line-height:1.25}}
-.lm-cn{{color:#b9c6d6;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
-.lm-cc{{float:right;color:#5b6b80;font-variant-numeric:tabular-nums}}
-.lm-cb{{display:flex;height:3.5px;border-radius:2px;overflow:hidden;background:#141c27;margin-top:2px}}
-.lm-cb i{{background:#22c55e;display:block}}
-.lm-cb b{{background:#22303f;display:block}}
 .lm-note{{font-size:10px;opacity:.6}}
 html[data-theme="light"] .lm2{{background:#fff;border-color:#e3e8f0;color:#0f172a}}
-html[data-theme="light"] .lm2-h span{{color:#94a3b8}}
-html[data-theme="light"] .lm2-sub{{color:#64748b}}
+html[data-theme="light"] .lm2-sub,html[data-theme="light"] .lm-rt{{color:#64748b}}
 html[data-theme="light"] .lm-chip{{background:#f8fafc;border-color:#e3e8f0;color:#334155}}
 html[data-theme="light"] .lm-chip.on{{background:#eff6ff;border-color:#3b82f6}}
+html[data-theme="light"] .lm2-nav button{{background:#f8fafc;border-color:#e3e8f0;color:#334155}}
 html[data-theme="light"] .lm-svg .bg{{fill:#fff}}
 html[data-theme="light"] .lm-svg line{{stroke:#e8edf4}}
 html[data-theme="light"] .lm-svg text{{fill:#64748b}}
 html[data-theme="light"] .lm-svg text[data-lab]{{fill:#475569}}
-html[data-theme="light"] .lm-rt{{color:#64748b}}
-html[data-theme="light"] .lm-cn{{color:#1e293b}}
-html[data-theme="light"] .lm-cc{{color:#94a3b8}}
-html[data-theme="light"] .lm-cb{{background:#eef2f7}}
-html[data-theme="light"] .lm-cb b{{background:#dbe3ee}}
-html[data-theme="light"] .lm-tb{{background:#eef2f7}}
-html[data-theme="light"] .lm-tb u{{background:#dbe3ee}}
 html[data-theme="light"] .lm-tt{{color:#1e293b}}
 html[data-theme="light"] .lm-tt b{{color:#64748b}}
 @media(max-width:760px){{
@@ -183,30 +203,47 @@ html[data-theme="light"] .lm-tt b{{color:#64748b}}
 }}
 </style>
 <div class="lm2">
- <div class="lm2-h"><b>Where each leader sits</b><span>SET UP {cnt['action']}</span></div>
- <div class="lm2-sub">{d['as_of']} · {d['n']} 隻 · 自建定義（DeepVue 原指標未公開）：X = 週線取樣距 21 週線、Y = 距週線 10EMA，全部 ATR 單位</div>
- <div class="lm2-chips">{chips}</div>
- <div class="lm2-body">
-  <div class="lm2-left" id="lm2c">{_svg(d)}</div>
-  <div class="lm2-right"><div class="lm-rt">Where they cluster<br><span style="font-size:7px;opacity:.6">BY LEADERS IN THEME · SET UP / TOTAL</span></div>{_cluster(d)}</div>
+ <div class="lm2-h"><b>Where each leader sits</b>
+   <div class="lm2-nav"><button id="lmPrev" aria-label="前一日">‹</button>
+     <span id="lmDate">{dates[-1]}</span>
+     <button id="lmNext" aria-label="後一日">›</button></div>
  </div>
+ <div class="lm2-chips">{chips}</div>
+ {"".join(panes)}
 </div>
 <script>(function(){{
- var box=document.getElementById('lm2c'); if(!box) return;
+ var n={len(snaps)}, cur=n-1;
+ function pane(i){{ return document.querySelector('.lm-pane[data-i="'+i+'"]'); }}
+ function applyFilter(i, z){{
+   var box=pane(i); if(!box) return;
+   box.querySelectorAll('circle').forEach(function(c){{
+     c.style.opacity = (c.getAttribute('data-z')===z) ? 1 : 0.07;
+   }});
+   box.querySelectorAll('text[data-lab]').forEach(function(t){{
+     t.style.opacity = (t.getAttribute('data-lab')===z) ? 1 : 0;
+   }});
+ }}
+ function show(i){{
+   cur=Math.max(0,Math.min(n-1,i));
+   document.querySelectorAll('.lm-pane').forEach(function(p){{
+     p.style.display=(+p.dataset.i===cur)?'block':'none';
+   }});
+   document.getElementById('lmDate').textContent=document.querySelector('.lm-pane[data-i="'+cur+'"] .lm2-sub').textContent.split(' · ')[0];
+   document.getElementById('lmPrev').disabled=(cur===0);
+   document.getElementById('lmNext').disabled=(cur===n-1);
+   var on=document.querySelector('.lm-chip.on');
+   applyFilter(cur, on ? on.dataset.z : 'action');
+ }}
  document.querySelectorAll('.lm-chip').forEach(function(btn){{
    btn.addEventListener('click',function(){{
-     var on=btn.classList.contains('on');
      document.querySelectorAll('.lm-chip').forEach(function(b){{b.classList.remove('on');}});
-     if(on){{
-       box.querySelectorAll('circle').forEach(function(c){{c.style.opacity=1;}});
-       box.querySelectorAll('text[data-lab]').forEach(function(t){{t.style.opacity=1;}});
-       return;
-     }}
-     var z=btn.dataset.z; btn.classList.add('on');
-     box.querySelectorAll('circle').forEach(function(c){{
-       c.style.opacity=(c.getAttribute('data-z')===z)?1:0.07;
-     }});
-     box.querySelectorAll('text[data-lab]').forEach(function(t){{t.style.opacity=0.05;}});
+     btn.classList.add('on');
+     applyFilter(cur, btn.dataset.z);
    }});
  }});
+ document.getElementById('lmPrev').addEventListener('click',function(){{show(cur-1);}});
+ document.getElementById('lmNext').addEventListener('click',function(){{show(cur+1);}});
+ // 預設：Actionable
+ document.querySelector('.lm-chip[data-z="action"]').classList.add('on');
+ show(n-1);
 }})();</script>"""

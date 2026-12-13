@@ -54,8 +54,42 @@ def _wema(c, d, span=10):
     return e
 
 
+def _bars_from_pkl():
+    """由 data/screener_ohlc.pkl 造 bars（c/h/l/d/e21），補 stock_bars.json 停更。"""
+    import pickle
+    import pandas as pd
+    d = pickle.load(io.open(os.path.join(HERE, "data", "screener_ohlc.pkl"), "rb"))
+    out = {}
+    for t, df in d.items():
+        if df is None or len(df) < 120:
+            continue
+        df = df.dropna(subset=["Close"])
+        c = df["Close"]
+        e21 = c.ewm(span=21, adjust=False).mean()
+        out[t] = {"c": [round(float(v), 4) for v in c],
+                  "h": [round(float(v), 4) for v in df["High"]],
+                  "l": [round(float(v), 4) for v in df["Low"]],
+                  "d": [pd.Timestamp(i).strftime("%Y-%m-%d") for i in c.index],
+                  "e21": [round(float(v), 4) for v in e21]}
+    asof = max((v["d"][-1] for v in out.values()), default=None)
+    return {"as_of": asof, "tickers": out}
+
+
 def build():
-    bars = json.load(io.open(BARS, encoding="utf-8"))["tickers"]
+    _bdoc = json.load(io.open(BARS, encoding="utf-8")) if os.path.exists(BARS) else {}
+    bars = _bdoc.get("tickers") or {}
+    try:
+        import pickle
+        _pk = pickle.load(io.open(os.path.join(HERE, "data", "screener_ohlc.pkl"), "rb"))
+        _last = max((df.index[-1] for df in _pk.values() if df is not None and len(df)),
+                    default=None)
+        _new = _last.strftime("%Y-%m-%d") if _last is not None else None
+        if not bars or (_new and (_bdoc.get("as_of") or "") < _new):
+            _bdoc = _bars_from_pkl()
+            bars = _bdoc["tickers"]
+            print(f"↻ leaders_map 用 screener_ohlc.pkl 重建 bars（{_bdoc['as_of']}）")
+    except Exception as _e:                                      # noqa: BLE001
+        print(f"⚠ pkl 重建失敗：{type(_e).__name__}")
     sec, ind = {}, {}
     thr, ind2th = {}, {}
     try:
@@ -76,7 +110,10 @@ def build():
         pass
     rmap = locals().get("rmap") or {}
     pts, drop = [], 0
+    _from_pkl = len(bars) > 200          # pkl 全池 → 只留 RS≥80 領導（貼近 DeepVue 規模）
     for t, b in bars.items():
+        if _from_pkl and (rmap.get(t) or 0) < 80:
+            continue
         try:
             c, h, l, d = b["c"], b["h"], b["l"], b["d"]
             px = c[-1]
@@ -111,9 +148,12 @@ def build():
             drop += 1
     stats = {k: sum(1 for p in pts if p["z"] == k)
              for k in ("action", "strength", "weak", "hot")}
-    out = {"as_of": json.load(io.open(BARS, encoding="utf-8")).get("as_of"),
+    out = {"as_of": _bdoc.get("as_of"),
            "n": len(pts), "dropped": drop, "stats": stats, "pts": pts}
     io.open(OUT, "w", encoding="utf-8").write(json.dumps(out, ensure_ascii=False))
+    if out.get("as_of"):
+        _snap = os.path.join(HERE, "data", "leaders_map_%s.json" % out["as_of"])
+        io.open(_snap, "w", encoding="utf-8").write(json.dumps(out, ensure_ascii=False))
     print(f"✓ leaders_map：{len(pts)} 隻（剔 {drop}）｜Actionable {stats['action']}｜"
           f"Strength {stats['strength']}｜Weakness {stats['weak']}｜過熱 {stats['hot']}")
     return out
