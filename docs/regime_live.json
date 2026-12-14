@@ -7,14 +7,14 @@
  "pos_pct": 0,
  "diff": "Hard Penny",
  "opp": "風險：假突破機率高，避免新 Long",
- "delta": 0,
+ "delta": null,
  "mmtw": 33.9,
  "mmtw_rising": false,
  "oversold": false,
  "mmfi": 30.81,
  "mmfi_n": 5086,
  "mmfi_asof": "2026-12-14",
- "delta_txt": "較昨日持平",
+ "delta_txt": "昨日資料建立中",
  "rows": [
   {
    "n": 1,
@@ -66,5 +66,5 @@
    "d": "12 月 +1.0%｜季節順風"
   }
  ],
- "updated": "00:00"
+ "updated": "05:55"
 }
