@@ -1,33 +1,33 @@
 {
- "date": "2026-12-11",
- "generated": "2026-12-12",
+ "date": "2026-12-14",
+ "generated": "2026-12-15",
  "score": 2,
  "verdict": "超跌累積",
  "expectancy": "+5.65%／78.6%",
- "vix": 23.53,
- "vix3m": 24.46,
- "vix_ratio": 0.962,
- "vxn": 30.88,
- "breadth": 33.5,
- "fg": 24.4,
- "pc": 0.871,
+ "vix": 24.46,
+ "vix3m": 25.0,
+ "vix_ratio": 0.978,
+ "vxn": 31.42,
+ "breadth": 32.4,
+ "fg": 24.1,
+ "pc": 0.863,
  "checks": [
   {
    "name": "VIX ≥ 30",
    "hit": false,
-   "value": "23.53",
+   "value": "24.46",
    "edge": "20日 +10.79%／勝100%（n=15，事件重疊，不可外推）"
   },
   {
    "name": "VIX/VIX3M > 1",
    "hit": false,
-   "value": "0.96",
+   "value": "0.98",
    "edge": "+5.69%／71%（n=48）"
   },
   {
    "name": "廣度 < 25%",
    "hit": false,
-   "value": "34%",
+   "value": "32%",
    "edge": "+3.31%／85%（n=213）"
   },
   {
@@ -39,7 +39,7 @@
   {
    "name": "Put/Call ≥ 0.80",
    "hit": true,
-   "value": "0.87",
+   "value": "0.86",
    "edge": "+3.31%／66%（n=61）"
   }
  ],

@@ -37,3 +37,4 @@
 {"date": "2026-12-09", "score": 1, "verdict": "留意", "vix": 20.92, "vix_ratio": 0.941, "breadth": 38.0, "fg": 28.4, "pc": 0.839}
 {"date": "2026-12-10", "score": 3, "verdict": "接近投降", "vix": 25.97, "vix_ratio": 1.013, "breadth": 32.7, "fg": 24.7, "pc": 0.861}
 {"date": "2026-12-11", "score": 2, "verdict": "超跌累積", "vix": 23.53, "vix_ratio": 0.962, "breadth": 33.5, "fg": 24.4, "pc": 0.871}
+{"date": "2026-12-14", "score": 2, "verdict": "超跌累積", "vix": 24.46, "vix_ratio": 0.978, "breadth": 32.4, "fg": 24.1, "pc": 0.863}
