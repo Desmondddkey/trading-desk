@@ -245,4 +245,35 @@ def build():
 
     P.append('<p class="tt-foot">全部唯讀、研究用途，非買入指令。'
              '缺失顯示 —，唔會當 0。</p></div>')
-    return ("交易台 · 今日", "".join(P))
+    inner = "".join(P)
+    try:
+        import guru_panel as _gp
+        ghtml = _gp.html_block()
+    except Exception as _eg:                                      # noqa: BLE001
+        ghtml = f'<p class="tt-note">Guru 掃描未載入：{type(_eg).__name__}</p>'
+    tabcss = ("<style>.tt-sub{display:flex;gap:6px;margin:0 0 10px}"
+              ".tt-sub button{background:#101823;border:1px solid #1c2430;color:#c3cfdd;"
+              "border-radius:6px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer}"
+              ".tt-sub button.on{background:#132033;border-color:#3b82f6;color:#fff}"
+              "html[data-theme=light] .tt-sub button{background:#f8fafc;border-color:#e3e8f0;color:#334155}"
+              "html[data-theme=light] .tt-sub button.on{background:#eff6ff;border-color:#3b82f6;color:#0f172a}"
+              "</style>")
+    bar = ('<div class="tt-sub">'
+           '<button type="button" data-p="1" class="on">今日</button>'
+           '<button type="button" data-p="2">Guru</button></div>')
+    body = (tabcss + bar
+            + '<div class="tt-pane" data-p="1">' + inner + '</div>'
+            + '<div class="tt-pane" data-p="2" style="display:none"><div class="tt-wrap">'
+            + '<div class="tt-top"><span class="tt-brand">交易台 · Guru 掃描</span>'
+            + '<span class="tt-asof">' + str(day) + '</span></div>'
+            + ghtml + '</div></div>'
+            + '<script>(function(){var bs=document.querySelectorAll(".tt-sub button");'
+              'function go(p){document.querySelectorAll(".tt-pane").forEach(function(x){'
+              'x.style.display=(x.dataset.p===p)?"":"none";});'
+              'bs.forEach(function(b){b.classList.toggle("on",b.dataset.p===p);});'
+              'if(location.hash==="#guru"&&p!=="2"){} }'
+              'bs.forEach(function(b){b.addEventListener("click",function(){'
+              'try{history.replaceState(null,"",b.dataset.p==="2"?"#guru":"#today");}catch(e){}'
+              'go(b.dataset.p);});});'
+              'if(location.hash==="#guru"){go("2");}})();</script>')
+    return ("交易台 · 今日", body)
