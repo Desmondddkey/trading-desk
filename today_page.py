@@ -246,9 +246,12 @@ def build():
     P.append('<p class="tt-foot">全部唯讀、研究用途，非買入指令。'
              '缺失顯示 —，唔會當 0。</p></div>')
     inner = "".join(P)
+    _gday = None
     try:
         import guru_panel as _gp
         ghtml = _gp.html_block()
+        import json as _json, os as _os
+        _gday = _json.load(io.open(_os.path.join(HERE, "data", "guru_scans.json"), encoding="utf-8")).get("as_of")
     except Exception as _eg:                                      # noqa: BLE001
         ghtml = f'<p class="tt-note">Guru 掃描未載入：{type(_eg).__name__}</p>'
     tabcss = ("<style>.tt-sub{display:flex;gap:6px;margin:0 0 10px}"
@@ -265,7 +268,7 @@ def build():
             + '<div class="tt-pane" data-p="1">' + inner + '</div>'
             + '<div class="tt-pane" data-p="2" style="display:none"><div class="tt-wrap">'
             + '<div class="tt-top"><span class="tt-brand">交易台 · Guru 掃描</span>'
-            + '<span class="tt-asof">' + str(day) + '</span></div>'
+            + '<span class="tt-asof">' + str(_gday or day) + '</span></div>'
             + ghtml + '</div></div>'
             + '<script>(function(){var bs=document.querySelectorAll(".tt-sub button");'
               'function go(p){document.querySelectorAll(".tt-pane").forEach(function(x){'
