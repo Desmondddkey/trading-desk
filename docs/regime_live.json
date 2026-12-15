@@ -11,7 +11,7 @@
  "mmtw": 32.24,
  "mmtw_rising": false,
  "oversold": false,
- "mmfi": 29.29,
+ "mmfi": 29.25,
  "mmfi_n": 5084,
  "mmfi_asof": "2026-12-15",
  "delta_txt": "昨日資料建立中",
@@ -66,5 +66,5 @@
    "d": "12 月 +1.0%｜季節順風"
   }
  ],
- "updated": "05:30"
+ "updated": "05:55"
 }
