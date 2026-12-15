@@ -8,10 +8,10 @@
  "diff": "Hard Penny",
  "opp": "風險：假突破機率高，避免新 Long",
  "delta": null,
- "mmtw": 31.83,
+ "mmtw": 31.78,
  "mmtw_rising": false,
  "oversold": false,
- "mmfi": 27.98,
+ "mmfi": 28.68,
  "mmfi_n": 5083,
  "mmfi_asof": "2026-12-16",
  "delta_txt": "昨日資料建立中",
@@ -49,14 +49,14 @@
    "name": "VIX 風險",
    "w": 10,
    "s": 7.0,
-   "d": "24.9｜HOLD 持倉觀察"
+   "d": "24.4｜HOLD 持倉觀察"
   },
   {
    "n": 6,
    "name": "RSP vs SPY",
    "w": 10,
    "s": 10.0,
-   "d": "21D +2.35%｜闊·普漲"
+   "d": "21D +2.39%｜闊·普漲"
   },
   {
    "n": 7,
@@ -66,5 +66,5 @@
    "d": "12 月 +1.0%｜季節順風"
   }
  ],
- "updated": "00:30"
+ "updated": "00:45"
 }
