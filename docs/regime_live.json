@@ -1,5 +1,5 @@
 {
- "mri": 33,
+ "mri": 36,
  "asof": "2026-12-16",
  "state": "防守／風險關閉",
  "state_col": "dn",
@@ -7,14 +7,14 @@
  "pos_pct": 0,
  "diff": "Hard Penny",
  "opp": "風險：假突破機率高，避免新 Long",
- "delta": -3,
+ "delta": null,
  "mmtw": 29.07,
  "mmtw_rising": false,
  "oversold": false,
  "mmfi": 25.3,
  "mmfi_n": 5084,
  "mmfi_asof": "2026-12-17",
- "delta_txt": "較昨日 -3",
+ "delta_txt": "昨日資料建立中",
  "rows": [
   {
    "n": 1,
@@ -48,15 +48,15 @@
    "n": 5,
    "name": "VIX 風險",
    "w": 10,
-   "s": 4.0,
-   "d": "25.0｜SCALE IN 分段加倉"
+   "s": 7.0,
+   "d": "24.9｜HOLD 持倉觀察"
   },
   {
    "n": 6,
    "name": "RSP vs SPY",
    "w": 10,
    "s": 10.0,
-   "d": "21D +1.59%｜闊·普漲"
+   "d": "21D +1.68%｜闊·普漲"
   },
   {
    "n": 7,
@@ -66,5 +66,5 @@
    "d": "12 月 +1.0%｜季節順風"
   }
  ],
- "updated": "00:00"
+ "updated": "00:05"
 }
