@@ -1,37 +1,15 @@
 {
- "as_of": "20261215",
+ "as_of": "20261216",
  "limit": 3,
  "rows": [
   {
-   "ticker": "ANF",
-   "src": "FOCUS",
-   "ref": 181.92,
-   "stop": 176.46,
-   "trim2r": 192.84,
-   "atrx8": 226.6,
-   "e10": 178.81,
-   "new": false,
-   "score": 100
-  },
-  {
-   "ticker": "ATI",
-   "src": "FOCUS",
-   "ref": 207.21,
-   "stop": 200.99,
-   "trim2r": 219.64,
-   "atrx8": 244.54,
-   "e10": 201.06,
-   "new": false,
-   "score": 100
-  },
-  {
    "ticker": "ATRC",
    "src": "FOCUS",
-   "ref": 59.6,
-   "stop": 57.81,
-   "trim2r": 63.18,
-   "atrx8": 83.84,
-   "e10": 59.1,
+   "ref": 60.81,
+   "stop": 58.99,
+   "trim2r": 64.46,
+   "atrx8": 84.47,
+   "e10": 59.66,
    "new": false,
    "score": 100
   }
