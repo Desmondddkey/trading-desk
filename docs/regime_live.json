@@ -8,10 +8,10 @@
  "diff": "Hard Penny",
  "opp": "風險：假突破機率高，避免新 Long",
  "delta": null,
- "mmtw": 35.63,
+ "mmtw": 35.99,
  "mmtw_rising": false,
  "oversold": false,
- "mmfi": 29.76,
+ "mmfi": 29.8,
  "mmfi_n": 5081,
  "mmfi_asof": "2026-12-17",
  "delta_txt": "昨日資料建立中",
@@ -27,8 +27,8 @@
    "n": 2,
    "name": "MMTW 寬度",
    "w": 20,
-   "s": 5.2,
-   "d": "35.6%"
+   "s": 5.3,
+   "d": "36.0%"
   },
   {
    "n": 3,
@@ -66,5 +66,5 @@
    "d": "12 月 +1.0%｜季節順風"
   }
  ],
- "updated": "23:40"
+ "updated": "23:55"
 }
