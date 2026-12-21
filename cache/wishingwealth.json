@@ -1,15 +1,15 @@
 {
  "status": "OK",
- "gmi": 0,
+ "gmi": 2,
  "gmi_max": 6,
  "gmi2": 6,
  "gmi2_max": 9,
- "t2108": 27.0,
- "color": null,
- "qqq_day": 45,
- "qqq_dir": "down",
- "title": "Day 45 of $QQQ short term down-trend, it could end Friday. However, QQQ remains in a daily BWR down-trend, see chart,  and a Stage 4 decline. GMI=0. Time will t",
- "published": "Fri, 18 Dec 2026 02:34:01 +0000",
+ "t2108": 31.0,
+ "color": "RED",
+ "qqq_day": null,
+ "qqq_dir": null,
+ "title": "Day 1 of new $QQQ short term up-trend; But the GMI=2 and RED and major indexes remain in daily BWR  and Stage 4 down-trends. Many new short term trends end in l",
+ "published": "Sun, 20 Dec 2026 23:31:54 +0000",
  "source": "https://wishingwealthblog.com/feed/",
- "_ts": 1797778670.161265
+ "_ts": 1797862159.776216
 }
