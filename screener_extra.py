@@ -436,10 +436,10 @@ def _wall_extra(df, spy_c, n=WALL_BARS):
         x2 = "".join("1" if (e == e and e < 2) else "0" for e in ex)
         # 價格 base：10 根區間 ≤ 2.2 ATR 嘅連續段（最後 3 段）
         m = min(n, len(c))
-        hh = hi.tail(m).rolling(10).max()
-        ll = lo.tail(m).rolling(10).min()
+        hh = hi.tail(m).rolling(15).max()
+        ll = lo.tail(m).rolling(15).min()
         aa = atr.tail(m)
-        tight = ((hh - ll) / aa <= 2.2)
+        tight = ((hh - ll) / aa <= 3.5)
         tight = [bool(v) if v == v else False for v in tight]
         base_r = _runs(tight, minlen=5, keep=3)
     except (KeyError, ValueError):
@@ -459,9 +459,9 @@ def _wall_extra(df, spy_c, n=WALL_BARS):
             if len(rv):
                 base = float(rv.iloc[0]) or 1.0
                 rs_out = ",".join("%.1f" % (100.0 * float(v) / base) for v in rv)
-                rm = rv.rolling(10).max(); rn = rv.rolling(10).min()
+                rm = rv.rolling(15).max(); rn = rv.rolling(15).min()
                 rs_tight = [bool(v) if v == v else False
-                            for v in ((rm - rn) / rv.rolling(10).mean() <= 0.05)]
+                            for v in ((rm - rn) / rv.rolling(15).mean() <= 0.10)]
                 rsbase_r = _runs(rs_tight, minlen=5, keep=2)
         except (KeyError, ValueError):
             pass
