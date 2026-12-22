@@ -399,29 +399,51 @@ def _enc(df, n=WALL_BARS):
     return ";".join(out)
 
 
+def _runs(flags, minlen=5, keep=3):
+    """連續 True 區段（index 清單）→ [(i0, i1), ...]，只留最後 keep 段。"""
+    out, i0 = [], None
+    for i, f in enumerate(flags):
+        if f and i0 is None:
+            i0 = i
+        elif not f and i0 is not None:
+            if i - i0 >= minlen:
+                out.append((i0, i - 1))
+            i0 = None
+    if i0 is not None and len(flags) - i0 >= minlen:
+        out.append((i0, len(flags) - 1))
+    return out[-keep:]
+
+
 def _wall_extra(df, spy_c, n=WALL_BARS):
-    """SMA50（逐根，空 = 未有 50 日）＋ NHBP 旗標（RS 線新高但價未新高）。"""
+    """SMA50 / NHBP / EXT>6 (x6) / EXT<2 (x2) / RS 線值 / base 區段 / RS base 區段。"""
     try:
         c = df["Close"].astype(float)
     except (KeyError, ValueError):
-        return "", ""
+        return {}
     s50 = c.rolling(50).mean().tail(n)
-    # EXT>6 旗標（逐根）：(close − SMA50) / ATR14
-    x6 = ""
+    x6, x2, base_r, rsbase_r, rs_out = "", "", [], [], ""
     try:
-        if "High" in df.columns and "Low" in df.columns:
-            hi = df["High"].astype(float)
-            lo = df["Low"].astype(float)
-            pc = c.shift(1)
-            tr = (hi - lo).to_frame("a").join(
-                (hi - pc).abs().to_frame("b")).join(
-                (lo - pc).abs().to_frame("c")).max(axis=1)
-            atr = tr.rolling(14, min_periods=14).mean()
-            ext = (c - s50.reindex(c.index)) / atr
-            x6 = "".join("1" if (e == e and e > 6) else "0"
-                         for e in ext.tail(n))
+        hi = df["High"].astype(float)
+        lo = df["Low"].astype(float)
+        pc = c.shift(1)
+        tr = (hi - lo).to_frame("a").join(
+            (hi - pc).abs().to_frame("b")).join(
+            (lo - pc).abs().to_frame("c")).max(axis=1)
+        atr = tr.rolling(14, min_periods=14).mean()
+        ext = (c - s50.reindex(c.index)) / atr
+        ex = ext.tail(n)
+        x6 = "".join("1" if (e == e and e > 6) else "0" for e in ex)
+        x2 = "".join("1" if (e == e and e < 2) else "0" for e in ex)
+        # 價格 base：10 根區間 ≤ 2.2 ATR 嘅連續段（最後 3 段）
+        m = min(n, len(c))
+        hh = hi.tail(m).rolling(10).max()
+        ll = lo.tail(m).rolling(10).min()
+        aa = atr.tail(m)
+        tight = ((hh - ll) / aa <= 2.2)
+        tight = [bool(v) if v == v else False for v in tight]
+        base_r = _runs(tight, minlen=5, keep=3)
     except (KeyError, ValueError):
-        x6 = ""
+        pass
     s = ",".join("" if x != x else "%.2f" % x for x in s50)
     nb = ""
     if spy_c is not None and len(c) > 25:
@@ -432,9 +454,19 @@ def _wall_extra(df, spy_c, n=WALL_BARS):
             ph = c.rolling(21, min_periods=21).max().shift(1)
             fl = ((rs >= rh) & (c < ph)).tail(n)
             nb = "".join("1" if bool(x) else "0" for x in fl)
+            # RS 線（最後 n 根，以該段第一值 = 100 正規化）
+            rv = rs.tail(n).astype(float)
+            if len(rv):
+                base = float(rv.iloc[0]) or 1.0
+                rs_out = ",".join("%.1f" % (100.0 * float(v) / base) for v in rv)
+                rm = rv.rolling(10).max(); rn = rv.rolling(10).min()
+                rs_tight = [bool(v) if v == v else False
+                            for v in ((rm - rn) / rv.rolling(10).mean() <= 0.05)]
+                rsbase_r = _runs(rs_tight, minlen=5, keep=2)
         except (KeyError, ValueError):
-            nb = ""
-    return s, nb, x6
+            pass
+    return {"s50": s, "nb": nb, "x6": x6, "x2": x2, "rs": rs_out,
+            "base": base_r, "rsbase": rsbase_r}
 
 
 def main():
@@ -528,7 +560,10 @@ def main():
             "tags": r.get("tags") or [],
             "stg": _stage(db.get(r["t"])),
             "k": _enc(df),
-            "s50": _wx[0], "nb": _wx[1], "x6": _wx[2],
+            "s50": _wx.get("s50", ""), "nb": _wx.get("nb", ""),
+            "x6": _wx.get("x6", ""), "x2": _wx.get("x2", ""),
+            "rsl": _wx.get("rs", ""),
+            "base": _wx.get("base", []), "rsbase": _wx.get("rsbase", []),
         }
     with io.open(WALL, "w", encoding="utf-8") as f:
         json.dump(wall, f, ensure_ascii=False, separators=(",", ":"))

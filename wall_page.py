@@ -263,6 +263,22 @@ JS = r"""
     function Y(v){return PT+(hi-v)/(hi-lo)*ph;}
     var bw=Math.max(1.6,pw/B.length*0.62);
     var svg=['<svg class="wl-chart" viewBox="0 0 '+W+' '+H+'" width="100%" height="'+H+'" preserveAspectRatio="none">'];
+    // ── base / RS base 區間：30% 透明橙色框（2026-12-21 Desmond）──
+    function shade(arr,label){
+      if(!arr||!arr.length) return;
+      arr.forEach(function(rg){
+        var a=rg[0], b=rg[1];
+        if(a<0||b>=B.length||b<a) return;
+        var hi=0, lo=1e18;
+        for(var k=a;k<=b;k++){ hi=Math.max(hi,B[k][1]); lo=Math.min(lo,B[k][2]); }
+        var x1=X(a)-bw/2, x2=X(b)+bw/2;
+        var y1=Y(hi), y2=Y(lo);
+        svg.push('<rect x="'+x1.toFixed(1)+'" y="'+y1.toFixed(1)+'" width="'+(x2-x1).toFixed(1)+
+                 '" height="'+Math.max(1,(y2-y1)).toFixed(1)+'" fill="#f97316" opacity="0.30"/>');
+      });
+    }
+    shade(o.base,'base');
+    shade(o.rsbase,'rsbase');
     for(var i=0;i<B.length;i++){
       var b=B[i], up=b[3]>=b[0], col=up?'#3b82f6':'#ec4899';
       var x=X(i);
@@ -298,6 +314,14 @@ JS = r"""
         if(o.x6.charAt(i)!=='1') continue;
         var cy=Math.max(PT+2, Y(B[i][1])-3.5);
         svg.push('<circle cx="'+X(i).toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="1.9" fill="#f97316"/>');
+      }
+    }
+    // ── EXT < 2：K 線底部綠點（2026-12-21 Desmond）──
+    if(o.x2){
+      for(var i=0;i<o.x2.length && i<B.length;i++){
+        if(o.x2.charAt(i)!=='1') continue;
+        var cy2=Math.min(PT+PH-1, Y(B[i][2])+3.5);
+        svg.push('<circle cx="'+X(i).toFixed(1)+'" cy="'+cy2.toFixed(1)+'" r="1.8" fill="#22c55e"/>');
       }
     }
     // ── NHBP 藍點（成交量下面一行）──
