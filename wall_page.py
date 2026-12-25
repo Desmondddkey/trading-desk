@@ -132,20 +132,6 @@ JS = r"""
       if(a){e.preventDefault();a.click();}
     }
   });
-  var _tx=0,_ty=0,_touching=false;
-  document.addEventListener('touchstart',function(e){
-    if(e.touches.length!==1) return;
-    _tx=e.touches[0].clientX; _ty=e.touches[0].clientY; _touching=true;
-  },{passive:true});
-  document.addEventListener('touchend',function(e){
-    if(!_touching) return; _touching=false;
-    var t=e.changedTouches[0]; if(!t) return;
-    var dx=t.clientX-_tx, dy=t.clientY-_ty;
-    // 左右滑 = 鍵盤上／下（換 scan）；上下滑 = 鍵盤左／右（換股票）
-    if(Math.abs(dx)>=50 && Math.abs(dx)>Math.abs(dy)*1.5){ stepPreset(dx<0?1:-1); return; }
-    if(Math.abs(dy)>=70 && Math.abs(dy)>Math.abs(dx)*1.5){ focusCard(_fi+(dy<0?1:-1)); }
-  },{passive:true});
-
   var ver=q.get('v')||'';
   fetch('wall_series.json'+(ver?('?v='+ver):''),{cache:'no-store'})
    .then(function(r){return r.json()})
