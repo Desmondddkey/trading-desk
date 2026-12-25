@@ -66,7 +66,7 @@
 "rs_5d_ago": 65.2,
 "delta": 26.0,
 "med1m": 23.862532025797325,
-"med1w": 8.663061250157213,
+"med1w": 8.7,
 "med3m": -14.9,
 "level": "industry"
 },
@@ -105,13 +105,13 @@
 },
 {
 "industry": "Miscellaneous Commercial Services",
-"n": 26,
+"n": 27,
 "rs": 84.2,
 "rs_5d_ago": 86.4,
 "delta": -2.2,
-"med1m": 17.972411693057236,
-"med1w": 5.91157577678556,
-"med3m": 21.35008907506378,
+"med1m": 19.244823386114472,
+"med1w": 5.972705989836127,
+"med3m": 21.08527131782945,
 "level": "industry"
 },
 {
@@ -269,12 +269,23 @@
 "level": "industry"
 },
 {
+"industry": "Semiconductors",
+"n": 41,
+"rs": 57.9,
+"rs_5d_ago": 53.0,
+"delta": 4.9,
+"med1m": 10.3,
+"med1w": -2.6,
+"med3m": -14.321125580421048,
+"level": "industry"
+},
+{
 "industry": "Pharmaceuticals: Major",
 "n": 44,
-"rs": 57.9,
+"rs": 56.1,
 "rs_5d_ago": 78.8,
-"delta": -20.9,
-"med1m": 10.00878089230632,
+"delta": -22.7,
+"med1m": 10.183867678845804,
 "med1w": 2.75,
 "med3m": 14.223294639363514,
 "level": "industry"
@@ -282,20 +293,20 @@
 {
 "industry": "Information Technology Services",
 "n": 29,
-"rs": 56.1,
+"rs": 54.4,
 "rs_5d_ago": 50.0,
-"delta": 6.1,
+"delta": 4.4,
 "med1m": 9.8,
 "med1w": 4.6,
-"med3m": 12.008761757505486,
+"med3m": 12.73846153846154,
 "level": "industry"
 },
 {
 "industry": "Telecommunications Equipment",
 "n": 7,
-"rs": 54.4,
+"rs": 52.6,
 "rs_5d_ago": 62.1,
-"delta": -7.7,
+"delta": -9.5,
 "med1m": 9.6,
 "med1w": 19.3,
 "med3m": -18.5,
@@ -304,9 +315,9 @@
 {
 "industry": "Steel",
 "n": 3,
-"rs": 52.6,
+"rs": 50.9,
 "rs_5d_ago": 68.2,
-"delta": -15.6,
+"delta": -17.3,
 "med1m": 9.257759784075574,
 "med1w": 11.78050652340752,
 "med3m": 5.719509010185421,
@@ -315,23 +326,12 @@
 {
 "industry": "Medical Specialties",
 "n": 42,
-"rs": 50.9,
+"rs": 49.1,
 "rs_5d_ago": 74.2,
-"delta": -23.3,
+"delta": -25.1,
 "med1m": 9.091254125412538,
 "med1w": 3.4766981943250164,
 "med3m": 19.402758660408324,
-"level": "industry"
-},
-{
-"industry": "Semiconductors",
-"n": 40,
-"rs": 49.1,
-"rs_5d_ago": 53.0,
-"delta": -3.9,
-"med1m": 9.05,
-"med1w": -2.6500000000000004,
-"med3m": -19.260562790210525,
 "level": "industry"
 },
 {
@@ -352,8 +352,8 @@
 "rs_5d_ago": 63.6,
 "delta": -18.0,
 "med1m": 8.61279676354731,
-"med1w": 3.3732193732193663,
-"med3m": -18.4,
+"med1w": 3.1586590826576297,
+"med3m": -13.819443528278738,
 "level": "industry"
 },
 {
@@ -668,24 +668,24 @@
 },
 {
 "industry": "Commercial Services",
-"n": 37,
+"n": 38,
 "rs": 88.9,
 "rs_5d_ago": 89.5,
 "delta": -0.6,
-"med1m": 16.683063949402655,
-"med1w": 5.24805248052481,
-"med3m": 19.327460940011573,
+"med1m": 16.691531974701327,
+"med1w": 5.372385770248679,
+"med3m": 18.91631698445459,
 "level": "sector"
 },
 {
 "industry": "Electronic Technology",
-"n": 108,
+"n": 109,
 "rs": 83.3,
 "rs_5d_ago": 84.2,
 "delta": -0.9,
-"med1m": 13.7,
-"med1w": 1.323543993189443,
-"med3m": -23.727615215801023,
+"med1m": 13.8,
+"med1w": 1.347087986378886,
+"med3m": -23.55523043160205,
 "level": "sector"
 },
 {
@@ -694,31 +694,31 @@
 "rs": 77.8,
 "rs_5d_ago": 52.6,
 "delta": 25.2,
-"med1m": 12.5,
+"med1m": 12.46923076923077,
 "med1w": 4.504301075268818,
-"med3m": 11.961325323197185,
-"level": "sector"
-},
-{
-"industry": "Industrial Services",
-"n": 34,
-"rs": 72.2,
-"rs_5d_ago": 78.9,
-"delta": -6.7,
-"med1m": 10.545315682281053,
-"med1w": 5.211756633119858,
-"med3m": -12.404511278195486,
+"med3m": 12.373611647983513,
 "level": "sector"
 },
 {
 "industry": "Health Technology",
 "n": 117,
-"rs": 66.7,
+"rs": 72.2,
 "rs_5d_ago": 94.7,
-"delta": -28.0,
-"med1m": 10.474736842105264,
+"delta": -22.5,
+"med1m": 10.980984762624354,
 "med1w": 2.6,
 "med3m": 11.3,
+"level": "sector"
+},
+{
+"industry": "Industrial Services",
+"n": 34,
+"rs": 66.7,
+"rs_5d_ago": 78.9,
+"delta": -12.2,
+"med1m": 10.545315682281053,
+"med1w": 5.211756633119858,
+"med3m": -10.85,
 "level": "sector"
 },
 {
@@ -739,7 +739,7 @@
 "rs_5d_ago": 57.9,
 "delta": -2.3,
 "med1m": 8.541973490427095,
-"med1w": 2.4,
+"med1w": 1.5,
 "med3m": 9.61765201280108,
 "level": "sector"
 },
