@@ -675,6 +675,11 @@ def build():
 
     # ── 名單 ──
     P.append('<section class="nxt-panel on" id="panel-list">')
+    try:
+        import wl_panel as _wl
+        P.append('<div class="nxt-block">' + _wl.build() + '</div>')
+    except Exception as _e:                                    # noqa: BLE001
+        P.append(f'<div class="nxt-block"><p class="nxt-note">WL 清單出唔到：{type(_e).__name__}</p></div>')
     P.append('<div class="nxt-block"><h3>下一步</h3>'
              f'<p class="nxt-next">配額 {bud.get("quota", "—")}（{bud.get("regime", "—")}）'
              f'｜已用 {bud.get("used", "—")}｜剩 {bud.get("left", "—")}'
@@ -682,37 +687,11 @@ def build():
              '<p class="nxt-note">連蝕 2 單 → 當日停手；10:30 ET 後一律收工。'
              '關鍵球 0.5%（≤0.6%）、非關鍵球 0.2% 探路。</p></div>')
 
-    P.append(f'<div class="nxt-block"><h3>A+ setup｜{len(ks)} 隻</h3>')
-    if ks:
-        P.append('<div class="nxt-hscroll"><table class="nxt-tbl"><thead><tr>'
-                 '<th>代號</th><th>推移（13週）</th><th>4週</th><th>RS</th><th>EXT</th>'
-                 '<th>TIGHT</th><th>距52高</th><th>距pivot</th></tr></thead><tbody>')
-        for r in ks:
-            d52 = r.get("d52w", r.get("off52_tv"))
-            P.append(f'<tr><td><a href="https://www.tradingview.com/chart/?symbol={r["t"]}"'
-                     f' target="_blank" rel="noopener">{r["t"]}</a></td>'
-                     f'<td>{_spark((sp13.get(r["t"]) or {}).get("v"), (sp13.get(r["t"]) or {}).get("pos4",""))}</td>'
-                     f'<td>{(sp13.get(r["t"]) or {}).get("pos4","—")}</td>'
-                     f'<td>{int(r["rs"])}</td>'
-                     f'<td>{_f(r.get("atrx"),1)}</td><td>{_f(r.get("tight"),0)}</td>'
-                     f'<td>{_f(d52,1)}%</td>'
-                     f'<td>{_f(r.get("dist_pivot"),1)}%</td></tr>')
-        P.append('</tbody></table></div>')
-    else:
-        P.append('<p class="nxt-note" style="margin:0">今日冇 A+ 候選。</p>')
-    P.append('<p class="nxt-note"><a href="screener.html">Stock Screener（744 隻）</a>｜'
-             '<a href="peg.html">PEG 清單</a>｜<a href="alerts.html">Setup Alert</a>｜'
-             '<a href="screenwall.html">Charts</a></p></div>')
     try:
         import weekly_block as _wb
         P.append(_wb.block())
     except Exception:                                         # noqa: BLE001
         pass
-    try:
-        import wl_panel as _wl
-        P.append('<div class="nxt-block">' + _wl.build() + '</div>')
-    except Exception as _e:                                    # noqa: BLE001
-        P.append(f'<div class="nxt-block"><p class="nxt-note">WL 清單出唔到：{type(_e).__name__}</p></div>')
     P.append(_tv_block())
     P.append('</section>')
 

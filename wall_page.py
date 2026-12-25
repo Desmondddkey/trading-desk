@@ -386,4 +386,9 @@ def build():
         '</div>',
         f"<script>{JS}</script>",
     ]
+    try:
+        import bottom_tabs as _bt
+        body.append('<div style="height:72px"></div>' + _bt.html("scan"))
+    except Exception:                                          # noqa: BLE001
+        pass
     return ("Charts", "".join(body))

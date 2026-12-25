@@ -777,6 +777,11 @@ def build(snap=None):
                 _json.dumps(_ws, ensure_ascii=False, separators=(",", ":")) +
                 ';</script>')
     body.append(f"<script>{JS}</script>")
+    try:
+        import bottom_tabs as _bt
+        body.append('<div style="height:72px"></div>' + _bt.html("scan"))
+    except Exception:                                          # noqa: BLE001
+        pass
     return ("Scan", "".join(body))
 
 
