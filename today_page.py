@@ -58,6 +58,8 @@ CSS = """
 .tt-tbl td{padding:4px 5px;border-bottom:1px solid rgba(148,163,184,.1);white-space:nowrap}
 .tt-tbl a{color:inherit;text-decoration:none;font-weight:800}
 .tt-tbl a:hover{color:#f97316}
+html[data-theme="dark"] a{color:#f1f5f9}
+html[data-theme="light"] a{color:#0f172a}
 .tt-foot{font-size:11px;opacity:.5;line-height:1.6;margin-top:16px}
 """
 

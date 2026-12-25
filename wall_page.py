@@ -316,14 +316,6 @@ JS = r"""
         svg.push('<circle cx="'+X(i).toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="1.9" fill="#f97316"/>');
       }
     }
-    // ── EXT < 2：K 線底部綠點（2026-12-21 Desmond）──
-    if(o.x2){
-      for(var i=0;i<o.x2.length && i<B.length;i++){
-        if(o.x2.charAt(i)!=='1') continue;
-        var cy2=Math.min(PT+PH-1, Y(B[i][2])+3.5);
-        svg.push('<circle cx="'+X(i).toFixed(1)+'" cy="'+cy2.toFixed(1)+'" r="1.8" fill="#22c55e"/>');
-      }
-    }
     // ── NHBP 藍點（成交量下面一行）──
     if(o.nb){
       for(var i=0;i<o.nb.length && i<B.length;i++){
