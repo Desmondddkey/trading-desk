@@ -38,6 +38,10 @@ CSS = """
 .wl-t b{opacity:.75;font-weight:600}
 .wl-note{font-size:11px;opacity:.55;margin-top:10px;line-height:1.6}
 @media(max-width:700px){.wl-grid{grid-template-columns:1fr}}
+html[data-theme="dark"] .wl-wrap a{color:#f1f5f9}
+html[data-theme="light"] .wl-wrap a{color:#0f172a}
+html[data-theme="dark"] .wl-wrap .wl-t b{color:#cbd5e1;opacity:1}
+
 """
 
 
