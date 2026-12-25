@@ -1,17 +1,5 @@
 {
- "as_of": "20261224",
+ "as_of": "20261225",
  "limit": 3,
- "rows": [
-  {
-   "ticker": "AAON",
-   "src": "FOCUS",
-   "ref": 87.96,
-   "stop": 85.32,
-   "trim2r": 93.24,
-   "atrx8": 108.86,
-   "e10": 86.76,
-   "new": false,
-   "score": 100
-  }
- ]
+ "rows": []
 }

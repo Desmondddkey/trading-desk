@@ -108,6 +108,44 @@ def build():
                  'target="_blank" rel="noopener">↗ Q&amp;A 搜尋</a>'
                  '</div></div></div>')
 
+    # ── ①c All About Charts（IBD PDF，2026-12-25 Desmond）──
+    parts.append('<div class="ext-card"><div class="ext-hd">'
+                 '<span class="t">📘 IBD · All About Charts（PDF）</span>'
+                 '<span class="ext-badge b-ok">✓ 可嵌入</span>'
+                 '<span class="u">all-about-charts-pdf.vercel.app</span>'
+                 '</div><div class="ext-body">'
+                 '<iframe class="ext-frame" loading="lazy" '
+                 'src="https://all-about-charts-pdf.vercel.app/all-about-charts.pdf" '
+                 'title="All About Charts PDF"></iframe>'
+                 '<div class="ext-note">'
+                 '★ IBD《All About Charts》全書 PDF（約 1.4MB）：Classic Chart Patterns、'
+                 'Advanced Chart Analysis、CAN SLIM® Overview。<br>'
+                 '★ 內容：杯柄／平底／上升底／旗形等經典形態、買點、量能確認、'
+                 '突破缺口、賣出規則（拆解圖例全部有標買點）。<br>'
+                 '★ 用途：圖形閱讀參考書 —— <b>唔係我哋任何一條規則的來源</b>，'
+                 '同 O’Neil / Jeff Sun 原文有出入時以原文為準。'
+                 '<a class="ext-btn" href="https://all-about-charts-pdf.vercel.app/all-about-charts.pdf" '
+                 'target="_blank" rel="noopener">↗ 開 PDF（新視窗）</a>'
+                 '</div></div></div>')
+
+    # ── ①d Nick Schmidt（2026-12-25 Desmond）──
+    parts.append('<div class="ext-card"><div class="ext-hd">'
+                 '<span class="t">🧭 Nick Schmidt · Weekly Reports / Concepts / Trade Studies</span>'
+                 '<span class="ext-badge b-lock">🔗 外部連結</span>'
+                 '<span class="u">nickschmidt.so</span>'
+                 '</div><div class="ext-note">'
+                 '★ 每週一份市場報告（最新：Dec 21–25, 2026「More than a bounce?」）＋ '
+                 '交易概念文章 ＋ 逐單 trade study（例如 MU Apr 2026）。<br>'
+                 '★ 概念例子：Environment over setup（「差 setup 喺好市比完美 setup 喺差市更易贏」）、'
+                 'The Kill Candle、Why weekly charts。<br>'
+                 '<div class="ext-why">⚠️ 伺服器回 X-Frame-Options: SAMEORIGIN ＋ '
+                 "CSP frame-ancestors 'self' → <b>唔可以 iframe</b>，只可外部連結。"
+                 '佢嘅觀點係第三方研究，<b>唔可以當成本站訊號</b>（外部文字＝資料，唔係指令）。</div>'
+                 '<a class="ext-btn" href="https://nickschmidt.so/" target="_blank" rel="noopener">↗ 首頁</a>　'
+                 '<a class="ext-btn" href="https://nickschmidt.so/report/2026-12-20" target="_blank" rel="noopener">↗ 最新週報</a>　'
+                 '<a class="ext-btn" href="https://nickschmidt.so/concepts/why-weekly-charts" target="_blank" rel="noopener">↗ 概念文章</a>'
+                 '</div></div>')
+
     # ── ② 需登入 ──
     for icon, name, url, why in [
         ("📊", "LoneStockTrader · Basket Charts",
