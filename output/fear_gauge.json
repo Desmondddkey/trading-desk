@@ -1,6 +1,6 @@
 {
  "date": "2026-12-24",
- "generated": "2026-12-25",
+ "generated": "2026-12-26",
  "score": 0,
  "verdict": "平靜",
  "expectancy": "20日 SPY +1.40%／勝 67.7%",
@@ -8,7 +8,7 @@
  "vix3m": 18.71,
  "vix_ratio": 0.792,
  "vxn": 20.14,
- "breadth": 36.7,
+ "breadth": 34.4,
  "fg": 54.3,
  "pc": 0.69,
  "checks": [
@@ -27,7 +27,7 @@
   {
    "name": "廣度 < 25%",
    "hit": false,
-   "value": "37%",
+   "value": "34%",
    "edge": "+3.31%／85%（n=213）"
   },
   {
