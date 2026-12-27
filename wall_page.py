@@ -65,7 +65,7 @@ JS = r"""
   var grid=document.getElementById('wlGrid');
   if(list.length>60) list=list.slice(0,60);
   // ── preset（同 Stock Screener 一致；預設 All，用返 wall_series 全部池）──
-  var PR={'All':{},'A+ Candidate':{rs:80,ax:4,tg:40,d52:-15},'A+ Setup':{rs:90,ax:4,tg:45,d52:-10},
+  var PR={'My Picks':{},'All':{},'A+ Candidate':{rs:80,ax:4,tg:40,d52:-15},'A+ Setup':{rs:90,ax:4,tg:45,d52:-10},
     'M.E.T.A':{tag:'META'},
     '領導':{tag:'領導'},'新高':{tag:'新高'},'RS新高':{tag:'RS新高'},
     'RS Before Price':{tag:'RS Before Price'},
@@ -146,7 +146,12 @@ JS = r"""
        var all=document.createElement('button');
        all.className='wl-p'+(cur==='All'?' on':''); all.textContent='All';
        all.onclick=function(){go('All');}; bar.appendChild(all);
-       var setupKeys=Object.keys(PR).filter(function(k){return k!=='All'&&RS_LEADER.indexOf(k)<0;});
+       if(myPicks.length){
+         var mp=document.createElement('button');
+         mp.className='wl-p'+(cur==='My Picks'?' on':''); mp.textContent='★ My Picks ('+myPicks.length+')';
+         mp.onclick=function(){go('My Picks');}; bar.appendChild(mp);
+       }
+       var setupKeys=Object.keys(PR).filter(function(k){return k!=='All'&&k!=='My Picks'&&RS_LEADER.indexOf(k)<0;});
        [['Setup 類',setupKeys],['RS Leader 類',RS_LEADER]].forEach(function(pair){
          var sel=document.createElement('select');
          sel.className='wl-sel';

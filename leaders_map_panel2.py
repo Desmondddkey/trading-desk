@@ -17,6 +17,7 @@ import glob
 import html
 import io
 import json
+import json
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -24,7 +25,7 @@ DATA = os.path.join(HERE, "data", "leaders_map.json")
 SNAPDIR = os.path.join(HERE, "data")
 
 COL = {"action": "#22c55e", "strength": "#38bdf8", "weak": "#ef4444", "notyet": "#64748b"}
-NAME = {"action": "ACTIONABLE", "strength": "ON STRENGTH", "notyet": "NOT YET", "weak": "ON WEAKNESS"}
+NAME = {"action": "ACTIONABLE", "strength": "ON STRENGTH", "notyet": "OVERHEATED 過熱", "weak": "ON WEAKNESS"}
 ORDER = ("action", "strength", "notyet", "weak")       # On Weakness 排最右
 ZMAP = {"action": "action", "strength": "strength", "weak": "weak", "hot": "notyet"}
 
@@ -158,6 +159,7 @@ def html_block():
                      f'<span style="font-size:7px;opacity:.6">BY LEADERS IN THEME · SET UP / TOTAL</span></div>'
                      f'{_cluster(d)}</div></div></div>')
 
+    lm_json = json.dumps([[{"t": q["t"], "z": _z(q)} for q in d["pts"]] for d in snaps], ensure_ascii=False, separators=(",", ":"))
     return f"""<style>
 .lm2{{margin-top:10px;background:#0a0e14;border:1px solid #1c2430;border-radius:10px;padding:10px;color:#dbe4ef}}
 .lm2-h{{display:flex;justify-content:space-between;align-items:baseline;gap:8px}}
@@ -200,6 +202,19 @@ html[data-theme="light"] .lm-svg text{{fill:#64748b}}
 html[data-theme="light"] .lm-svg text[data-lab]{{fill:#475569}}
 html[data-theme="light"] .lm-tt{{color:#1e293b}}
 html[data-theme="light"] .lm-tt b{{color:#64748b}}
+
+.lm2-pick{{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 8px;font-size:8.5px;color:#8fa1b6}}
+.lm2-pick button{{font-family:inherit;cursor:pointer}}
+.lm-pick{{display:inline-flex;align-items:center;gap:3px;background:#101823;border:1px solid #1c2430;
+ color:#c3cfdd;font-size:8.5px;padding:2px 6px;border-radius:4px;letter-spacing:.02em}}
+.lm-pick.on{{background:rgba(34,197,94,.16);border-color:#22c55e;color:#d7f5e3}}
+.lm-wallgo{{background:#132033;border:1px solid #3b82f6;color:#dbe4ef;font-size:9px;padding:2px 8px;border-radius:4px;margin-left:4px}}
+.lm-wallgo:disabled{{opacity:.4;cursor:default}}
+.lm-wallclr{{background:#101823;border:1px solid #1c2430;color:#8fa1b6;font-size:9px;padding:2px 6px;border-radius:4px}}
+.lm-picksel{{font-weight:700;color:#22c55e}}
+html[data-theme="light"] .lm-pick{{background:#f8fafc;border-color:#e3e8f0;color:#334155}}
+html[data-theme="light"] .lm-pick.on{{background:#dcfce7;border-color:#16a34a;color:#14532d}}
+html[data-theme="light"] .lm-wallgo{{background:#eff6ff;color:#1e3a8a}}
 @media(max-width:760px){{
  .lm2-body{{display:block}}
  .lm2-right{{margin-top:10px}}
@@ -213,6 +228,10 @@ html[data-theme="light"] .lm-tt b{{color:#64748b}}
      <button id="lmNext" aria-label="後一日">›</button></div>
  </div>
  <div class="lm2-chips">{chips}</div>
+ <div class="lm2-pick"><span class="lm-pick-t">ACTIONABLE 揀股：</span><span id="lmPickList"></span>
+   <button class="lm-wallgo" id="lmWallGo">→ 放入 Stock Wall</button>
+   <button class="lm-wallclr" id="lmWallClr">✕ 清空</button>
+   <span class="lm-picksel" id="lmPickN"></span></div>
  {"".join(panes)}
 </div>
 <script>(function(){{
@@ -237,6 +256,7 @@ html[data-theme="light"] .lm-tt b{{color:#64748b}}
    document.getElementById('lmNext').disabled=(cur===n-1);
    var on=document.querySelector('.lm-chip.on');
    applyFilter(cur, on ? on.dataset.z : 'action');
+   if(typeof renderPick==='function') renderPick();
  }}
  document.querySelectorAll('.lm-chip').forEach(function(btn){{
    btn.addEventListener('click',function(){{
@@ -247,7 +267,36 @@ html[data-theme="light"] .lm-tt b{{color:#64748b}}
  }});
  document.getElementById('lmPrev').addEventListener('click',function(){{show(cur-1);}});
  document.getElementById('lmNext').addEventListener('click',function(){{show(cur+1);}});
+ // ── 揀 ACTIONABLE 放入 Stock Wall（localStorage 記住）──
+ var LM={lm_json};
+ var KEY='td_wall_pick';
+ var sel={{}}; try{{ (JSON.parse(localStorage.getItem(KEY)||'[]')||[]).forEach(function(t){{sel[t]=1;}}); }}catch(e){{}}
+ function curDate(){{return (document.getElementById('lmDate').textContent||'').trim();}}
+ function actList(){{ return (LM[cur]||[]).filter(function(o){{return o.z==='action';}}).map(function(o){{return o.t;}}); }}
+ function renderPick(){{
+   var box=document.getElementById('lmPickList'); if(!box) return;
+   box.innerHTML='';
+   actList().forEach(function(t){{
+     var b=document.createElement('button'); b.className='lm-pick'+(sel[t]?' on':'');
+     b.textContent=t;
+     b.onclick=function(){{
+       if(sel[t]){{delete sel[t];}} else {{sel[t]=1;}}
+       save(); renderPick();
+     }};
+     box.appendChild(b);
+   }});
+   var n=Object.keys(sel).length;
+   document.getElementById('lmPickN').textContent = n? ('已選 '+n+' 隻') : '';
+   var go=document.getElementById('lmWallGo'); if(go) go.disabled = !n;
+ }}
+ function save(){{ try{{ localStorage.setItem(KEY, JSON.stringify(Object.keys(sel))); }}catch(e){{}} }}
+ document.getElementById('lmWallGo').addEventListener('click',function(){{
+   var arr=Object.keys(sel); if(!arr.length) return;
+   localStorage.setItem('td_wall_pick', JSON.stringify(arr));
+   location.href='screenwall.html?t='+encodeURIComponent(arr.join(','))+'&p=My+Picks';
+ }});
+ document.getElementById('lmWallClr').addEventListener('click',function(){{ sel={{}}; save(); renderPick(); }});
  // 預設：Actionable
  document.querySelector('.lm-chip[data-z="action"]').classList.add('on');
- show(n-1);
+ show(n-1); renderPick();
 }})();</script>"""
