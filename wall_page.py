@@ -138,7 +138,8 @@ JS = r"""
    .then(function(d){
      var T=d.tickers||{}, bars=d.bars||45, out=[];
      var all=Object.keys(T);
-     var src=list.length?list:all;
+     var myPicks=[]; try{ myPicks=JSON.parse(localStorage.getItem('td_wall_pick')||'[]')||[]; }catch(_e){ myPicks=[]; }
+     var src=list.length?list:(cur==='My Picks'?myPicks:all);
      var keep=src.filter(function(t){var o=T[t];return o && okp(o,cur);}).slice(0,120);
      var bar=document.getElementById('wlP');
      if(bar && !bar.dataset.done){
