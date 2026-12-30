@@ -53,6 +53,8 @@ CSS = """
 .wl-sel{appearance:none;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.3);
   border-radius:6px;padding:3px 8px;font-size:11.5px;color:inherit;font-family:inherit}
 .wl-card.wl-focus{outline:2px solid #f97316;outline-offset:1px}
+.wc-u{fill:#ffffff;stroke:#ffffff}.wc-d{fill:#8b95a5;stroke:#8b95a5}
+html[data-theme="light"] .wc-u{fill:#3b82f6;stroke:#3b82f6}html[data-theme="light"] .wc-d{fill:#ec4899;stroke:#ec4899}
 .wlv-u{fill:#ffffff}.wlv-d{fill:#8b95a5}
 html[data-theme="light"] .wlv-u{fill:#3b82f6}html[data-theme="light"] .wlv-d{fill:#ec4899}
 .wl-pos{font-size:11px;font-weight:700;color:#f97316;margin:-4px 0 10px;min-height:14px}
@@ -274,11 +276,11 @@ JS = r"""
     shade(o.base,'base');
     shade(o.rsbase,'rsbase');
     for(var i=0;i<B.length;i++){
-      var b=B[i], up=b[3]>=b[0], col=up?'#3b82f6':'#ec4899';
+      var b=B[i], up=b[3]>=b[0], col=up?'wc-u':'wc-d';
       var x=X(i);
-      svg.push('<line x1="'+x.toFixed(1)+'" y1="'+Y(b[1]).toFixed(1)+'" x2="'+x.toFixed(1)+'" y2="'+Y(b[2]).toFixed(1)+'" stroke="'+col+'" stroke-width="0.8" opacity="0.75"/>');
+      svg.push('<line x1="'+x.toFixed(1)+'" y1="'+Y(b[1]).toFixed(1)+'" x2="'+x.toFixed(1)+'" y2="'+Y(b[2]).toFixed(1)+'" class="'+col+'" stroke-width="0.8" opacity="0.75"/>');
       var y1=Y(Math.max(b[0],b[3])), y2=Y(Math.min(b[0],b[3]));
-      svg.push('<rect x="'+(x-bw/2).toFixed(1)+'" y="'+y1.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(0.8,(y2-y1)).toFixed(1)+'" fill="'+col+'" opacity="0.85"/>');
+      svg.push('<rect x="'+(x-bw/2).toFixed(1)+'" y="'+y1.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(0.8,(y2-y1)).toFixed(1)+'" class="'+col+'" opacity="0.85"/>');
     }
     // ── 成交量（底部）──
     var maxV=0; B.forEach(function(b){ if((b[4]||0)>maxV) maxV=b[4]||0; });
