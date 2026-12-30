@@ -740,7 +740,14 @@ def build():
                 t = m.group(2)
                 if t not in _ap or 'nl-aplus' in m.group(1):
                     return m.group(0)
-                return m.group(1).replace('<a ', '<a class="nl-aplus" ', 1) + t + m.group(3)
+                a = m.group(1)
+                if 'class="' in a:
+                    a = a.replace('class="', 'class="nl-aplus ', 1)
+                elif "class='" in a:
+                    a = a.replace("class='", "class='nl-aplus ", 1)
+                else:
+                    a = a.replace('<a ', '<a class="nl-aplus" ', 1)
+                return a + t + m.group(3)
             _h = re.sub(r'(<a[^>]*>)([A-Z]{1,5})(</a>)', _mk, "".join(P))
             P.clear()
             P.append(_h)
