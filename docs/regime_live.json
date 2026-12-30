@@ -1,20 +1,20 @@
 {
  "mri": 31,
- "asof": "2026-12-29",
+ "asof": "2026-12-30",
  "state": "防守／風險關閉",
  "state_col": "dn",
  "pos": "0%｜停止 Long／現金優先",
  "pos_pct": 0,
  "diff": "Hard Penny",
  "opp": "風險：假突破機率高，避免新 Long",
- "delta": -12,
- "mmtw": 43.75,
+ "delta": null,
+ "mmtw": 43.94,
  "mmtw_rising": false,
  "oversold": false,
- "mmfi": 37.06,
- "mmfi_n": 5070,
+ "mmfi": 37.07,
+ "mmfi_n": 5071,
  "mmfi_asof": "2026-12-30",
- "delta_txt": "較昨日 -12",
+ "delta_txt": "昨日資料建立中",
  "rows": [
   {
    "n": 1,
@@ -27,8 +27,8 @@
    "n": 2,
    "name": "MMTW 寬度",
    "w": 20,
-   "s": 7.9,
-   "d": "43.8%"
+   "s": 8.0,
+   "d": "43.9%"
   },
   {
    "n": 3,
@@ -66,5 +66,5 @@
    "d": "12 月 +1.0%｜季節順風"
   }
  ],
- "updated": "08:42"
+ "updated": "21:00"
 }
