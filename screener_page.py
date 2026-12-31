@@ -52,6 +52,19 @@ html[data-theme="light"] #themebtn2,html[data-theme="light"] #navtoggle{backgrou
 .scr-seg .scr-btn.on{background:rgba(148,163,184,.22)}
 .scr-charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;padding:2px 0 10px}
 .scr-cchart{background:#131722;border:1px solid rgba(148,163,184,.18);border-radius:10px;overflow:hidden}
+
+.scr-cchart .h1{display:flex;align-items:baseline;gap:8px;padding:9px 10px 1px;flex-wrap:wrap}
+.scr-cchart .h1 .tk{font-size:17px;font-weight:800;color:#eef2f8!important;text-decoration:none;letter-spacing:.2px}
+html[data-theme="light"] .scr-cchart .h1 .tk{color:#eef2f8!important}
+.scr-cchart .h1 .exv{font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;padding:1px 6px;border-radius:999px;border:1px solid transparent}
+.scr-cchart .h1 .exv.ex-cool{color:#ffffff}
+.scr-cchart .h1 .exv.ex-warm{color:#f97316}
+.scr-cchart .h1 .exv.ex-hot{color:#ffffff;background:#dc2626;border-color:#dc2626}
+.scr-cchart .h1 .rsv,.scr-cchart .h1 .edg{font-size:11px;font-weight:700;color:#c9d3e0;font-variant-numeric:tabular-nums}
+.scr-cchart .h2{display:flex;align-items:baseline;gap:8px;padding:1px 10px 7px;font-size:10px;color:#9aa8bb;flex-wrap:wrap}
+.scr-cchart .h2 .ind2{flex:1 1 90px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#9aa8bb}
+.scr-cchart .h2 .pf{white-space:nowrap}
+.scr-cchart .h2 b.up{color:#3fb950}.scr-cchart .h2 b.dn{color:#f472b6}
 .scr-cchart .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 10px 0;flex-wrap:nowrap}
 .scr-cchart .hd .tk{font-size:18px;font-weight:800;letter-spacing:.2px;text-decoration:none;color:#eef2f8!important;white-space:nowrap}
 html[data-theme="light"] .scr-cchart .hd .tk{color:#eef2f8!important}
@@ -180,7 +193,7 @@ JS = r"""
     trs.forEach(function(tr){ tb.appendChild(tr); });
   }
   function shares(){
-    var acct=parseFloat(($('fAcct').value||'30000'));
+    var acctEl=$('fAcct'); var acct=acctEl?parseFloat(acctEl.value||'30000'):30000;
     if(isNaN(acct)||acct<=0) acct=30000;
     for(var i=0;i<rows.length;i++){
       var r=rows[i], cell=r.querySelector('td.sh');
@@ -244,22 +257,23 @@ JS = r"""
     for(var i=0;i<rows.length;i++){ if(rows[i].style.display!=='none') out.push(rows[i].dataset.t); }
     return {all:out, cut:out.slice(0,cap||30)};
   }
+  var tf='D';
   function mountChart(box, sym){
     if(!window.TradingView) return;
     new window.TradingView.widget({
-      container_id: box.id, symbol: ((window.SCR_EXCH&&window.SCR_EXCH[sym])||'NASDAQ')+':'+sym, interval:'D', range:'1M', timezone:'America/New_York',
+      container_id: box.id, symbol: ((window.SCR_EXCH&&window.SCR_EXCH[sym])||'NASDAQ')+':'+sym, interval:tf, range:(tf==='W'?'2Y':'6M'), timezone:'America/New_York',
       theme:'dark', style:'1', locale:'zh_Hant', toolbar_bg:'#131722', hide_side_toolbar:true,
       hide_top_toolbar:true, hide_legend:true, hide_symbol_header:true, hide_volume:false,
       withdateranges:false, allow_symbol_change:false, save_image:false, autosize:true,
       studies:['MAExp@tv-basicstudies'],
       studies_overrides:{'moving average exponential.length':9,
                          'moving average exponential.plot.color':'#ffffff',
-                         'moving average exponential.plot.linewidth':3,
+                         'moving average exponential.plot.linewidth':1,
                          'moving average exponential.ma.color':'#ffffff',
-                         'moving average exponential.ma.linewidth':2,
-                         'EMA.ma.color':'#ffffff','EMA.ma.linewidth':3,
-                         'MAExp.plot.color':'#ffffff','MAExp.plot.linewidth':3,
-                         'MAExp.ma.color':'#ffffff','MAExp.ma.linewidth':3,
+                         'moving average exponential.ma.linewidth':1,
+                         'EMA.ma.color':'#ffffff','EMA.ma.linewidth':1,
+                         'MAExp.plot.color':'#ffffff','MAExp.plot.linewidth':1,
+                         'MAExp.ma.color':'#ffffff','MAExp.ma.linewidth':1,
                          'EMA.plot.color':'#ffffff','EMA.plot.linewidth':2,
                          'volume.volume.transparency':70},
       overrides:{'paneProperties.background':'#131722','paneProperties.backgroundType':'solid',
@@ -280,7 +294,18 @@ JS = r"""
       var M=(window.SCR_META||{})[t]||{};
       var f=function(v){return (v===null||v===undefined)?'—':(v>0?'+':'')+Number(v).toFixed(1)+'%';};
       var cls=function(v){return v>0?'up':(v<0?'dn':'');};
-      return '<article class="scr-cchart"><div class="hd"><a class="tk" href="https://www.tradingview.com/chart/?symbol='+t+'" target="_blank" rel="noopener">'+t+'</a><div class="st"><span>1M <b class="'+cls(M.m1)+'">'+f(M.m1)+'</b></span><span>3M <b class="'+cls(M.m3)+'">'+f(M.m3)+'</b></span><span>6M <b class="'+cls(M.m6)+'">'+f(M.m6)+'</b></span><span>EXT <b>'+((M.ext===null||M.ext===undefined)?'—':Number(M.ext).toFixed(2)+'\u00d7')+'</b></span><span>RS <b>'+(M.rs==null?'—':Math.round(M.rs))+'</b></span></div></div><div class="ind">'+((M.ind)||'')+'</div><div class="tvbox" id="tv'+i+'" data-sym="'+t+'"></div></article>';
+      var exv=(M.ext===null||M.ext===undefined)?null:Number(M.ext);
+      var excls = exv===null?'':(exv>7?'ex-hot':(exv>=4?'ex-warm':'ex-cool'));
+      var extxt = exv===null?'—':exv.toFixed(2)+'\u00d7';
+      return '<article class="scr-cchart">'
+        +'<div class="h1"><a class="tk" href="https://www.tradingview.com/chart/?symbol='+t+'" target="_blank" rel="noopener">'+t+'</a>'
+        +'<span class="exv '+excls+'">EXT '+extxt+'</span><span class="rsv">RS '+(M.rs==null?'—':Math.round(M.rs))+'</span>'
+        +'<span class="edg">EDGE '+(M.edge==null?'—':M.edge)+'</span></div>'
+        +'<div class="h2"><span class="ind2">'+((M.ind)||'')+'</span>'
+        +'<span class="pf">1M <b class="'+cls(M.m1)+'">'+f(M.m1)+'</b></span>'
+        +'<span class="pf">3M <b class="'+cls(M.m3)+'">'+f(M.m3)+'</b></span>'
+        +'<span class="pf">6M <b class="'+cls(M.m6)+'">'+f(M.m6)+'</b></span></div>'
+        +'<div class="tvbox" id="tv'+i+'" data-sym="'+t+'"></div></article>';
     }).join('');
     if(noteEl){
       noteEl.hidden=false;
@@ -321,6 +346,15 @@ JS = r"""
   }
   if(btnL) btnL.addEventListener('click',function(){setView('list');});
   if(btnC) btnC.addEventListener('click',function(){setView('charts');});
+  var tfD=$('scrTfD'), tfW=$('scrTfW');
+  function setTf(v){
+    tf=v;
+    if(tfD) tfD.classList.toggle('on', v==='D');
+    if(tfW) tfW.classList.toggle('on', v==='W');
+    if(view==='charts'){ if(io){io.disconnect();io=null;} if(chartsEl) chartsEl.innerHTML=''; renderCharts(); }
+  }
+  if(tfD) tfD.addEventListener('click',function(){ if(tf!=='D') setTf('D'); });
+  if(tfW) tfW.addEventListener('click',function(){ if(tf!=='W') setTf('W'); });
 
   // ── Export current symbols ──
   var expBtn=$('scrExport');
@@ -616,11 +650,9 @@ def build(snap=None):
         _ws_n = 0
     ws_label = f'⭐ Weekly Scan {_ws_n}' 
     body.append(f'<div class="scr-tools">{pbtn}{dsel}'
-                '<div class="scr-f"><label for="fAcct">帳戶淨值</label>'
-                '<input id="fAcct" type="number" step="1000" value="30000" style="min-width:92px"></div>'
                 '<button class="scr-btn" id="scrHide" title="收起／展開上面嘅篩選條件">Hide ▴</button>'
                 '<button class="scr-btn" id="scrNum" title="預設顯示 EDGE 數字；撳一下轉文字標籤" class="scr-btn on">EDGE</button>'
-                '<span class="scr-seg" id="scrSeg"><button class="scr-btn on" id="scrViewList">List</button><button class="scr-btn" id="scrViewCharts">Charts</button></span><button class="scr-btn" id="scrExport" title="匯出目前篩選結果嘅代號（同時複製到剪貼板）">Export symbols</button>'
+                '<span class="scr-seg" id="scrSeg"><button class="scr-btn on" id="scrViewList">List</button><button class="scr-btn" id="scrViewCharts">Charts</button></span><span class="scr-seg" id="scrTfSeg" title="圖表週期"><button class="scr-btn on" id="scrTfD">日線</button><button class="scr-btn" id="scrTfW">週線</button></span><button class="scr-btn" id="scrExport" title="匯出目前篩選結果嘅代號（同時複製到剪貼板）">Export symbols</button>'
                 '<span class="scr-count" id="scrCount"></span></div>')
 
     def fld(fid, label, ph="", wide=False, typ="number", step="any"):
@@ -746,6 +778,7 @@ def build(snap=None):
             _meta[_r.get("t")] = {
                 "m1": _p.get("1m"), "m3": _p.get("3m"), "m6": _p.get("6m"),
                 "ext": _r.get("atrx"), "rs": _r.get("rs"),
+                "edge": len(_r.get("tags") or []),
                 "ind": _r.get("industry") or _r.get("sector") or "",
             }
         body.append('<script>window.SCR_META=' + json.dumps(_meta) + ';</script>')
