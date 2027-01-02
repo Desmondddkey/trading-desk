@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RS Leader Tracker</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%230b0f14'/><text x='2' y='12' fill='%236cb6ff' font-size='10'>RS</text></svg>">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header id="topbar" class="topbar">
+    <div class="top-main">
+      <div class="brand">RS</div>
+      <div class="expo" id="expo">—</div>
+      <div class="focus-theme" id="focusTheme">—</div>
+      <div class="four" id="fourNames"></div>
+      <button class="iconbtn" id="infoBtn" title="數據時間">i</button>
+      <button class="iconbtn" id="foldBtn" title="收起">–</button>
+    </div>
+    <div class="bars" id="bars"></div>
+    <div class="info" id="infoBox" hidden></div>
+  </header>
+
+  <nav class="subnav" id="subnav"></nav>
+  <main id="view"></main>
+  <nav class="bottom" id="bottom"></nav>
+
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-card">
+      <button class="iconbtn" id="sheetClose">×</button>
+      <div id="sheetBody"></div>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
